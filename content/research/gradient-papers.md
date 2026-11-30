@@ -67,7 +67,7 @@ research with no built surface, that is stated instead.
 | 3 | The Mentorship Protocol | The social layer of learning: how a weaker node finds a stronger one to learn from, who earns mentor standing, and how a mentorship is told apart from extraction. | [mentorship](/research/mentorship) |
 | 4 | Behavioral Issues | Catalogues five reproducible agent failure modes and the behavior-driven development discipline, Gherkin contracts, that blocks each one. | [behavior-driven development](/research/bdd) |
 | 5 | ATIS | Proposes computing transformer attention's token-importance score in analog hardware before the digital projection; carries an honest analysis of why the naive version does not pay off. | [ATIS](/research/atis) |
-| 6 | The Memetic Money Portal | Moving value in and out of the network; replaces the earlier automated bridge with a contracted market-maker model governed on the ledger. | [the bridge](/chain/bridge) |
+| 6 | The Memetic Money Portal | Superseded tokenomics experiment, archived under `archive/pre-tok1b/` in this repository; not the planned tokenomics. | [the bridge](/chain/bridge) |
 | 7 | The Cooperative Model (conceptual) | A conceptual, currently-tabled research direction: a third path between concentrated ownership and flat cooperatives, where standing accrues in proportion to contribution, recorded on the ledger. Not a current legal entity. | [marketplace economics](/contracts/economics) |
 | 8 | The BR1J Constitution | The constitutional law of the Citrate organization, the boundaries no proposal can cross, enforced through the treasury governor. | [governance](/contracts/governance) |
 | 9 | The Medusa Paradigm | Derives the architecture from cnidarian biology, nerve nets, siphonophore colonies, and Turritopsis, mapping the motifs to slashing and attestation surfaces. | research only; motifs surface in [security](/contracts/security) |
@@ -93,7 +93,7 @@ and Lauren Mendenhall, Citrate Inc.
 
 ## Source and verification
 
-- Source: `citrate-docs/gradient_papers_v3/` in this repository, eleven numbered papers plus
+- Source: `citrate-docs/gradient_papers_v3/` in this repository (No.6 is archived under `archive/pre-tok1b/`), eleven numbered papers plus
   `Gradient_Papers_No0_Series_Index_v3.md`.
 - Audited against SHA: `cd729ed` (citrate-docs).
 - Rule 9: this page is an annotated index. The papers are the source of truth; Almanac links them and does
