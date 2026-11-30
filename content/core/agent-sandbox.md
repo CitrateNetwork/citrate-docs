@@ -36,9 +36,9 @@ These hold for an agent session inside the sandbox on every platform:
   (SSH, cloud command-line logins, password managers, browser profiles and the like).
 - **Inside the work folder.** The work folder's `.git` and the repository's shared git folder cannot be
   rewritten (so a commit from inside the sandbox fails; Core keeps the session's changes when it
-  closes), and the `.env`
-  files at the top of the work folder are hidden from the agent (`.env.example` and `.env.sample` stay
-  readable).
+  closes). `.env` files are hidden from the agent (`.env.example` and `.env.sample` stay readable): on
+  macOS at any depth, and on Linux and Windows only the ones at the top of the work folder when the
+  session starts. A `.env` file in a subfolder is readable there.
 - **Network.** The agent has no direct network. Where a session's egress relay is on, the agent reaches a
   fixed list of hosts (package registries, GitHub, the Solidity compiler downloads and `rpc.citrate.ai`)
   through it, on port 443 only, and every connection is recorded. Without the relay the session has no
