@@ -29,13 +29,8 @@ Complete commit history (277 commits)
 Agentile framework with 217 governance files
 18/18 crate READMEs
 Deployed Contracts (Chain 40204)
-These five addresses are from the r1005 reroll (2026-10-06, genesis block 0x1dcfc4909dd9fdcb…). The canonical, complete table is /chain/addresses (citrate-chain contracts/addresses/40204.json). Addresses change on every reroll.
-Contract	Address
-ModelRegistry	0x086F13745C53b460512eA2A0367EcdB62A2875eF
-WrappedSALT	0xAa918302B94a4B0E75E01e019cc6b819B4F7c906
-X402Facilitator	0x0D36F6e2a186436f4E4Cc78Bbc7DA2a1aC37aadb
-ModelMarketplace	0x6A93B6e99BfaBfb4e655c6fC15DB4d98192D040f
-InferenceRouter	0x42Ae16Dae5D7Bf535b5cce9d5b6521c504500896
+See the [Citrate contract address book](https://docs.citrate.ai/chain/addresses) for chain 40204. Check the address book’s genesis and deployment status against the network you intend to use.
+
 Downloads
 File	Platform	Size
 citrate-linux-aarch64.tar.gz	CLI node (Linux ARM64)	11 MB
