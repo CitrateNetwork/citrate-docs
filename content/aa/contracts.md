@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The contract reference for Citrate Keyring, the account-abstraction stack that gives a Citrate user a
 smart-contract account with no seed phrase. This is the on-chain half: the account implementation, the
 account factory, the gas paymaster, two signer validators, and the guardian recovery module. It pairs with

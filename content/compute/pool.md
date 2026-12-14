@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The compute pool is how several machines act as one provider on Citrate Market. It is two
 daemons: a coordinator that spreads single-prompt inference work across a pool, and a worker
 that takes part in distributed training and in multi-stage inference. It is for operators who

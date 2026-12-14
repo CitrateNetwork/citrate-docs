@@ -15,7 +15,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { retiredAddressIndex, staleAddressHits } from "./lib/addresses.mjs";
+import { retiredAddressIndex, staleAddressHits, absentContractNames, absentNameHits, NETWORK_STATUS_NOTE, RETIRED_PRECOMPILE_NOTE } from "./lib/addresses.mjs";
+import { RETIRED_PRECOMPILE_SHORTS } from "./lib/precompiles.mjs";
 
 const argv = process.argv.slice(2);
 const argRoot = argv.indexOf("--root");
@@ -158,6 +159,8 @@ export async function lint(root = ROOT) {
   const registry = path.join(root, "content", "chain", "networks.json");
   const { current: currentAddrs, retired } = fs.existsSync(registry) ? retiredAddressIndex(root) : { current: new Set(), retired: new Map() };
 
+  const absentNames = fs.existsSync(registry) ? absentContractNames(root) : new Map();
+  const retiredShorts = RETIRED_PRECOMPILE_SHORTS(root);
   for (const f of files) {
     const rel = path.relative(root, f);
     const isPaper = rel.startsWith("gradient_papers_v3");
@@ -184,6 +187,18 @@ export async function lint(root = ROOT) {
         errors.push(`${rel}: paper cites hand-copied addresses without the stale-address note`);
       }
       continue;
+    }
+    // A content page that names a contract only a retired network's book carries, or cites a precompile
+    // address retired on the current network, must say so.
+    if (rel.startsWith(`content${path.sep}`)) {
+      const named = absentNameHits(raw, absentNames);
+      if (named.length && !NETWORK_STATUS_NOTE.test(raw)) {
+        const h = named[0];
+        errors.push(`${rel}:${h.line}: \`${h.name}\` (and ${named.length - 1} more) is in the ${h.net} book and not on the current network; add the network status note`);
+      }
+      if (retiredShorts.length && new RegExp(`\\b(${retiredShorts.join("|")})\\b`).test(raw) && !RETIRED_PRECOMPILE_NOTE.test(raw)) {
+        errors.push(`${rel}: cites a precompile address that is retired on the current network; say so`);
+      }
     }
     for (const h of staleAddressHits(raw, currentAddrs, retired)) {
       errors.push(`${rel}:${h.line}: ${h.address} (${h.name}) is an address of the retired network ${h.net}; cite the current book (/chain/addresses)`);

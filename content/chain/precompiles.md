@@ -12,7 +12,9 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
-The Citrate Network keeps the nine standard Ethereum precompiles and adds its own at higher addresses:
+> **Precompile status.** The pairing-curve precompiles `0x06`, `0x07`, `0x08` and `0x0a` and the Citrate verifiers `0x0108` and `0x0130` are retired on the current network: a call to one always fails. `0x0123` (ML-DSA-65 signature verification) and `0x0131` (hash-based STARK proof verification) are bridged from block 0. The generated [precompile addresses](/chain/precompile-addresses) page is the record; what this page says about a retired address describes the source code.
+
+The Citrate Network keeps the standard Ethereum precompiles, except those the status note above lists, and adds its own at higher addresses:
 deterministic tensor primitives, x402 payment verification, Belnap-q16 lattice aggregation, and the agent
 precompiles for LoRA math, memory anchors and device links. This page
 is the reference for the address pages and for the tensor, x402, and q16 surfaces, with each item cited to its
