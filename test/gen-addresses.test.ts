@@ -23,6 +23,10 @@ import {
   buildPages,
   chainCrossCheck,
   staleAddressHits,
+  absentContractNames,
+  absentNameHits,
+  NETWORK_STATUS_NOTE,
+  RETIRED_PRECOMPILE_NOTE,
   // @ts-expect-error -- plain ESM helper shared with scripts/gen-addresses.mjs
 } from "@/scripts/lib/addresses.mjs";
 
@@ -445,5 +449,62 @@ describe("hand-written pages", () => {
   it("no hand-written content page cites a retired network's address", () => {
     const r = spawnSync(process.execPath, ["scripts/truth-lint.mjs", "--no-fetch"], { cwd: ROOT, encoding: "utf8" });
     expect(r.stderr).not.toMatch(/retired network/);
+  });
+
+  it("finds a backticked contract name that only a retired network's book carries", () => {
+    const names = new Map([["OldVault", "rA"]]);
+    const text = "the `OldVault` holds stake\nOldVault in prose is not matched\n`ModelRegistry` is current\n";
+    expect(absentNameHits(text, names)).toEqual([{ line: 1, name: "OldVault", net: "rA" }]);
+  });
+
+  it("the earlier network's membership pair and account stack are absent names; the current book's contracts are not", () => {
+    const names: Map<string, string> = absentContractNames(ROOT);
+    for (const n of ["CitrateMemberSBT", "MembershipStakeVault", "ComputeMarketplace", "WrappedSALT"]) expect(names.has(n), n).toBe(true);
+    for (const n of ["ModelRegistry", "InferenceRouter", "MemberSBTv2", "NodeGrantPool", "EntryPoint"]) expect(names.has(n), n).toBe(false);
+  });
+
+  it("every content page that names an absent contract carries the network status note", () => {
+    const names: Map<string, string> = absentContractNames(ROOT);
+    const files: string[] = [];
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) {
+          if (e.name !== "_generated") walk(f);
+        } else if (f.endsWith(".md")) files.push(f);
+      }
+    };
+    walk(path.join(ROOT, "content"));
+    let flagged = 0;
+    for (const f of files) {
+      const raw = fs.readFileSync(f, "utf8");
+      if (absentNameHits(raw, names).length === 0) continue;
+      flagged++;
+      expect(NETWORK_STATUS_NOTE.test(raw), path.relative(ROOT, f)).toBe(true);
+    }
+    expect(flagged).toBeGreaterThan(0);
+  });
+
+  it("every content page that cites a retired precompile address says it is retired on the current network", () => {
+    for (const rel of ["content/chain/precompiles.md", "content/chain/precompiles-zkp.md", "content/contracts/compute.md", "content/contracts/models.md"]) {
+      const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      expect(/0x0108|0x0130/.test(raw), rel).toBe(true);
+      expect(RETIRED_PRECOMPILE_NOTE.test(raw), rel).toBe(true);
+    }
+  });
+
+  it("truth-lint enforces both notes", () => {
+    const r = spawnSync(process.execPath, ["scripts/truth-lint.mjs", "--no-fetch"], { cwd: ROOT, encoding: "utf8" });
+    expect(r.stderr).not.toMatch(/not on the current network|retired on the current network/);
+    const lintSrc = fs.readFileSync(path.join(ROOT, "scripts/truth-lint.mjs"), "utf8");
+    expect(lintSrc).toMatch(/absentNameHits/);
+    expect(lintSrc).toMatch(/RETIRED_PRECOMPILE_NOTE/);
+  });
+
+  it("the contract reference no longer sends readers to an aaStack block or calls the package unpublished", () => {
+    const raw = fs.readFileSync(path.join(ROOT, "content/contracts/reference.md"), "utf8");
+    expect(raw).not.toMatch(/under `aaStack`/);
+    expect(raw).not.toMatch(/not yet published to npm|is not published to npm yet/);
+    expect(raw).toMatch(/no release of it carries the current network's book/i);
   });
 });
