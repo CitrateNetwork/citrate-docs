@@ -4,91 +4,108 @@ codex_slug: /core/getting-started
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core/README.md, src/onboarding/Onboarding.tsx, src/App.tsx, src-tauri/src/node.rs
-surfaces: [CORE-onboarding]
-audited_against_sha: 2d88191
-status: Implemented
+source: citrate-core src/onboarding/Onboarding.tsx, src/setup/firstRun/firstRun.ts, src/setup/firstRun/HicStep.tsx, src/setup/registry.ts, src/setup/cards/ (index.ts, controlLevel.tsx, money/), src/App.tsx
+surfaces: [CORE-onboarding, CORE-setup]
+audited_against_sha: ede3ca63
+status: Implemented (pre-audit), Citrate Core 0.6.2
 created: 2026-09-07T00:00:00Z
+updated: 2026-12-18T00:00:00Z
+branch: docs/062-onboarding-membership-node
 author: Citrate team
 nav_order: 2
 ---
 
-This page walks the first run of Citrate Core from the welcome screen to a live node, one step at a time.
-The whole flow is a guided sequence: you sign in, verify who you are, take a membership, receive your
-account and your grant, stake, and start the node. Every signature along the way goes through the on-screen
-approval described in [keys and safety](/core/safety).
+This page walks the first run of Citrate Core 0.6.2, from the welcome screen to a working app. It is for
+anyone who has just [installed](/core/install) the app. The first run is short: two steps, then a setup
+checklist you work through at your own pace.
 
-## Install and open
+## What it is
 
-Download Citrate Core for your platform and open it. On first launch the app provisions a fresh local
-identity and the onboarding sequence begins. If you are building from source instead, see the repository
-README; the packaged download is the supported path for most people.
+Earlier versions walked every member through one long wizard. Since 0.6.0 the first run asks for only two
+things, who you are and how much your agent may do on its own, and opens the app. Everything else, from
+syncing the node to minting your membership, is a card on a setup checklist. No card blocks you from
+using the app.
 
-## Step 0: Welcome
+## How to use it
 
-The welcome screen states what the app is and offers two doors. **Join the network** starts the guided
-setup. **Explore free** opens the app in a read-only preview so you can look around before you commit to a
-membership.
+### 1. Welcome
 
-![Step 0, the welcome screen: the app introduces itself and offers Join the network or Explore free.](/core/onboarding-s0-welcome.png)
+The welcome screen says what runs on this machine: a node, an account, and Hermes. Your keys stay here,
+running a node is free, and membership is optional. Choose **Join the network**.
 
-## Step 1: Sign in
+> **Screenshot pending.** Slot for the 0.6.2 welcome screen (`/core/onboarding-welcome-062.png`). The
+> SHOTS lane lists finished images in its report.
 
-You sign in to a Citrate identity. The app opens a sign-in against the Citrate authority (`auth.citrate.ai`)
-over a local loopback so the exchange stays on your machine. A first-time visitor creates an identity here;
-a returning one signs back in.
+### 2. Sign in (required)
 
-![Step 1, sign in: authenticate to your Citrate identity to continue past the welcome screen.](/core/onboarding-s1-sign-in.png)
+Under **Sign in with your Citrate identity**, choose **Continue in your browser**. The sign-in runs
+against Citrate identity (`auth.citrate.ai`) in your browser and returns to the app over a local
+loopback. A first-time visitor creates an identity there; a returning one signs back in. Then choose
+**Continue**.
 
-## Step 2: Verify identity
+Since 0.6.0 the app accepts a sign-in only if Citrate identity signed it with both a classical and an
+ML-DSA signature. Every step after this one needs a live session.
 
-The app asks you to verify your identity through VERI, Citrate's in-house verification, as part of membership. You
-complete a short check here. The result gates the steps that follow; the verification itself is handled by
-the identity service, and Citrate Core only carries the outcome.
+> **Screenshot pending.** Slot for the 0.6.2 sign-in step (`/core/onboarding-sign-in-062.png`). The SHOTS
+> lane lists finished images in its report.
 
-![Step 2, verify identity: complete the VERI check that gates membership.](/core/onboarding-s2-verify-identity.png)
+### 3. Choose your control level (can wait)
 
-## Step 3: Membership
+**Choose your control level** decides how much your agent may do before it asks you. You pick one of
+HIC-0 to HIC-3 and choose **Confirm this level**, or choose **Not now**. Until you choose, your agent runs
+at HIC-1 and asks before every action, and the card stays on your checklist. At every level, signing and
+key operations wait for you. The levels are explained in [permissions and autonomy](/core/permissions).
 
-Membership is the single thing that funds everything else. Taking it here is what later covers your account
-and your validator stake and opens every surface. The step shows what the membership includes and confirms
-the amount before anything is charged.
+> **Screenshot pending.** Slot for the control level step (`/core/onboarding-control-level.png`). The
+> SHOTS lane lists finished images in its report.
 
-![Step 3, membership: review and take the membership that funds the account and the stake.](/core/onboarding-s3-membership.png)
+The app then opens on the agent chat.
 
-## Step 4: Account ready
+### 4. Work through the setup checklist
 
-Your Citrate Keyring account is provisioned. This is a smart account on chain 40204: it deploys lazily on
-its first outgoing action, and deposits to its address are safe immediately. The step confirms the account
-is ready and shows its address so you can receive to it.
+A pill in the header and the **Agent › Setup** tab show the checklist. Each card says what it does and
+whether it is done, waiting on something, or not available on this network. The cards, in order:
 
-![Step 4, the account is ready: your Citrate Keyring smart account is provisioned and can receive.](/core/onboarding-s4-wallet-ready.png)
+| Card | What it does |
+|---|---|
+| Choose your control level | the same choice as step 3, if you chose Not now |
+| Sync your node | your node catches up with the network; a first sync takes several hours |
+| Get a local model | downloads a local model (about 4.6 GB) so the agent can run on this computer |
+| Choose your agent's voice | picks one of the Hermes [personas](/core/personas) |
+| Check your agent's setup | confirms the agent and its tools are ready |
+| Link a machine | links another computer of yours, see [connect your machines](/core/fleet-wizard) |
+| Join a group | joins a group for shared chat and work |
+| Verify your identity | completes the identity check that membership needs |
+| Membership | creates and mints your membership, see [membership and mint](/core/membership) |
+| Membership bond grant | not available on the current network |
+| Activate your validator | not available on the current network |
 
-## Step 5: Grant and stake
+The last two cards stay in the list so you can see they exist. On the current network they say so plainly:
+"This network has no membership bond grant" and "Validator activation is not available on this network
+in this version of the app."
 
-Membership releases a grant into your account, and the grant is placed into a validator stake so your node
-can take part in producing blocks. This is a signed sequence: the app walks you through it and asks you to
-approve each on-chain action. When it finishes, your stake is bonded and the membership token is minted to
-your account.
-
-![Step 5, grant and stake: the grant lands in your account and bonds into a validator stake, step by step.](/core/onboarding-s5-grant-and-stake.png)
-
-## Step 6: Node ignition
-
-The last step starts your node. The app spawns the node process, joins it to chain 40204, and shows it
-coming online. It also offers to download the local inference model so on-device AI works without a network
-round trip. From here the app shell opens onto the full sidebar.
-
-![Step 6, node ignition: the node process starts, joins chain 40204, and comes online.](/core/onboarding-s6-node-ignition.png)
+> **Screenshot pending.** Slot for the setup checklist (`/core/onboarding-setup-checklist.png`). The SHOTS
+> lane lists finished images in its report.
 
 ## After onboarding
 
-You land on the [dashboard](/core/tour). Two good next moves:
+- Mint your membership when your identity check is done: [membership and mint](/core/membership). Sending
+  value and joining training rounds need the member account the mint creates.
+- Read [run a node](/core/run-a-node) to see what your node is doing and how to keep it healthy.
+- Read [keys and safety](/core/safety) to understand where your keys live and how signing works.
+- Meet your agent: [the Agent place](/core/agents).
 
-- Read [run a node](/core/run-a-node) to understand what your node is doing, what it needs, and how to keep
-  it healthy at home or in a business.
-- Read [keys and safety](/core/safety) so you understand where your keys live, how signing works, and how
-  to back up your recovery phrase.
+## Failure modes
 
-If you chose **Explore free** at the welcome screen, you can return to this sequence at any time from the
-membership prompt; nothing on the network is charged until you take the membership at step 3.
+- **Sign-in does not return to the app.** The browser sign-in hands back to the app over a local loopback
+  address. Keep the app open while you sign in, and try **Continue in your browser** again.
+- **The control level cannot be read.** The app says so and your agent runs at HIC-1, asking each time,
+  until it can.
+- **You signed in on an earlier version.** After updating to 0.6.2, sign in once more.
+
+## Source and verification
+
+First-run stages: citrate-core `src/setup/firstRun/firstRun.ts` (sign in, then control level). Checklist
+order: `src/setup/registry.ts` and `src/setup/cards/`. Bond and validator cards on the current network:
+`src/setup/cards/money/account.ts` and `validator.ts`. Members who were part-way through the old wizard
+on 0.5.9 still see the old step sequence until they finish it. Status: **Implemented**, pre-audit.
