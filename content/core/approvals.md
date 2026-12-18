@@ -35,7 +35,7 @@ happens until you answer. There are two kinds, and they never mix:
 
 | Card | Where it comes from | What you choose |
 |---|---|---|
-| Signature Ceremony | any signing request, from you, an agent, or a background service | approve or reject one signature |
+| Signature Ceremony | any signing request, from you, an agent, or a background service (a member account call is signed through the member account review below) | approve or reject one signature |
 | Member account review | a send, a training-round join or withdrawal, or another call from your member account | approve after reading the decoded call, or reject |
 | Agent action card | Codex, goose, or Hermes asking to edit, run, or reach something | allow once, or deny |
 | Node action card | Hermes proposing a node action through its node tools (since 0.6.1) | approve, then it runs; or deny |

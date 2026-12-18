@@ -8,7 +8,6 @@ surfaces: [CORE-agent]
 audited_against_sha: 81ef7a0
 status: Implemented (pre-audit), introduced in Citrate Core 0.5.0; current in 0.6.2 with the additions listed under "Since 0.6.0"
 updated: 2026-12-18T00:00:00Z
-branch: docs/062-agents-permissions
 created: 2026-10-04T00:00:00Z
 branch: hup/n7-docs-almanac-retro
 author: Larry Klosowski + Claude Opus 5.5

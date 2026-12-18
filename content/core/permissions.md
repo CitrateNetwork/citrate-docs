@@ -40,18 +40,30 @@ control takes effect at once.
 
 These ask in every level, every mode, and every profile. No setting removes them.
 
-- **Signing, moving value, and your keys.** Every one goes through the Signature Ceremony, one approval
-  for one signature.
+- **Signing, moving value, and your keys.** Every one goes through the Signature Ceremony, or the member
+  account review, one approval for one signature.
 - **The agent changing its own controls.** Folder grants, HIC level, signed limits, project opt-ins, and
   where your chats are sent can only be changed by you.
-- **Reach outside the folders you granted.** Settings never widen a folder grant. An agent cannot write
-  or delete outside a write grant at all.
+
+## What folder grants do and do not hold
+
+Folder grants bound what Hermes's file tools and terminal commands can reach. They are not a wall around
+every agent, and this release has these exceptions:
+
+- **The 24 hour read window.** A setting lets you open a read-only window to your whole computer for up
+  to 24 hours, behind a two-step confirmation. While it is open, Hermes can read outside your grants.
+- **Codex reads anywhere in 0.6.2.** Codex can read files on your computer without asking, inside or
+  outside your grants, and what it reads goes to the model you chose.
+- **Approved commands from goose and Codex.** A command goose or Codex runs after you approve its card
+  runs in the agent's own process, not in Core's sandbox, so it is not confined to your grants. Read the
+  card before you approve it.
+- **goose under its 0.6.3 profile.** Once signed, the goose profile lets goose run commands in its
+  folder without a card, outside a sandbox; such a command can reach anything your user account can.
 
 ## What 0.6.2 does
 
-**Folder grants.** An agent reads and writes only inside folders you grant. A grant is read, or read and
-write. You can also open a read-only window to your whole computer for up to 24 hours, behind a two-step
-confirmation.
+**Folder grants.** A grant is read, or read and write. Hermes's file tools and its terminal commands work
+inside the folders you grant, with the exceptions listed above.
 
 **Hermes.** Hermes runs a short list of harmless commands without a card (`ls`, `pwd`, `cat`, `head`,
 `tail`, `wc`, `git init`). In **Settings › Agent**, in the **Terminal & folders** section, you can let a project run more
@@ -126,7 +138,7 @@ Core does not understand, is refused with the reason.
 **Done without asking** lists the most recent 50 actions Core allowed without a card, newest first, so
 you can review what happened while you were away. Every live set of limits has a **Revoke**.
 
-What a mode covers when it first ships: the panel says so plainly. A mode covers Hermes's terminal
+When modes first ship, the panel says plainly what they cover. A mode covers Hermes's terminal
 commands in your granted folders, and after your agent reads a web page or a command's output it asks
 again. Codex and goose are governed by their runtime profiles above, not by the mode.
 
@@ -151,7 +163,8 @@ the record, the revoke, and Stop keep working whatever the runtime does.
 ## Failure modes
 
 - **Untrusted content.** A web page or a file can try to steer the agent. After a session reads
-  untrusted content, actions that leave your computer ask again.
+  untrusted content, every action with an effect asks again for the rest of that session, local file
+  writes included. Core treats every Codex and goose session as having read untrusted content.
 - **goose commands outside a sandbox.** In 0.6.3's profile, a goose command can reach anything your user
   account can. Keep its folder narrow.
 - **A damaged settings file.** A damaged level or profile file is read as Ask each time, never as wider

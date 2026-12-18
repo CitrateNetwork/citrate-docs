@@ -57,8 +57,10 @@ what they can do.
 **Codex reads.** In 0.6.2 Codex can read files on your computer without asking, and what it reads goes to
 the model you chose. Choose the model with that in mind.
 
-**Folders.** An agent reads and writes only in folders you grant, in **Settings › Agent**, in the
-**Terminal & folders** section.
+**Folders.** You grant folders in **Settings › Agent**, in the **Terminal & folders** section. Hermes's
+file tools and terminal commands stay inside them. Codex can read outside them in 0.6.2, and a command
+goose or Codex runs after you approve it is not confined to your grants. See
+what folder grants do and do not hold, on [permissions and autonomy](/core/permissions).
 
 ## Connections
 
@@ -102,7 +104,7 @@ Merged on main, not released, and not yet run in the packaged app:
 ## Design rationale
 
 Core stays between every agent and your computer so that one set of rules applies whichever agent you
-pick: the same folder grants, the same cards, the same record of what was allowed, and the same Stop. An
+pick: the same cards, the same record of what was allowed, and the same Stop. An
 agent that tries to switch itself into a more permissive mode is stopped, and you are told. A connection
 row says **Connected** only when an agent can really use it, so the list never claims more than works.
 

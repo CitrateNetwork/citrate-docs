@@ -9,7 +9,6 @@ surfaces: [CORE-agent]
 audited_against_sha: 72a888c
 status: Implemented (pre-audit) in the agent runtime. In Citrate Core 0.6.2 Core does not yet start agent sessions in the sandbox, so no session runs at HIC-3
 updated: 2026-12-18T00:00:00Z
-branch: docs/062-agents-permissions
 created: 2026-11-30T00:00:00Z
 branch: docs/v60-agent-sandbox-limits
 author: Larry Klosowski + Claude Opus 5.5
