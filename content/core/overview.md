@@ -6,40 +6,46 @@ org_scope: ~
 source_kind: authored
 source: citrate-core/README.md, src/App.tsx, src/shell/Sidebar.tsx, docs/CITRATE_CORE_FEATURE_MAP_AND_SITEMAP.md
 surfaces: [CORE-shell, CORE-dashboard]
-audited_against_sha: 2d88191
-status: Implemented
+audited_against_sha: ede3ca63
+updated: 2026-12-18T00:00:00Z
+branch: docs/062-onboarding-membership-node
+status: Implemented (pre-audit), Citrate Core 0.6.2
 created: 2026-09-07T00:00:00Z
 author: Citrate team
 nav_order: 1
 ---
 
 Citrate Core is the desktop home for the whole federation. It is one window that holds a Citrate Keyring
-account, runs a full Citrate Network node, and opens onto every service in the network: the account and
-its staking position, a local reader for the BlockDAG, on-device AI inference, file storage, a memory
-graph, groups and messaging, a compute cluster, model training, and an agent workbench. One membership
-funds the account, covers the validator stake, and unlocks every surface. Keys are sealed in the operating
-system keyring and never leave the machine.
+account, runs a full Citrate Network node, and opens onto every service in the network: the account, a local reader for the BlockDAG, on-device AI inference, file storage, a memory
+graph, groups and messaging, a compute cluster, model training, and an agent workbench. Keys are sealed in the
+operating system keyring and never leave the machine.
 
 It is for people who want to hold their account and run a node on their own hardware, at home or in a
-business, without stitching a browser, a key-holding extension, and a server together by hand. It runs on macOS,
-Linux, and Windows. Chain id is 40204 (testnet beta).
+business, without stitching a browser, a key-holding extension, and a server together by hand. It runs on macOS (Apple Silicon),
+Linux, and Windows. Chain id is 40204 (testnet beta). The current release is 0.6.2; see
+[what changed](/core/releases).
 
-![The Citrate Core dashboard: the node vitals strip, the on-device agent, recent activity, and tutorials, inside the grouped sidebar.](/core/app-dashboard.png)
+> **Screenshot pending.** Slot for the 0.6.2 window with the four places (`/core/app-shell-062.png`). The
+> SHOTS lane lists finished images in its report. The earlier dashboard image showed the pre-0.6.0 sidebar
+> and was removed.
 
 ## What is inside the window
 
-The window is a left sidebar and a main surface. The sidebar groups the surfaces the way you use them
-(`src/shell/Sidebar.tsx`):
+Since 0.6.0 the window is organised into four places, each with its own tabs, plus **Settings** behind
+the gear (`src/shell/places.ts`):
 
-- **You** holds your own things: `Dashboard`, the `Wallet` account view, `Storage` (your memory graph),
-  `Files` (your storage on the network), `Models`, `Agent`, `Connections`, and `Journal`.
-- **Your Groups** holds shared things: `People`, `Groups`, `Comms`, `Cluster`, `Train`, and `Community`.
-- **Your Node** holds `Node`, the operator surface for the node this app runs.
-- **More** holds `Commissary`, `Settings`, and the `ALF` learning surface.
+- **Agent**: **Chat**, **Work**, **Setup** (your setup checklist), and **Agents** (which agent answers a
+  new chat). See [the Agent place](/core/agents).
+- **Groups**: group **Chat**, **Members**, and **Train together** for training rounds.
+- **Node**: **Status**, **Machines**, **Storage**, and `Wallet`. See [run a node](/core/run-a-node).
+- **Marketplace**: **Models** and **Apps**.
 
-The [tour](/core/tour) walks every surface with a screenshot. If you are installing for the first time,
-start with [getting started](/core/getting-started); if you mainly came to run a node, jump to
-[run a node](/core/run-a-node).
+**High-control mode**, in **Settings › App** or the account menu, shows advanced tabs such as
+**Node › Services** and **Advanced**. It is off by default.
+
+The [tour](/core/tour) walks the surfaces with screenshots; some of its images predate 0.6.0. If you are
+installing for the first time, start with [install](/core/install), then
+[getting started](/core/getting-started).
 
 ## How it is built
 
@@ -59,7 +65,7 @@ same services documented across this handbook:
 | Surface in Core | What it talks to |
 |---|---|
 | `Node` | the Citrate Network node it runs locally, joined to chain 40204 |
-| `Wallet` | your account and its staking position, through the [Citrate Keyring](/aa/identity) |
+| `Node › Wallet` | your account and your member account, through the [Citrate Keyring](/aa/identity) |
 | `Models`, `Agent` | on-device inference and the [inference gateway](/sdks/inference-gateway) |
 | `Files`, `Storage` | network file storage and the [memory graph](/apps/memories) |
 | `Comms`, `Groups` | the server-blind [messaging relay](/apps/comms) |
@@ -67,8 +73,12 @@ same services documented across this handbook:
 
 ## Where to go next
 
-1. [Getting started](/core/getting-started) installs the app and walks the first-run flow end to end.
-2. [A tour of Citrate Core](/core/tour) is the screen-by-screen reference.
-3. [Run a node](/core/run-a-node) covers the `Node` surface and safe operation at home or in a business.
-4. [Keys and safety](/core/safety) covers the keyring, signing, backups, and updates.
-5. [For agents](/core/for-agents) covers operating the node and account from an agent.
+1. [Install](/core/install) for your platform, then [getting started](/core/getting-started) for the
+   first run.
+2. [Membership and mint](/core/membership) creates your member account.
+3. [A tour of Citrate Core](/core/tour) is the screen-by-screen reference.
+4. [Run a node](/core/run-a-node) covers the `Node` surface and safe operation at home or in a business.
+5. [Keys and safety](/core/safety) covers the keyring, signing, backups, and updates.
+6. [The Agent place](/core/agents), [permissions and autonomy](/core/permissions), and
+   [approvals](/core/approvals) cover your agent.
+7. [For agents](/core/for-agents) covers operating the node and account from an agent.

@@ -7,6 +7,7 @@ source_kind: linked
 source: docs/AGENTILE_RULES.md
 surfaces: [METH-rules]
 audited_against_sha: cd729ed
+nav_order: 4
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -22,7 +23,8 @@ files win.
 
 The rules constrain what can ship; the [workflow](/methodology/workflow) constrains when and how. They
 carry over from the pre-split monorepo and are enforced by CI and review together. If the methodology is
-new to you, start with the [Agentile primer](/start/agentile).
+new to you, start with the [Agentile primer](/start/agentile), then [Agentile in depth](/methodology/agentile).
+To keep a subset in a standalone repository, see [adopting Agentile](/methodology/adopt#step-5-choose-the-rules-for-a-standalone-repository).
 
 ## Reference
 
