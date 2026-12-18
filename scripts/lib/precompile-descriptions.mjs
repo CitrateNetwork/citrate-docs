@@ -47,6 +47,10 @@ export const PRECOMPILE_DESCRIPTIONS = {
   MEMORY_ANCHOR_VERIFY: { family: "Agent", does: "Checks a nightly decision-anchor inclusion proof and returns the day commitment to look up in AnchorRegistry." },
   AGENT_OPS: { family: "Agent", does: "Checks member DeviceLink and DeviceRevocation signatures, matching the mesh's own rules." },
 
+  // Post-quantum verification (mldsa65.rs, stark_verify.rs). Bridged on the TOK1B network only.
+  MLDSA65_VERIFY: { book: "Mldsa65Verify", family: "Post-quantum verification", does: "ML-DSA-65 (FIPS 204) signature verification." },
+  STARK_VERIFY: { book: "StarkVerify", family: "Post-quantum verification", does: "Hash-based STARK proof verification." },
+
   // Recursive-fold verification (commd_fold_verify.rs).
   FOLD_COMMD_VERIFY: { family: "Recursive-fold verification", does: "Recursive-fold CommD proof verifier; feature-gated, so the default build returns a feature-absent error." },
 

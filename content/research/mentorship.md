@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The mentorship protocol is how a weaker node in the Citrate Orchard finds a stronger one to learn from.
 At each checkpoint the network pairs nodes by their measured strengths and weaknesses, the stronger node
 produces a small update that moves the weaker one toward it, and the whole exchange is recorded. This

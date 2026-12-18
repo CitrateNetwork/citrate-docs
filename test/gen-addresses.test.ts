@@ -23,6 +23,10 @@ import {
   buildPages,
   chainCrossCheck,
   staleAddressHits,
+  absentContractNames,
+  absentNameHits,
+  NETWORK_STATUS_NOTE,
+  RETIRED_PRECOMPILE_NOTE,
   // @ts-expect-error -- plain ESM helper shared with scripts/gen-addresses.mjs
 } from "@/scripts/lib/addresses.mjs";
 
@@ -50,6 +54,29 @@ const BOOK = {
   precompiles: { ModelDeploy: "0x0000000000000000000000000000000000000100" },
 };
 
+// The TOK1B network: block-0 hash and the sha256 of the canonical book's bytes
+// (citrate-chain contracts/addresses/40204.json).
+const TOK1B_GENESIS = "0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e";
+const TOK1B_BOOK_SHA256 = "1496cef3522f169b6cd517f1ca7e0b8d5286bd2c34e22c7eec079a6337a20655";
+
+// A book in the TOK1B shape: no aaStack block, no top-level membership entries; block-0 accounts,
+// governance roles and a non-contract pool holder instead.
+const TOK1B_SHAPE = {
+  chainId: 40204,
+  chainName: "Citrate Network",
+  rpcUrl: "https://rpc.citrate.ai",
+  deployer: "0x1111111111111111111111111111111111111111",
+  deployedAt: "2026-02-02T00:00:00Z",
+  genesisHash: "0x" + "ba".repeat(32),
+  bookKind: "tok1b",
+  contracts: { ModelRegistry: "0x2222222222222222222222222222222222222222", MemberSBTv2: "0x7777777777777777777777777777777777777777" },
+  genesis: { ArachnidDeterministicDeployer: "0x8888888888888888888888888888888888888888" },
+  accounts: { RESERVE_A: "0x9999999999999999999999999999999999999999", "role:Guardian": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+  governance: { GOVERNANCE: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", GUARDIAN: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+  emissionPoolHolder: "0xcccccccccccccccccccccccccccccccccccccccc",
+  precompiles: { ModelDeploy: "0x0000000000000000000000000000000000000100" },
+};
+
 function vendoredNet(root: string, book: object, over: Partial<Net> = {}): Net {
   const text = JSON.stringify(book, null, 2) + "\n";
   fs.mkdirSync(path.join(root, "books"), { recursive: true });
@@ -74,37 +101,47 @@ describe("network registry", () => {
   });
 
   it("sources the current network from the published package, or a pinned copy while its release is pending", () => {
-    const cur = reg.networks.find((n) => n.status === "current")! as Net & { book: { packagePending?: string } };
+    const cur = reg.networks.find((n) => n.status === "current")! as Net & { book: { packagePending?: string; unpublished?: boolean } };
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
     if (cur.book.package) {
       expect(deps[cur.book.package]).toMatch(/^npm:@citratelabs\/chain-config@\d+\.\d+\.\d+$/);
     } else {
-      // Until the release is published the page renders from a pinned copy of the chain's root book,
-      // and the registry must name the release that will replace it.
-      expect(cur.book.packagePending).toMatch(/^@citratelabs\/chain-config@\d+\.\d+\.\d+$/);
+      // Until a release is published the page renders from a pinned copy of the chain's root book. The
+      // registry names the release that will replace it, or says plainly that none is named yet.
+      if (cur.book.unpublished !== true) expect(cur.book.packagePending).toMatch(/^@citratelabs\/chain-config@\d+\.\d+\.\d+$/);
       expect(cur.book.file).toMatch(/^content\/chain\/address-books\//);
     }
   });
 
-  it("the live network is r1007, and r1006 is archived from its published package", () => {
-    expect(reg.current).toBe("r1007");
-    const r7 = reg.networks.find((n) => n.id === "r1007")!;
+  it("the live network is tok1b, rendered from a pinned copy of the chain's root book", () => {
+    expect(reg.current).toBe("tok1b");
+    const t = reg.networks.find((n) => n.id === "tok1b")! as Net & { book: { packagePending?: string; unpublished?: boolean } };
+    expect(t.status).toBe("current");
+    expect(t.genesisHash).toBe(TOK1B_GENESIS);
+    expect(t.book.chainPath).toBe("contracts/addresses/40204.json");
+    expect(t.book.file).toBe("content/chain/address-books/tok1b.json");
+    expect(t.book.sha256).toBe(TOK1B_BOOK_SHA256);
+    // No chain-config release carries this book, and the registry does not invent a version for one.
+    expect(t.book.package).toBeUndefined();
+    expect(t.book.packagePending).toBeUndefined();
+    expect(t.book.unpublished).toBe(true);
+    expect(sha(fs.readFileSync(path.join(ROOT, t.book.file)))).toBe(TOK1B_BOOK_SHA256);
+  });
+
+  it("r1007 is archived, still read from the published @citratelabs/chain-config 0.3.0, and r1006 stays archived", () => {
+    const r7 = reg.networks.find((n) => n.id === "r1007")! as Net & { retiredAt?: string; book: { packagePending?: string } };
+    expect(r7.status).toBe("archived");
+    expect(r7.retiredAt).toBe("2026-12-11");
     expect(r7.genesisHash).toBe("0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631");
-    expect(r7.book.chainPath).toBe("contracts/addresses/40204.json");
+    expect(r7.book.package).toBe("citrate-book-r1007");
+    expect(r7.book.chainPath).toBe("contracts/addresses/r1007/40204.root.json");
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+    expect({ ...pkg.dependencies, ...pkg.devDependencies }["citrate-book-r1007"]).toBe("npm:@citratelabs/chain-config@0.3.0");
     const r6 = reg.networks.find((n) => n.id === "r1006")!;
     expect(r6.status).toBe("archived");
     expect(r6.book.package).toBe("citrate-book-r1006");
     expect(r6.book.chainPath).toBe("contracts/addresses/r1006/40204.root.json");
-  });
-
-  it("r1007 is rendered from the published @citratelabs/chain-config 0.3.0, not a pinned copy", () => {
-    const r7 = reg.networks.find((n) => n.id === "r1007")! as Net & { book: { packagePending?: string } };
-    expect(r7.book.package).toBe("citrate-book-r1007");
-    expect(r7.book.packagePending).toBeUndefined();
-    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-    expect({ ...pkg.dependencies, ...pkg.devDependencies }["citrate-book-r1007"]).toBe("npm:@citratelabs/chain-config@0.3.0");
-    expect(fs.existsSync(path.join(ROOT, "content/chain/address-books/r1007.json"))).toBe(false);
   });
 
   it("refuses a current network that has neither a package nor a pending release", () => {
@@ -114,9 +151,26 @@ describe("network registry", () => {
     const cur = bad.networks.find((n: Net) => n.status === "current");
     delete cur.book.package;
     delete cur.book.packagePending;
+    delete cur.book.unpublished;
     cur.book.file = "x.json";
     fs.writeFileSync(path.join(root, "content/chain/networks.json"), JSON.stringify(bad));
     expect(() => loadRegistry(root)).toThrow(/published package/);
+  });
+
+  it("accepts a current network that says no release is named yet, and refuses that flag next to a package", () => {
+    const root = tmpRoot();
+    fs.mkdirSync(path.join(root, "content/chain"), { recursive: true });
+    const ok = JSON.parse(JSON.stringify(reg));
+    const cur = ok.networks.find((n: Net) => n.status === "current");
+    delete cur.book.package;
+    delete cur.book.packagePending;
+    cur.book.file = "x.json";
+    cur.book.unpublished = true;
+    fs.writeFileSync(path.join(root, "content/chain/networks.json"), JSON.stringify(ok));
+    expect(() => loadRegistry(root)).not.toThrow();
+    cur.book.package = "citrate-book-x";
+    fs.writeFileSync(path.join(root, "content/chain/networks.json"), JSON.stringify(ok));
+    expect(() => loadRegistry(root)).toThrow(/unpublished/);
   });
 
   it("refuses a registry with two current networks", () => {
@@ -223,12 +277,52 @@ describe("page rendering", () => {
   it("the committed retired pages do not send readers to the npm release while it still carries an older network", () => {
     const reg: Registry = loadRegistry(ROOT);
     const cur = reg.networks.find((n) => n.status === "current")! as Net & { book: { packagePending?: string } };
-    if (!cur.book.packagePending) return;
+    if (!cur.book.packagePending && !(cur.book as { unpublished?: boolean }).unpublished) return;
     for (const n of reg.networks.filter((x) => x.status === "archived")) {
       const page = fs.readFileSync(path.join(ROOT, `content/chain/_generated/addresses-${n.id}.md`), "utf8");
       expect(page, n.id).not.toMatch(/The live book is the current release/);
       expect(page, n.id).toContain(`citrate-chain/${cur.book.chainPath}`);
     }
+  });
+
+  it("renders a TOK1B-shaped book: every address, block-0 accounts and governance, and what is not on this network", () => {
+    const net = { id: "rB", status: "current", book: { file: "f", sha256: "a".repeat(64), chainPath: "contracts/addresses/40204.json", unpublished: true } };
+    const reg2 = { ...registry, networks: [net, registry.networks[1]] };
+    const md = renderNetworkPage({ registry: reg2, net, book: TOK1B_SHAPE, snapshot: null, source: { kind: "vendored", file: "f", unpublished: true }, sha256: "a".repeat(64), slug: "/chain/addresses" });
+    const all = bookAddresses(TOK1B_SHAPE);
+    expect(all.map((a: { name: string }) => a.name)).toEqual(expect.arrayContaining(["ModelRegistry", "MemberSBTv2", "ArachnidDeterministicDeployer", "RESERVE_A", "role:Guardian", "GOVERNANCE", "emissionPoolHolder", "ModelDeploy"]));
+    for (const a of all) expect(md).toContain(a.address);
+    expect(md).toMatch(/## Block-0 accounts/);
+    expect(md).toMatch(/## Governance/);
+    // The earlier network's membership pair and account-abstraction block are absent, and the page says so.
+    expect(md).toMatch(/`CitrateMemberSBT` and `MembershipStakeVault` are not on this network/);
+    expect(md).toMatch(/has no `aaStack` block/);
+    expect(md).toMatch(/not on this network/);
+    // No probe is recorded, so no row claims code.
+    expect(md).toMatch(/No getCode probe is recorded/);
+    expect(md).not.toMatch(/\| deployed \|/);
+    // No release carries this book: the page must not send programs to npm, nor name a version.
+    expect(md).not.toMatch(/npm install @citratelabs\/chain-config/);
+    expect(md).not.toMatch(/chain-config@\d/);
+    expect(md).toMatch(/No release of `@citratelabs\/chain-config` carries this network's book/);
+    expect(md).toContain("citrate-chain/contracts/addresses/40204.json");
+    expect(md).not.toMatch(/—/);
+  });
+
+  it("while no release carries the current book, a retired page points at the chain's root book", () => {
+    const net = { id: "rB", status: "current", book: { file: "f", sha256: "a".repeat(64), chainPath: "contracts/addresses/40204.json", unpublished: true } };
+    const reg2 = { ...registry, networks: [net, registry.networks[1]] };
+    const md = renderNetworkPage({ registry: reg2, net: reg2.networks[1], book: BOOK, snapshot, source: { kind: "vendored", file: "f" }, sha256: "b".repeat(64), slug: "/chain/addresses/rA" });
+    expect(md).not.toMatch(/The live book is the current release/);
+    expect(md).toContain("citrate-chain/contracts/addresses/40204.json");
+    expect(md).toMatch(/retired network/i);
+  });
+
+  it("an older-shaped book renders the same sections as before (no block-0 accounts table)", () => {
+    const md = renderNetworkPage({ registry, net: registry.networks[0], book: BOOK, snapshot, source, sha256: "a".repeat(64), slug: "/chain/addresses" });
+    expect(md).toMatch(/## Account abstraction/);
+    expect(md).not.toMatch(/## Block-0 accounts/);
+    expect(md).not.toMatch(/not on this network/);
   });
 
   it("marks a retired network as retired and warns against sending to it", () => {
@@ -258,6 +352,36 @@ describe("build-time generation", () => {
     const { book } = resolveBook(cur, ROOT);
     const page = fs.readFileSync(path.join(ROOT, "content/chain/_generated/addresses.md"), "utf8");
     for (const a of bookAddresses(book)) expect(page).toContain(a.address);
+  });
+
+  it("the stable page is the TOK1B network's: its block-0 hash, the canonical book's bytes, no earlier network's address", () => {
+    const page = fs.readFileSync(path.join(ROOT, "content/chain/_generated/addresses.md"), "utf8");
+    expect(page).toMatch(/^network: tok1b$/m);
+    expect(page).toMatch(/^network_status: current$/m);
+    expect(page).toMatch(new RegExp(`^book_sha256: ${TOK1B_BOOK_SHA256}$`, "m"));
+    expect(page).toContain(`The book is for the chain whose block 0 is \`${TOK1B_GENESIS}\``);
+    expect(page).not.toMatch(/retired network\./i);
+    const reg: Registry = loadRegistry(ROOT);
+    const cur = new Set(bookAddresses(resolveBook(reg.networks.find((n) => n.status === "current")!, ROOT).book).map((a: { address: string }) => a.address.toLowerCase()));
+    const onPage = new Set((page.match(/0x[0-9a-fA-F]{40}/g) || []).map((a) => a.toLowerCase()));
+    for (const n of reg.networks.filter((x) => x.status === "archived")) {
+      for (const a of bookAddresses(resolveBook(n, ROOT).book)) {
+        const al = a.address.toLowerCase();
+        if (!cur.has(al)) expect(onPage.has(al), `${n.id} ${a.name} ${a.address} on the live page`).toBe(false);
+      }
+    }
+  });
+
+  it("every retired network's page carries the retired banner, r1007 included", () => {
+    const reg: Registry = loadRegistry(ROOT);
+    const archived = reg.networks.filter((x) => x.status === "archived").map((n) => n.id);
+    expect(archived).toContain("r1007");
+    for (const id of archived) {
+      const page = fs.readFileSync(path.join(ROOT, `content/chain/_generated/addresses-${id}.md`), "utf8");
+      expect(page, id).toMatch(/\*\*Retired network\.\*\*/);
+      expect(page, id).toMatch(/^network_status: archived$/m);
+      expect(page, id).toContain("(tok1b)");
+    }
   });
 
   it("the build regenerates the pages before the content index (prebuild and predev)", () => {
@@ -325,5 +449,62 @@ describe("hand-written pages", () => {
   it("no hand-written content page cites a retired network's address", () => {
     const r = spawnSync(process.execPath, ["scripts/truth-lint.mjs", "--no-fetch"], { cwd: ROOT, encoding: "utf8" });
     expect(r.stderr).not.toMatch(/retired network/);
+  });
+
+  it("finds a backticked contract name that only a retired network's book carries", () => {
+    const names = new Map([["OldVault", "rA"]]);
+    const text = "the `OldVault` holds stake\nOldVault in prose is not matched\n`ModelRegistry` is current\n";
+    expect(absentNameHits(text, names)).toEqual([{ line: 1, name: "OldVault", net: "rA" }]);
+  });
+
+  it("the earlier network's membership pair and account stack are absent names; the current book's contracts are not", () => {
+    const names: Map<string, string> = absentContractNames(ROOT);
+    for (const n of ["CitrateMemberSBT", "MembershipStakeVault", "ComputeMarketplace", "WrappedSALT"]) expect(names.has(n), n).toBe(true);
+    for (const n of ["ModelRegistry", "InferenceRouter", "MemberSBTv2", "NodeGrantPool", "EntryPoint"]) expect(names.has(n), n).toBe(false);
+  });
+
+  it("every content page that names an absent contract carries the network status note", () => {
+    const names: Map<string, string> = absentContractNames(ROOT);
+    const files: string[] = [];
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) {
+          if (e.name !== "_generated") walk(f);
+        } else if (f.endsWith(".md")) files.push(f);
+      }
+    };
+    walk(path.join(ROOT, "content"));
+    let flagged = 0;
+    for (const f of files) {
+      const raw = fs.readFileSync(f, "utf8");
+      if (absentNameHits(raw, names).length === 0) continue;
+      flagged++;
+      expect(NETWORK_STATUS_NOTE.test(raw), path.relative(ROOT, f)).toBe(true);
+    }
+    expect(flagged).toBeGreaterThan(0);
+  });
+
+  it("every content page that cites a retired precompile address says it is retired on the current network", () => {
+    for (const rel of ["content/chain/precompiles.md", "content/chain/precompiles-zkp.md", "content/contracts/compute.md", "content/contracts/models.md"]) {
+      const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      expect(/0x0108|0x0130/.test(raw), rel).toBe(true);
+      expect(RETIRED_PRECOMPILE_NOTE.test(raw), rel).toBe(true);
+    }
+  });
+
+  it("truth-lint enforces both notes", () => {
+    const r = spawnSync(process.execPath, ["scripts/truth-lint.mjs", "--no-fetch"], { cwd: ROOT, encoding: "utf8" });
+    expect(r.stderr).not.toMatch(/not on the current network|retired on the current network/);
+    const lintSrc = fs.readFileSync(path.join(ROOT, "scripts/truth-lint.mjs"), "utf8");
+    expect(lintSrc).toMatch(/absentNameHits/);
+    expect(lintSrc).toMatch(/RETIRED_PRECOMPILE_NOTE/);
+  });
+
+  it("the contract reference no longer sends readers to an aaStack block or calls the package unpublished", () => {
+    const raw = fs.readFileSync(path.join(ROOT, "content/contracts/reference.md"), "utf8");
+    expect(raw).not.toMatch(/under `aaStack`/);
+    expect(raw).not.toMatch(/not yet published to npm|is not published to npm yet/);
+    expect(raw).toMatch(/no release of it carries the current network's book/i);
   });
 });

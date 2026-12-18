@@ -11,6 +11,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 This is the operator's side of the Citrate Inference Gateway: how you deploy it on your own hardware, how
 you configure it, and how a paid request settles. If you are an application developer who wants to call the
 gateway rather than run one, read the [client reference](/sdks/inference-gateway) instead; this page does
