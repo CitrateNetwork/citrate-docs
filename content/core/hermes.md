@@ -6,7 +6,8 @@ source_kind: authored
 source: citrate-core/src/agent, src-tauri/src/hermes.rs; citrate-agent-runtime/agent-sidecar, agent-loop
 surfaces: [CORE-agent]
 audited_against_sha: 81ef7a0
-status: Implemented (pre-audit), arrives with Citrate Core 0.5.0
+status: Implemented (pre-audit), introduced in Citrate Core 0.5.0; current in 0.6.2 with the additions listed under "Since 0.6.0"
+updated: 2026-12-18T00:00:00Z
 created: 2026-10-04T00:00:00Z
 branch: hup/n7-docs-almanac-retro
 author: Larry Klosowski + Claude Opus 5.5
@@ -14,7 +15,7 @@ nav_order: 8
 ---
 
 Hermes is the agent that runs inside Citrate Core, on your own machine and on a model your machine
-can hold. This page is for members who want to know what Hermes can do in Citrate Core 0.5.0, what it
+can hold. This page is for members who want to know what Hermes can do in Citrate Core, what it
 asks you before it acts, and where the technical detail lives.
 
 ## What it is
@@ -57,6 +58,18 @@ an MCP client can all look at the same Hermes session.
 | Skills, and learning a new one from verified work | reviewed set installed | [Skills](/core/skills) |
 | Deploying a contract through the deploy gate | deploy waits for a READY verdict and your approval | the DeployGate section of [formal/README](https://github.com/CitrateNetwork/citrate-core/blob/main/src-tauri/formal/README.md); deploy gas from the faucet (off by default): [FAUCET_IN_APP](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/FAUCET_IN_APP.md) |
 | Connecting your other machines | off | [Fleet wizard](/core/fleet-wizard) |
+
+## Since 0.6.0
+
+- **Its own place.** Hermes is the built-in agent in the [Agent place](/core/agents), next to goose and
+  Codex, and the only agent on Windows.
+- **Node actions (0.6.1).** Hermes can propose node actions. Each one shows an approval card and runs only
+  after you approve it. See [approvals](/core/approvals).
+- **Connections (0.6.2).** Hermes can use GitHub, Notion, and Google tools through Core's gateway; every
+  change asks first. See [the Agent place](/core/agents#connections).
+- **Coming in 0.6.3 (merged on main, not released).** Hermes can hand one coding task to Codex after one
+  card, a project can let Hermes make local git branches without asking, and a Hermes session waiting on
+  you appears in the inbox. See [permissions and autonomy](/core/permissions).
 
 ## Design rationale
 
