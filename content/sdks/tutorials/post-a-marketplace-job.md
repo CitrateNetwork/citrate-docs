@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 A runnable, end-to-end walkthrough. You will pick a model, estimate its cost, build job calldata, and submit
 it to Citrate Market on chain id `40204` with the [Marketplace SDK](/sdks/marketplace), then optionally pay
 for a single inference over the x402 path instead. For integrators building buyer-side. Every API used here

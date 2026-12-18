@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The Citrate Inference Gateway is an OpenAI-compatible HTTP service in front of Citrate Market on the
 Citrate Network, chain id 40204. You point an existing OpenAI client at it, call the standard `/v1/*`
 routes, and the gateway selects a provider, meters the work, and settles payment per request. This page is

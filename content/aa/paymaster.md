@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 A paymaster sponsors the gas for an operation so a person can transact with no SALT in hand, which is what
 lets someone use a Citrate Keyring on their first visit. Citrate sponsors gas with a contract paymaster
 under per-account budgets, fronted by a bundler that authorizes and pre-checks operations at the edge. If
