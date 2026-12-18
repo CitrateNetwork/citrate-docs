@@ -30,9 +30,11 @@ using the app.
 
 ### 1. Welcome
 
-The welcome screen introduces the app and offers **Join the network**.
+The welcome screen says what runs on this machine: a node, an account, and Hermes. Your keys stay here,
+running a node is free, and membership is optional. Choose **Join the network**.
 
-![The welcome screen: the app introduces itself and offers Join the network.](/core/onboarding-s0-welcome.png)
+> **Screenshot pending.** Slot for the 0.6.2 welcome screen (`/core/onboarding-welcome-062.png`). The
+> SHOTS lane lists finished images in its report.
 
 ### 2. Sign in (required)
 
@@ -44,7 +46,8 @@ loopback. A first-time visitor creates an identity there; a returning one signs 
 Since 0.6.0 the app accepts a sign-in only if Citrate identity signed it with both a classical and an
 ML-DSA signature. Every step after this one needs a live session.
 
-![Sign in: authenticate to your Citrate identity to continue.](/core/onboarding-s1-sign-in.png)
+> **Screenshot pending.** Slot for the 0.6.2 sign-in step (`/core/onboarding-sign-in-062.png`). The SHOTS
+> lane lists finished images in its report.
 
 ### 3. Choose your control level (can wait)
 

@@ -41,7 +41,7 @@ The tabs:
 | Machines | your linked computers, and **Check the firewall** |
 | Storage | **Files**, **Memory**, **Pins**, and **Backup** |
 | `Wallet` | your account, your member account, Send and Receive, and the membership card (see [membership and mint](/core/membership)) |
-| Services, Rewards, Advanced | shown only with **High-control mode** on (in **Settings › App** or the account menu) |
+| Services, Advanced, and other advanced tabs | shown only with **High-control mode** on (in **Settings › App** or the account menu) |
 
 > **Screenshot pending.** Slot for **Node › Status** on 0.6.2 (`/core/node-status-062.png`). The SHOTS
 > lane lists finished images in its report.

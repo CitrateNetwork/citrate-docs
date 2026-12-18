@@ -71,8 +71,9 @@ signed without your click.
 
 ## After the mint
 
-- **Send** works from your member account. Before you have one, Send says: "Sending needs your member
-  account, and this device does not have one yet. Mint your membership first."
+- **Send** works from your member account. Before you have one, Send says that sending needs your member
+  account and asks you to mint your membership first. (The message names an Identity tab; the membership
+  card is on `Node › Wallet`, citrate-core issue #1902.)
 - **Receive** shows your member account's address. Until the account exists on the network, no address is
   shown, because a send to it could not arrive.
 - **Training rounds**: joining and withdrawing go from your member account, with a review first.

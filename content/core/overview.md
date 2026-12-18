@@ -41,7 +41,7 @@ the gear (`src/shell/places.ts`):
 - **Marketplace**: **Models** and **Apps**.
 
 **High-control mode**, in **Settings › App** or the account menu, shows advanced tabs such as
-**Node › Services**, **Rewards**, and **Advanced**. It is off by default.
+**Node › Services** and **Advanced**. It is off by default.
 
 The [tour](/core/tour) walks the surfaces with screenshots; some of its images predate 0.6.0. If you are
 installing for the first time, start with [install](/core/install), then
