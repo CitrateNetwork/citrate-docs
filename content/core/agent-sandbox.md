@@ -7,7 +7,9 @@ source_kind: authored
 source: citrate-agent-runtime/agent-shell/src/agent_sandbox.rs, agent_sandbox_windows.rs, windows_refusal.rs, sandbox.rs; citrate-core/src-tauri/src/lanes/l2/hic/sandbox_launch.rs, store.rs
 surfaces: [CORE-agent]
 audited_against_sha: 72a888c
-status: Implemented (pre-audit), Citrate Core 0.6.0 pre-release
+status: Implemented (pre-audit) in the agent runtime. In Citrate Core 0.6.2 Core does not yet start agent sessions in the sandbox, so no session runs at HIC-3
+updated: 2026-12-18T00:00:00Z
+branch: docs/062-agents-permissions
 created: 2026-11-30T00:00:00Z
 branch: docs/v60-agent-sandbox-limits
 author: Larry Klosowski + Claude Opus 5.5
@@ -24,6 +26,10 @@ Core records what each agent launch actually got. A session runs at HIC-3 only w
 sandbox is enforced. A session with no record, a sandbox that is not enforced, or a Core running as root
 runs at HIC-1, and the level view says so. HIC-3 never depends on the
 agent's own word: the record comes from the sandbox, not from the agent.
+
+> **In Citrate Core 0.6.2.** Core does not yet start Hermes, goose, or Codex sessions inside this
+> sandbox, so every session that chose HIC-3 runs at HIC-1 and asks each time. This page describes the
+> sandbox as the agent runtime implements it. See [permissions and autonomy](/core/permissions).
 
 ## What the sandbox isolates
 
