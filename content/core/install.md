@@ -31,7 +31,8 @@ before mainnet.
 | Linux ARM64 | AppImage or `.deb` | Needs glibc 2.39 or later (Ubuntu 24.04 or later, Debian 13 or later), for example a DGX Spark |
 | Windows | x64 installer, `.exe` | Windows 11, or Windows 10 version 1803 or later. Not for Windows 10 on ARM; Windows 11 on ARM is untested |
 
-The installer is a download of roughly 540 to 720 MB depending on the platform. On first run the app
+The installer is a download of roughly 540 to 880 MB depending on the platform (0.6.2: Windows about
+540 MB, macOS about 790 MB, Linux 820 to 880 MB). On first run the app
 fetches a local model of about 4.6 GB from Citrate's own mirror, so plan for a few gigabytes more of
 free disk, and more as the ledger grows. A first sync of the node takes several hours.
 

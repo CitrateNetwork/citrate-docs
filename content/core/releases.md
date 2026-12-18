@@ -72,6 +72,16 @@ All three releases were required updates. See [updates](/core/updates) for what 
 
 ## 0.6.1 (published 2026-12-14)
 
+Two lines of the published 0.6.1 notes were wrong, and 0.6.2 corrected them (see the corrections above).
+They are kept here as published, each followed by what was true.
+
+- **Membership** (as published): "minting your membership from the app works again. The cost estimate
+  for the sponsored mint is fixed." What was true: the cost estimate was fixed, but the registration
+  step was missing, so no mint could complete until 0.6.2.
+- **Connections** (as published): "connect GitHub, Notion, Slack, Asana and HubSpot. Google Drive,
+  Sheets and Calendar work for accounts on the test list while Google reviews the app." What was true:
+  GitHub, Notion, and Google Drive were sign-in only, Google Sheets and Calendar worked with Hermes for
+  accounts on the test list, and Slack, Asana, and HubSpot did not connect.
 - **Account.** Send and your balance use your member account, and you review every send before it goes
   out. (See the corrections above: this needs a minted membership.)
 - **Training rounds.** Join a round and withdraw from the app, from your member account, with a review
@@ -105,7 +115,7 @@ All three releases were required updates. See [updates](/core/updates) for what 
 - **Private files** are encrypted before they are stored on IPFS.
 - **Closing the window** keeps Citrate Core running in the menu bar or tray. You can turn this off in
   Settings.
-- Not in 0.6.0: sending SALT from the app and the balance of your new account (they came in 0.6.1),
+- Not in 0.6.0: sending value from the app and the balance of your new account (they came in 0.6.1),
   joining and leaving training rounds (0.6.1), store and component installs (off), and paid inference
   and the faucet on the new network (off).
 
@@ -123,8 +133,9 @@ each one as coming in 0.6.3.
 - Runtime permission profiles: the first time you start a session with Codex, goose, or Hermes, you
   sign off on what that runtime may do without asking, or choose to be asked each time (#1874, #1875,
   #1878).
-- An approval card waits for you instead of ending after 15 minutes, and a waiting card reaches the
-  inbox and an operating system notification (#1879, #1882).
+- An agent's approval card over ACP (Codex, goose, Hermes over ACP) waits for you instead of ending
+  after 15 minutes; connected app cards and Hermes's own sidecar cards keep their deadlines. A waiting
+  card reaches the inbox and an operating system notification (#1879, #1882).
 - A project can let Hermes make and switch local git branches without asking; push still asks (#1881).
 - A visible **How your agent asks** switch with three modes: Ask each time, Auto for safe actions, and
   Approve the plan, plus a **Done without asking** list (#1885).

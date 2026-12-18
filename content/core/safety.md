@@ -47,7 +47,7 @@ one without your approval.
 ## Back up your recovery phrase
 
 During setup the app provisions your account and you take responsibility for its recovery phrase. Back it up
-before you rely on the account for anything that matters, before you rely on the account. The phrase is
+before you rely on the account for anything that matters. The phrase is
 the only way to restore the account on another machine; Citrate cannot recover it for you. Keep it offline.
 
 ## Your member account key
