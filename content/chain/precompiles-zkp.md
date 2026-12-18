@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Precompile status.** The pairing-curve precompiles `0x06`, `0x07`, `0x08` and `0x0a` and the Citrate verifiers `0x0108` and `0x0130` are retired on the current network: a call to one always fails. `0x0123` (ML-DSA-65 signature verification) and `0x0131` (hash-based STARK proof verification) are bridged from block 0. The generated [precompile addresses](/chain/precompile-addresses) page is the record; what this page says about a retired address describes the source code.
+
 This is a summary of three precompile families on the Citrate Network. It tells you what they do and where
 their addresses sit. Their proving internals and circuit design are public in the `citrate-chain`
 repository and linked below rather than reproduced here. It is for anyone deciding how to build against

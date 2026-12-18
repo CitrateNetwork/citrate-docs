@@ -12,6 +12,8 @@ author: Citrate team
 status: Specified
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 > **Status: passkey-only accounts are not yet available on chain 40204.** Use these pages to build and test against a local chain.
 
 Create a passkey-backed Citrate Keyring account and send your first sponsored transaction, with no seed

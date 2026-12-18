@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The agent runtime is how an agent runs on an operator's own machine without acting unsupervised.
 It records every action in a tamper-evident log, holds risky tool calls behind a human approval
 gate, and ships a diagnostic that refuses to clear a node when those safeguards are missing. It

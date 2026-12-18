@@ -1,22 +1,34 @@
 {
-  "//": "Networks on chain 40204 whose address books docs.citrate.ai publishes. Edit this file at a new genesis (see README.md, Chain-generated pages); the sha256 pins are written by npm run docs:addresses -- --sync --chain <citrate-chain>.",
+  "//": "Networks on chain 40204 whose address books docs.citrate.ai publishes. Edit this file at a new genesis (see README.md, Chain-generated pages); the sha256 pins and the pinned book copies are written by npm run docs:addresses -- --sync --chain <citrate-chain>. book.unpublished: no @citratelabs/chain-config release carries the book, so the page renders from the pinned copy of the chain's root book.",
   "chainId": 40204,
-  "current": "r1007",
+  "current": "tok1b",
   "networks": [
     {
-      "id": "r1007",
+      "id": "tok1b",
       "status": "current",
+      "genesisHash": "0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e",
+      "book": {
+        "file": "content/chain/address-books/tok1b.json",
+        "sha256": "1496cef3522f169b6cd517f1ca7e0b8d5286bd2c34e22c7eec079a6337a20655",
+        "chainPath": "contracts/addresses/40204.json",
+        "unpublished": true
+      }
+    },
+    {
+      "id": "r1007",
+      "status": "archived",
       "genesisHash": "0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631",
       "book": {
         "package": "citrate-book-r1007",
         "file": "40204.json",
         "sha256": "1b908e56f99ef14e0fe260d27e0ce837200ee4bb0884771b5a007ec66a93ca96",
-        "chainPath": "contracts/addresses/40204.json"
+        "chainPath": "contracts/addresses/r1007/40204.root.json"
       },
       "codeSnapshot": {
         "file": "content/chain/address-books/r1007.code-snapshot.json",
         "chainPath": "verification/address-code.snapshot.json"
-      }
+      },
+      "retiredAt": "2026-12-11"
     },
     {
       "id": "r1006",

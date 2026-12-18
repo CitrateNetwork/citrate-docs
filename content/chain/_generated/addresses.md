@@ -6,167 +6,134 @@ org_scope: ~
 source_kind: transcluded
 source: citrate-chain/contracts/addresses/40204.json
 surfaces: [CHAIN-addresses]
-network: r1007
+network: tok1b
 network_status: current
-book_sha256: 1b908e56f99ef14e0fe260d27e0ce837200ee4bb0884771b5a007ec66a93ca96
-book_deployed_at: 2026-11-12T14:00:00Z
+book_sha256: 1496cef3522f169b6cd517f1ca7e0b8d5286bd2c34e22c7eec079a6337a20655
+book_deployed_at: 2026-12-11T16:42:17Z
 status: Implemented
 created: 2026-09-07T00:00:00Z
 author: Citrate team
 nav_order: 5
 ---
 
-These are the contract addresses of network **r1007** on chain 40204 (Citrate Network).
-The page is rendered at build time from the published package `@citratelabs/chain-config@0.3.0` (book sha256 `1b908e56f99ef14e`), which is the canonical federation address
-book `citrate-chain/contracts/addresses/40204.json`. The addresses are not copied by hand. The book is for the chain whose block 0 is `0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631`. Before you trust any address, check that `eth_getBlockByNumber("0x0", false)` on your RPC returns that hash.
+These are the contract addresses of network **tok1b** on chain 40204 (Citrate Network).
+The page is rendered at build time from a pinned copy of the chain's root book (`content/chain/address-books/tok1b.json`, sha256 `1496cef3522f169b`), which is the canonical federation address
+book `citrate-chain/contracts/addresses/40204.json`. The addresses are not copied by hand. The book is for the chain whose block 0 is `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`. Before you trust any address, check that `eth_getBlockByNumber("0x0", false)` on your RPC returns that hash.
 
-At block 3801 (2026-11-12T16:10:30Z), 106 of the 106 application, membership and account-abstraction entries had code on r1007; rows marked **not deployed** had none. A call to an address with no code returns empty data, and a value transfer to one succeeds and strands the
+No getCode probe is recorded for this book. A call to an address with no code returns empty data, and a value transfer to one succeeds and strands the
 value, so check the status column before you send anything. Re-check any address yourself with
 `cast code <address> --rpc-url https://rpc.citrate.ai`.
 
-Programs should read the book, not this page: `npm install @citratelabs/chain-config` and import
-`contracts`, `aaStack`, `memberSBT` and `genesisHash` from it. The RPC endpoint is `https://rpc.citrate.ai` and the
-genesis deployer is `0xE92A75519e9915E57d88E4e207e4EbcB3664cf23`.
+Programs should read the book, not this page. No release of `@citratelabs/chain-config` carries this network's book; the release on npm today carries a retired network, so read `citrate-chain/contracts/addresses/40204.json` directly and check its `genesisHash`. The RPC endpoint is `https://rpc.citrate.ai` and the
+genesis deployer is `0x00000000000000000000000000000000000ce2e0`.
 
 ## Networks
 
-- [r1007](/chain/addresses/r1007): current, block 0 `0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631`
+- [tok1b](/chain/addresses/tok1b): current, block 0 `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`
+- [r1007](/chain/addresses/r1007): retired 2026-12-11, block 0 `0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631`
 - [r1006](/chain/addresses/r1006): retired 2026-11-12, block 0 `0xa3651a272fe411948cbb4cf7cca4cee44be4248d32ab4376cea7636821c6cdd4`
 - [r1005](/chain/addresses/r1005): retired 2026-11-10
 
 ## Core contracts
 
+Every contract in block 0 of this network. A contract that is not in this table is not on this network:
+the book lists what exists and never a placeholder address.
+
 | Contract | Address | Status |
 |---|---|---|
-| `ModelRegistry` | `0x4c367f7742059b5bf39f6fbe5837ce6164afd33f` | deployed |
-| `WrappedSALT` | `0xaa918302b94a4b0e75e01e019cc6b819b4f7c906` | deployed |
-| `AgentDecisionRegistry` | `0x74eb3393d3be1b732adf5002334383dbfbe28f8d` | deployed |
-| `SpecRegistry` | `0xba9aa1ca90de62d0857839420491899abb2826d4` | deployed |
-| `IPFSIncentives` | `0xce5e13bf7c9d7320b4cafd0ef326febfba95dd52` | deployed |
-| `X402Facilitator` | `0x0c5167e9b1db3423ad2c068edc51da84db03dc44` | deployed |
-| `X402Paywall` | `0x30e1dcca7a222fdaeef2e1410d2d49ee8fb9ab44` | deployed |
-| `ContributionAccounting` | `0x621395beb46a6f59c0e3a94ba5248db94af1896f` | deployed |
-| `NematocystSlashing` | `0xce8dc4f9bd74729f275a84184cf245f5aad7cbf1` | deployed |
-| `MarketMakerAllocation` | `0x63dd6c064db0c54513b6711887a2c9284b755348` | deployed |
-| `ModelMarketplace` | `0xb7ea46dc2ecaed8595149b415f25e5b7d806278a` | deployed |
-| `InferenceRouter` | `0x165b811cdf1edd330d3ed77b87da38e9e0c9bd0f` | deployed |
-| `LoRAFactory` | `0x62e9aabec26288e60db2503f518eacf9cdcc8890` | deployed |
-| `LearningPool` | `0xba5c9c886d65a969d02e40d7fbbade316ad81e66` | deployed |
-| `LearningCycleManager` | `0xff400ad31c9f203d4a0a0d744833a135ac951268` | deployed |
-| `ClassroomRegistry` | `0xe2b56b2bfcaeb3c8d14400184eab01bbc980cc05` | deployed |
-| `MentorMatcher` | `0xa29d2ad464c579de580ce72951f1d01f48d49879` | deployed |
-| `ComputeVerifier` | `0xbaa6cc72886a5958e3902470fca17d471e563449` | deployed |
-| `ComputeMarketplace` | `0x2fec2ac1dde3a1a749c84d487738904cd2ed50c2` | deployed |
-| `ComputePool` | `0x7fbe2cb7c983d7b732fb2b8cb91fbbb2ee841787` | deployed |
-| `HeartbeatMonitor` | `0x7add85321992306e106a82345bc7867a5c557747` | deployed |
-| `DisputeResolution` | `0xbc3f09bd846bdb04f70b7b905fc5d34801b1f14a` | deployed |
-| `ComputePricingOracle` | `0xc3b66ef29726dfd3bb27e7c841efa664634a5027` | deployed |
-| `StablecoinTreasury` | `0xb2c19472903ab7d9298ac1dabdfd37b2e3b25158` | deployed |
-| `BulkComputeGateway` | `0x37a9dec7ea9b7e7ef6fd9d094540d22933ddd8d0` | deployed |
-| `TestnetFarmingAccounting` | `0x866b40857af3105043c1c932f8728a3058173839` | deployed |
-| `TreasuryGovernor` | `0xf3591f9ec1738508f648dfc252d4a3493a1dfd6c` | deployed |
-| `InstitutionalVault` | `0x9fea5d6bcfa82fa5879a7061381b40647aa67938` | deployed |
-| `ClassroomClusterV1` | `0x6015f82f95762e3a31205a4f6c391410652301f9` | deployed |
-| `BudgetAllocation` | `0xcc98a91155e170bdc4d92b2d425dd13b44cdb4cf` | deployed |
-| `CashoutRequest` | `0x82775eadc5803861f99d90b43dc6ebc0390edaff` | deployed |
-| `AIModelRegistryPortable` | `0xda30a0408b1690afa739fb63901a6608547f4da6` | deployed |
-| `AIInferenceRouterPortable` | `0x02912ede26224b5ab217f30a2b66e285d914f03d` | deployed |
-| `AILearningCycleCorePortable` | `0x696e330dfca80a870dbcaf4d0b08155d0b828e2c` | deployed |
-| `ModelAccessControl` | `0xb562faf611c903de86976f519401c967b8f8f97b` | deployed |
-| `TEEAttestationRegistry` | `0xa6b7a6c1e6a7388a29352bd12a26cbc25c63c4da` | deployed |
-| `ComputePoolTraining` | `0x736034d7a01f1e9c1812c6404564e64cf22decbc` | deployed |
-| `ValidatorRegistry` | `0xf511327ef586908bc34990621e3624d5de4131cd` | deployed |
-| `CitrateMemberSBT` | `0x883165132776171fbcfde2d3c789ef5bdb0d060d` | deployed |
-| `MemberBond` | `0x25118a63b614901c1871fef91b447602e11e1e9b` | deployed |
-| `MembershipStakeVaultImpl` | `0x46eae8b70644f5d3e0c67faa16a9f2383246f211` | deployed |
-| `MembershipStakeVault` | `0xd6632ea2179d047d2460f1de90abcc519839555e` | deployed |
-| `EduForwarder` | `0x9fb93ee5607accb7ac3cff7987f2ed9528caacce` | deployed |
-| `GovernanceTimelock` | `0x038bc87f5c0a0204127e47f4f6cc5348094dd467` | deployed |
-| `GovernanceMultisig` | `0x3975c796e3ca6825de3c8ac7dae0820a1c0b2c5c` | deployed |
-| `GuardianTimelock` | `0x1f1883c468a145d3dd8771a72182e74aa4c70200` | deployed |
-| `GuardianMultisig` | `0xc6ed3ed2a3a302f1ed2249fb43e94808c9fbaf1d` | deployed |
-| `GuardianCanceller` | `0xf84cb95142c876d44df1ea0c817838b440a4256d` | deployed |
-| `TeamVesting_team_1` | `0x2a60d582019e002dce914c8a24f28435605a47be` | deployed |
-| `FederatedRoundLedger` | `0x25fc02fbfad9589d0dde84f858d0962bfa0253c5` | deployed |
-| `PatronageLedger` | `0x41f68b9e710585b064459a0ec706148fbf503659` | deployed |
-| `AgentDecisionRegistryV2` | `0xbd7996c4fde4116cbeaf0c796378f45828b135b2` | deployed |
-| `AgentSBT` | `0xa087094ffaaf774c22d594520b39e3b1a66e32f2` | deployed |
-| `AggregationChallenge` | `0x88128d3f666f46f8d6aa5aa2e72c07379d2c560e` | deployed |
-| `AnchorRegistry` | `0xab87534ef027b52bb6233e889f758767127bf47a` | deployed |
-| `BenchmarkRegistry` | `0x1231b7629d7febd3bf24b0ce8788b944b10242c5` | deployed |
-| `CapsuleRegistry` | `0x46a3a5be60d919f30de3cb3d545709c557e9ef02` | deployed |
-| `ComplianceRegistry` | `0xd504c9ac2a36b6ac13150d14315e27977971c145` | deployed |
-| `ComputePoolPipeline` | `0xafa0a4a75b4e135930eff30c856612904bf3eafd` | deployed |
-| `FacilitySBT` | `0x5980214bea79d4174df69d604f913bd469adca4c` | deployed |
-| `FacilitySBTImpl` | `0x58ac5816c42a3d293552fe368c4db53b89edb02c` | deployed |
-| `IPFSIncentivesV2` | `0x23ae921cc49ed1dd3435696a274608605335b2dd` | deployed |
-| `IPFSIncentivesV3` | `0xc596caab803219f0f5b7e8639c0cfd3b3248b268` | deployed |
-| `InstitutionTreeV1` | `0x539315c9f43580d67e572b9ec305f5aa167f52c1` | deployed |
-| `KYCRegistry` | `0x4270895ff826b1093976f892fba8ae02fb8fdf5d` | deployed |
-| `NetworkSBT` | `0x7e7a5a040efc5d7f1900ecc25e0e7f775b417345` | deployed |
-| `NetworkSBTImpl` | `0x01d34046343a171ec7cd4db8978adbab095ef955` | deployed |
-| `OrganizationSBT` | `0x960bc81a48f29cf1912ac29b2b15203ebd35dda6` | deployed |
-| `SkillRegistry` | `0xbedad7a474785ecb27fc0aa02ca583bdb3761a49` | deployed |
-| `AppRegistry` | `0xe6fa75fb5aca6b0824edd5cfd3efeaa5d82ea2e4` | deployed |
-| `AuditBundleRegistry` | `0x784a6fbc97766b000998b00e38ad1110461ca984` | deployed |
-| `CapabilityGrant` | `0xcc0e43ba3cee0de6a5d1942bce41d1d48584671e` | deployed |
-| `ClassificationRegistry` | `0xdbf07d10f27011d0a7bbb0e73804393854c4ff11` | deployed |
-| `ContradictionLedger` | `0xbe6d4e2ccb72181588c25e0689ec5a662f7fea95` | deployed |
-| `CrossOrgEnvelope` | `0x5685fc31158553d7f93f01c7ee0f5871eaeb2949` | deployed |
-| `CrossOrgIndex` | `0xb35adeca982129687aa07b03ad446f48bf0db010` | deployed |
-| `DefensePrimeComplianceRegistry` | `0xabfe0c9d358ce8af37dc4d50aa4eaebdb250c914` | deployed |
-| `DefensePrimeFLScopeIndex` | `0x9ee2bf0fac5b57ee83431ae8a76a3085d846212b` | deployed |
-| `EntityRegistry` | `0x7cac6481c4352a00a443da2d07bc558282bd5099` | deployed |
-| `GovernanceProtocolFactory` | `0xa37244e0097e02328fd5e32d1392e72f49edbda1` | deployed |
-| `GovernanceTemplateRegistry` | `0xbbc275117f157affdf7a50c067dfa1cf73baa5bf` | deployed |
-| `MeetingRegistry` | `0x3295ba290f983071fa6924a91ec6417a11fe4b4c` | deployed |
-| `MoqRegistry` | `0x019b077cb8188150fa1d563e01107d13e827a574` | deployed |
-| `MultiSigEnvelope` | `0x7e893a47434486f39bfa4cd157e5346315371f48` | deployed |
-| `PartProvenanceRegistry` | `0x5d8362d8ebdf4a6a20a7164d7865f6ed30d40142` | deployed |
-| `PolicyBinding` | `0x2e7b88f0c5ced218c9a825ef2510900aaa625923` | deployed |
-| `Quorum.AnchorRegistry` | `0x902d63e13fadd0669ad8ebfc03fbfe78f8fc4a21` | deployed |
-| `ReleaseManifestRegistry` | `0xd6a8b3134340ca1e78843db5eb6640b1dbbc8b20` | deployed |
-| `RoleEscalation` | `0x6c3f7903d12c28b976d8170e3a5639ec420cb65c` | deployed |
-| `RoleGrantTenantIndex` | `0x1309f2120e69fd9598ccf171b70d645033c358e9` | deployed |
-| `Sortition` | `0xab30a3db0b5904fefe62bd7ec7292bc32f36628e` | deployed |
-| `SponsorEvidenceRegistry` | `0x2d04435e49393d7816f4e35e5c8406e76ab99cf1` | deployed |
-| `SupplierRegistry` | `0x8cff9083202b19a8201d5cdeadbfca41fedc5efc` | deployed |
-| `TenantHierarchy` | `0x92f2bc7e1b33841de1b138fe28cf202222562cc3` | deployed |
-| `TinaWorkpaperRegistry` | `0x086f128ed3babdfde8b556bb9458216e6e720b52` | deployed |
-| `TripwireRegistry` | `0x6da8d9fe0647ef68930d917aebdfdd5f379af6e8` | deployed |
-| `VoteAllowance` | `0xc98df3ede1d913e5c304be9e1239db90f56343a0` | deployed |
+| `AgentSBT` | `0x0efb71e3a05b97b5a4c33b9e79cd53d9006714de` | not probed |
+| `AttestorRegistry` | `0x5bf351473d0cb68806325e97d617e1ff68b8e87a` | not probed |
+| `Burner` | `0xe378f841d4134c2f3566c8b5e5b180500c23f621` | not probed |
+| `CitrateMembershipVerifierV2` | `0x9e6f0daef9ddec7bc5b595c18448312673205abd` | not probed |
+| `DatasetRegistry` | `0xc327a049a5921802c11f3489b9ab2694e2747925` | not probed |
+| `EmergencyPause` | `0x9383abe68d1265ab319410cf1959cba7088e3cdb` | not probed |
+| `EntryPoint` | `0x6d4179b8d1e8a0e66eefd1726782aaf7f519019c` | not probed |
+| `FLRoundVerifier` | `0x4b3bb025d8ad5fa99aeb086c0cbeb314e610c070` | not probed |
+| `FederatedRoundLedger` | `0x3c3c3f978cf13888d57caa63fe14b24b1470f55e` | not probed |
+| `FeeRouter` | `0x9b147c1801108ad7e30ff0c73ac362865ee68888` | not probed |
+| `GovernanceTimelock` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | not probed |
+| `GovernedParameters` | `0x431806cd3f3322623009693cb77f3e46cdb8ea78` | not probed |
+| `GuardianCancellerV2` | `0xca52a654fe238ff7d9f390271be2317c7492ad35` | not probed |
+| `GuardianRecoveryModule` | `0x31470b4d70b4437519169d2b07d58379757ed3bc` | not probed |
+| `GuardianRecoveryModuleV2` | `0xa9c10dd0e94e0f93000958e47fd88bbcc1be1ec1` | not probed |
+| `InferenceRouter` | `0x9f150242f2788d5bdea92fa61e934785574ba649` | not probed |
+| `MemberSBTv2` | `0xb35848ea81b1070849641d382b6052b486c7ad3c` | not probed |
+| `ModelRegistry` | `0xffaaff22a2383839ae7d7ba5e8d08c192453e5ca` | not probed |
+| `NodeGrantPool` | `0xb5033704675414a784e0b82a4d8dba7e18b635cb` | not probed |
+| `OrgBudgets` | `0x9d9449930b989e3216ebaedb82f3550b33b1269f` | not probed |
+| `OrganizationSBT` | `0x527f1ffb5c95ab481f83e961590b84b409788cd0` | not probed |
+| `PQAccount` | `0x9a3086fe346a8da51e17a2d89e36d5e74fdee4d8` | not probed |
+| `PQAccountFactory` | `0x24f277ecf319748da2bf58b217b3de9009b0fa5b` | not probed |
+| `Paymaster` | `0x3a515eed7191df0f8b453ecd974b6551c9a7d258` | not probed |
+| `PrivilegedSunset` | `0x5e507ab74f257fe2e66b82f71d466474c8481a0f` | not probed |
+| `ProviderRegistry` | `0x76e4cc001037eb6c4fcc603fd36e490dfa58c39a` | not probed |
+| `SbtGovernor` | `0xf250bc1437fb71070d29885c733be92e66dd4ce6` | not probed |
+| `SenderCreator` | `0x15d87fe188c2d8de351a2849275e8e6402fd9f20` | not probed |
+| `StakingTiers` | `0x7d6ec9ccec16f96578c26376887987a88259175d` | not probed |
+| `TaskVerifier` | `0xe4cdb77f829e719bebf49267d312ec34a2c124b3` | not probed |
+| `TeamVesting` | `0x86a1399150bd7908f06f1b8b9f9049d1b91c4900` | not probed |
+| `Treasury` | `0x9346ed3b72a6d91eca7ac03f7ad852b81ebd8829` | not probed |
+| `UsageReceipts` | `0xe9233f894c75861c90f5b3e9f603ead4f95917b5` | not probed |
+| `ValidatorRegistryV2` | `0x00076bab33b52ea8423d14074c5e26e9cf3c80b4` | not probed |
+| `WorkAttestations` | `0xa051556a188401b007accbb6952aed911a5e2915` | not probed |
+| `WorkMarket` | `0x8e7669f170bd20df8af7f6d73a36873d85ad6bb3` | not probed |
 
 ## Membership
 
-The membership soulbound token and stake vault are top-level entries in the book. They are deployed by
-nonce rather than through the CREATE2 factory, so their addresses can change at every new genesis; always
-read them from the book.
-
-| Contract | Address | Status |
-|---|---|---|
-| `CitrateMemberSBT` | `0x883165132776171fbcfde2d3c789ef5bdb0d060d` | deployed |
-| `MembershipStakeVault` | `0xd6632ea2179d047d2460f1de90abcc519839555e` | deployed |
+`CitrateMemberSBT` and `MembershipStakeVault` are not on this network. The membership contracts this network does have are in the core table above: `MemberSBTv2`, `CitrateMembershipVerifierV2`, `NodeGrantPool`, `OrganizationSBT`, `AgentSBT`.
 
 ## Account abstraction
 
-The Citrate Keyring account stack (ERC-4337). See [the Keyring section](/aa/identity) for how these fit
-together.
+This book has no `aaStack` block. An account contract of an earlier network that the core table does not
+list is not on this network. The account contracts this network does have are in the core table above: `EntryPoint`, `SenderCreator`, `PQAccount`, `PQAccountFactory`, `Paymaster`, `GuardianRecoveryModule`, `GuardianRecoveryModuleV2`.
+
+## Genesis deployer
 
 | Contract | Address | Status |
 |---|---|---|
-| `EntryPoint` | `0x97d5391a647429233e202f99231743c53a648f3c` | deployed |
-| `CitrateWallet` | `0x2d742b98d867fc7363f530dd6d756622e4eb768d` | deployed |
-| `CitrateWalletFactory` | `0x6ee3b59099c9c812cdf1c9e7e6ff166b2558434c` | deployed |
-| `CitratePaymaster` | `0x5a1e2d73f8154a01a78b56e551c977cb8327ff56` | deployed |
-| `WebAuthnP256Validator` | `0x0f421a99a0b8f6138dea12f45a523cb896d09fc7` | deployed |
-| `CitrateECDSAValidator` | `0xd2d35421379ae5b461e216bfcdd1b7e6a64bbc40` | deployed |
-| `GuardianRecoveryModule` | `0x0a909769160c1945401b8f37a9310d37dbb6a891` | deployed |
+| `ArachnidDeterministicDeployer` | `0x4e59b44847b379578588920ca78fbf26c0b4956c` | not probed |
+
+## Block-0 accounts
+
+The accounts created in block 0, by the name the book gives them.
+
+| Account | Address | Status |
+|---|---|---|
+| `RESERVE_A` | `0xf34edc579484f89b31aa453550a91923eb164f30` | not probed |
+| `RESERVE_B` | `0xe33367425f95e4aa455b39ff9abbbf6b421f32b2` | not probed |
+| `RESERVE_C` | `0x46e7c6520b93663e7fed59924ebfb0fd0e156487` | not probed |
+| `beneficiary:TeamVesting` | `0x3ae5031cd8fea18fd8b11413d9cbe0fb057f40c3` | not probed |
+| `producer:0` | `0x87e735af7308e3564554edadb26cc647ac3b9fa3` | not probed |
+| `producer:1` | `0xbac14a862140cb5c7905a1e4518b6b4acfdaf619` | not probed |
+| `producer:2` | `0x886bb9ec178b126191a400f8d0f55c449ba1e490` | not probed |
+| `producer:3` | `0xa97b5835ab78922cbbb81dc253786ac7b2a637f1` | not probed |
+| `producer:4` | `0x8dd04050a873cf4713af494b3e4489c5a98b0f5d` | not probed |
+| `producer:5` | `0xe94897c9931ffce1568810fcf6aec7a1efaaffc1` | not probed |
+| `producer:6` | `0x91d8a0b61add3c44a63756fe9783206b0910bc1c` | not probed |
+| `role:Emergency` | `0x914eafcdc21a5958998e980371ba9f003f9d475c` | not probed |
+| `role:FLCommitter` | `0xd2417856e5058da99267491ae5bd1a26bfaf9139` | not probed |
+| `role:FLCoordinator` | `0x9f121113071b8d0f8cce490b13d028f961f7679b` | not probed |
+| `role:Guardian` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | not probed |
+| `role:InitialAttestor` | `0xc0969503a43d6369eab40c955ced6c5dd737834f` | not probed |
+| `role:Orchestrator` | `0x49dfe6449a58d3ebe12abc88c4c203f8c3cb8331` | not probed |
+| `role:PaymasterOwner` | `0x39bc05891e0dd181d8210f5729f1b7e110bc20e3` | not probed |
+
+| Entry | Address | Status |
+|---|---|---|
+| `emissionPoolHolder` | `0x000000000000000000000000000000c17a7ee001` | holder address (not a contract) |
+
+## Governance
+
+| Role | Address | Status |
+|---|---|---|
+| `GOVERNANCE` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | not probed |
+| `GUARDIAN` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | not probed |
 
 ## Precompiles
 
 Precompiles are fixed genesis addresses. This table is the book's own `precompiles` block; the full set,
-including the agent precompiles and which addresses contract code can reach, is on
-[precompile addresses](/chain/precompile-addresses).
+including the agent precompiles, which addresses contract code can reach and which are retired on this
+network, is on [precompile addresses](/chain/precompile-addresses).
 
 | Contract | Address | Status |
 |---|---|---|
@@ -177,7 +144,6 @@ including the agent precompiles and which addresses contract code can reach, is 
 | `ModelBenchmark` | `0x0000000000000000000000000000000000000105` | precompile (no code by design) |
 | `ModelEncryption` | `0x0000000000000000000000000000000000000106` | precompile (no code by design) |
 | `TensorCommit` | `0x0000000000000000000000000000000000000107` | precompile (no code by design) |
-| `InferenceProofVerify` | `0x0000000000000000000000000000000000000108` | precompile (no code by design) |
 | `MerkleVerifyTensor` | `0x0000000000000000000000000000000000000109` | precompile (no code by design) |
 | `TensorMatmulQ16` | `0x000000000000000000000000000000000000010a` | precompile (no code by design) |
 | `TensorDotQ16` | `0x000000000000000000000000000000000000010b` | precompile (no code by design) |
@@ -188,6 +154,8 @@ including the agent precompiles and which addresses contract code can reach, is 
 | `BelnapAggregate` | `0x0000000000000000000000000000000000000110` | precompile (no code by design) |
 | `RoutingInference` | `0x0000000000000000000000000000000000000111` | precompile (no code by design) |
 | `Ed25519Verify` | `0x0000000000000000000000000000000000000120` | precompile (no code by design) |
+| `Mldsa65Verify` | `0x0000000000000000000000000000000000000123` | precompile (no code by design) |
+| `StarkVerify` | `0x0000000000000000000000000000000000000131` | precompile (no code by design) |
 | `X402Eip712Verify` | `0x0000000000000000000000000000000000000200` | precompile (no code by design) |
 | `X402TransferAuthVerify` | `0x0000000000000000000000000000000000000201` | precompile (no code by design) |
 | `X402BatchPaymentVerify` | `0x0000000000000000000000000000000000000202` | precompile (no code by design) |
