@@ -7,6 +7,7 @@ source_kind: linked
 source: docs/AGENTILE_WORKFLOW.md
 surfaces: [METH-workflow]
 audited_against_sha: cd729ed
+nav_order: 5
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -58,8 +59,10 @@ The common anti-patterns, each of which breaks a rule: status kept in chat (Rule
 workstream (Rule 9); editing a closed sprint (Rule 3); a `TODO:` in production (Rule 1); a dependency with
 no manifest entry (Rules 11 and 12); a force-push taken without asking (Rule 10).
 
-Convenience skills (`/sprint kickoff|daily|close|status`, `/journal`, `/case-study`, `/audit-drive`)
-automate the file-shuffling, but the methodology works with nothing more than git and an editor.
+The skills in [CitrateNetwork/agentile-skills](https://github.com/CitrateNetwork/agentile-skills) (`agentile`,
+`red-green`, `retro`, `journal`, and the rest) automate the file-shuffling, but the methodology works with
+nothing more than git and an editor. [Agentile in depth](/methodology/agentile) covers the method order inside
+each work package, and [adopting Agentile](/methodology/adopt) shows the lifecycle in a standalone repository.
 
 ## Access and canon
 
