@@ -15,7 +15,7 @@ author: Larry Klosowski
 ---
 
 Agentile does not need Citrate. Nothing in the method depends on our network, our repositories, or our
-federation manifest, and the portable skills say so in their own README. This page is a quick start for
+federation manifest, and the portable skills are written for any repository. This page is a quick start for
 bringing the method into any repository, followed by two worked examples: a small web app and a Rust
 service. If you have not read it yet, [Agentile in depth](/methodology/agentile) explains what each piece is
 for.
@@ -39,7 +39,7 @@ something a person would have missed.
 ### Step 1: install the skills
 
 **Agentile skills** ([github.com/CitrateNetwork/agentile-skills](https://github.com/CitrateNetwork/agentile-skills),
-public, MIT). In Claude Code:
+public, Apache-2.0). In Claude Code:
 
 ```text
 /plugin marketplace add CitrateNetwork/agentile-skills
@@ -348,14 +348,30 @@ Complete(w, j) == /\ <<w, j>> \in believes
                   /\ believes' = believes \ {<<w, j>>}
                   /\ holder' = [holder EXCEPT ![j] = "none"]
 
-Next == \E w \in Workers, j \in Jobs : Acquire(w, j) \/ Expire(j) \/ Complete(w, j)
+Finished == /\ \A j \in Jobs : done[j] = 1        \* every job done: stutter, not deadlock
+            /\ UNCHANGED vars
+
+Next == \/ \E w \in Workers, j \in Jobs : Acquire(w, j) \/ Expire(j) \/ Complete(w, j)
+        \/ Finished
 Spec == Init /\ [][Next]_vars
 AtMostOnce == \A j \in Jobs : done[j] <= 1
 ====
 ```
 
-With the fencing line deleted, TLC finds the trace in seconds: worker A acquires, its lease expires, worker
-B acquires and completes, then A completes too. That trace becomes the first failing test. The spec and its
+Run it with two workers and two jobs:
+
+```text
+CONSTANTS
+  Workers = {w1, w2}
+  Jobs = {j1, j2}
+SPECIFICATION Spec
+INVARIANT AtMostOnce
+```
+
+As written, TLC reports no error (121 distinct states); the `Finished` step lets the model stutter once every
+job is done instead of reporting a deadlock. With the fencing line deleted, TLC finds a six-state trace in
+under a second: worker A acquires, its lease expires, worker B acquires, and then both complete. That trace
+becomes the first failing test. The spec and its
 TLC output go in `.agentile/formal/`, and the formal-spec ratchet moves from 0 to 1.
 
 **Failing test plus tripwire.** `tests/lease.rs::stale_holder_cannot_complete` replays the TLC trace against
@@ -413,4 +429,5 @@ Install commands checked on 2026-12-17 against the README of CitrateNetwork/agen
 (no release tags published at that date) and trailofbits/skills at `c8b8821`. The `.agentile/` layout, the
 method order, and the ratchet axes come from the `agentile` plugin 0.1.2. Status: Implemented for the method
 and the install commands. The CI snippets and the two worked examples are illustrative, not taken from a
-running repository.
+running repository. The Lease module was model-checked as printed with TLC 1.8.0 on 2026-12-18: no error with
+the fencing check, and an `AtMostOnce` violation without it.

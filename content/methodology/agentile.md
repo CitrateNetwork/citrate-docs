@@ -21,7 +21,7 @@ companion pages show how to [adopt it in your own project](/methodology/adopt) a
 [pair it with the Trail of Bits skills](/methodology/trail-of-bits).
 
 **Skills packages.** The method ships as a Claude Code plugin marketplace:
-[github.com/CitrateNetwork/agentile-skills](https://github.com/CitrateNetwork/agentile-skills) (public, MIT).
+[github.com/CitrateNetwork/agentile-skills](https://github.com/CitrateNetwork/agentile-skills) (public, Apache-2.0).
 The security and testing skills we pair it with come from
 [github.com/trailofbits/skills](https://github.com/trailofbits/skills). Install commands are on the
 [adoption page](/methodology/adopt#step-1-install-the-skills).
