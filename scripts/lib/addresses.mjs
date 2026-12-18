@@ -4,7 +4,14 @@
 // the npm package @citratelabs/chain-config; this repo installs each network's release under its own
 // alias (package.json: "citrate-book-<network>": "npm:@citratelabs/chain-config@<version>"), so the
 // build has the book without a chain checkout. A network retired before the package existed is kept as
-// a frozen copy of the chain's archived book under content/chain/address-books/.
+// a frozen copy of the chain's archived book under content/chain/address-books/. A current network whose
+// book no release carries yet is a pinned copy of the chain's root book there too (`book.unpublished`, or
+// `book.packagePending` once the release that will carry it is named).
+//
+// Two book shapes are read. The earlier one has `contracts`, the top-level membership pair and an `aaStack`
+// block. The TOK1B one (`bookKind: "tok1b"`) has `contracts`, `genesis`, the block-0 `accounts`,
+// `governance` and `emissionPoolHolder`, and no `aaStack` block or membership pair: a contract it does not
+// list is not on that network, and the page says so instead of showing an earlier network's address.
 //
 // content/chain/networks.json is the registry: which networks exist, which one is current, where each
 // book comes from, the sha256 of its bytes and its block-0 hash. A book whose bytes or genesis hash do not
@@ -36,8 +43,12 @@ export function loadRegistry(root) {
     if (!["current", "archived"].includes(n.status)) throw new Error(`${REGISTRY}: ${n.id}: status must be current or archived`);
     if (!n.book || !/^[0-9a-f]{64}$/.test(n.book.sha256 || "")) throw new Error(`${REGISTRY}: ${n.id}: book.sha256 missing`);
     if (!n.book.chainPath) throw new Error(`${REGISTRY}: ${n.id}: book.chainPath missing`);
-    if (n.status === "current" && !n.book.package && !PENDING.test(n.book.packagePending || "")) {
-      throw new Error(`${REGISTRY}: ${n.id}: the current network must come from the published package, or name the pending release in book.packagePending`);
+    if (n.book.unpublished !== undefined && n.book.unpublished !== true) throw new Error(`${REGISTRY}: ${n.id}: book.unpublished must be true or absent`);
+    if (n.book.unpublished && (n.book.package || n.book.packagePending)) {
+      throw new Error(`${REGISTRY}: ${n.id}: book.unpublished says no release carries this book; it cannot sit next to book.package or book.packagePending`);
+    }
+    if (n.status === "current" && !n.book.package && !n.book.unpublished && !PENDING.test(n.book.packagePending || "")) {
+      throw new Error(`${REGISTRY}: ${n.id}: the current network must come from the published package, or name the pending release in book.packagePending, or say that none is named yet with book.unpublished`);
     }
     if (n.book.packagePending && !PENDING.test(n.book.packagePending)) throw new Error(`${REGISTRY}: ${n.id}: book.packagePending must be @citratelabs/chain-config@x.y.z`);
   }
@@ -62,7 +73,7 @@ export function resolveBook(net, root) {
     source = { kind: "npm", package: net.book.package, name: pkg.name, version: pkg.version };
   } else {
     file = path.join(root, net.book.file);
-    source = { kind: "vendored", file: net.book.file, ...(net.book.packagePending ? { pending: net.book.packagePending } : {}) };
+    source = { kind: "vendored", file: net.book.file, ...(net.book.packagePending ? { pending: net.book.packagePending } : {}), ...(net.book.unpublished ? { unpublished: true } : {}) };
   }
   const bytes = fs.readFileSync(file);
   const digest = sha256(bytes);
@@ -97,10 +108,25 @@ const SECTIONS = [
   ["aaStack", "aaStack"],
   ["precompiles", "precompiles"],
 ];
+// The TOK1B shape. `holder` is the single top-level `emissionPoolHolder` entry.
+const TOK1B_SECTIONS = [
+  ["contracts", "contracts"],
+  ["genesis", "genesis"],
+  ["accounts", "accounts"],
+  ["governance", "governance"],
+  ["holder", ""],
+  ["precompiles", "precompiles"],
+];
+
+export const isTok1bBook = (book) => book?.bookKind === "tok1b";
+const sectionsOf = (book) => (isTok1bBook(book) ? TOK1B_SECTIONS : SECTIONS);
 
 function sectionEntries(book, section) {
   if (section === "membership") {
     return ["CitrateMemberSBT", "MembershipStakeVault"].filter((k) => typeof book[k] === "string").map((k) => [k, book[k]]);
+  }
+  if (section === "holder") {
+    return ["emissionPoolHolder"].filter((k) => typeof book[k] === "string" && ADDR.test(book[k])).map((k) => [k, book[k]]);
   }
   return Object.entries(book[section] || {}).filter(([, v]) => typeof v === "string" && ADDR.test(v));
 }
@@ -108,28 +134,74 @@ function sectionEntries(book, section) {
 // Every address the page publishes, with its section.
 export function bookAddresses(book) {
   const out = [];
-  for (const [section] of SECTIONS) for (const [name, address] of sectionEntries(book, section)) out.push({ section, name, address });
+  for (const [section] of sectionsOf(book)) for (const [name, address] of sectionEntries(book, section)) out.push({ section, name, address });
   return out;
 }
 
-function table(book, section, codeless, archivedId) {
-  const prefix = SECTIONS.find(([s]) => s === section)[1];
+function table(book, section, codeless, archivedId, heading = "Contract") {
+  const prefix = sectionsOf(book).find(([s]) => s === section)[1];
   const rows = sectionEntries(book, section).map(([name, addr]) => {
     const key = prefix ? `${prefix}.${name}` : name;
     let status;
     if (section === "precompiles") status = "precompile (no code by design)";
+    else if (section === "holder") status = "holder address (not a contract)";
     else if (!codeless) status = "not probed";
     else if (codeless.has(key)) status = "**not deployed** (no code)";
     else status = archivedId ? `had code on ${archivedId}` : "deployed";
     return `| \`${name}\` | \`${addr}\` | ${status} |`;
   });
-  return `| Contract | Address | Status |\n|---|---|---|\n${rows.join("\n")}\n`;
+  return `| ${heading} | Address | Status |\n|---|---|---|\n${rows.join("\n")}\n`;
+}
+
+// The sections of a TOK1B-shaped book. The earlier network's membership pair and aaStack block are not
+// in this book; the page names them as absent so a reader does not go looking for their old addresses.
+function tok1bSections(book, codeless, archivedId) {
+  const has = (n) => typeof (book.contracts || {})[n] === "string";
+  const list = (names) => names.filter(has).map((n) => `\`${n}\``).join(", ");
+  const membership = list(["MemberSBTv2", "CitrateMembershipVerifierV2", "NodeGrantPool", "OrganizationSBT", "AgentSBT"]);
+  const accounts = list(["EntryPoint", "SenderCreator", "PQAccount", "PQAccountFactory", "Paymaster", "GuardianRecoveryModule", "GuardianRecoveryModuleV2"]);
+  return `## Core contracts
+
+Every contract in block 0 of this network. A contract that is not in this table is not on this network:
+the book lists what exists and never a placeholder address.
+
+${table(book, "contracts", codeless, archivedId)}
+## Membership
+
+\`CitrateMemberSBT\` and \`MembershipStakeVault\` are not on this network.${membership ? ` The membership contracts this network does have are in the core table above: ${membership}.` : ""}
+
+## Account abstraction
+
+This book has no \`aaStack\` block. An account contract of an earlier network that the core table does not
+list is not on this network.${accounts ? ` The account contracts this network does have are in the core table above: ${accounts}.` : ""}
+
+## Genesis deployer
+
+${table(book, "genesis", codeless, archivedId)}
+## Block-0 accounts
+
+The accounts created in block 0, by the name the book gives them.
+
+${table(book, "accounts", codeless, archivedId, "Account")}
+${table(book, "holder", codeless, archivedId, "Entry")}
+## Governance
+
+${table(book, "governance", codeless, archivedId, "Role")}
+## Precompiles
+
+Precompiles are fixed genesis addresses. This table is the book's own \`precompiles\` block; the full set,
+including the agent precompiles, which addresses contract code can reach and which are retired on this
+network, is on [precompile addresses](/chain/precompile-addresses).
+
+${table(book, "precompiles", codeless, archivedId)}`;
 }
 
 const sourceLine = (source, sha) =>
   source.kind === "npm"
     ? `the published package \`${source.name}@${source.version}\` (book sha256 \`${sha.slice(0, 16)}\`)`
-    : source.pending
+    : source.unpublished
+      ? `a pinned copy of the chain's root book (\`${source.file}\`, sha256 \`${sha.slice(0, 16)}\`)`
+      : source.pending
       ? `a pinned copy of the chain's root book (\`${source.file}\`, sha256 \`${sha.slice(0, 16)}\`; it gives way to \`${source.pending}\` once that is published)`
       : `a frozen copy of the chain's archived book (\`${source.file}\`, sha256 \`${sha.slice(0, 16)}\`)`;
 
@@ -149,6 +221,23 @@ export function renderNetworkPage({ registry, net, book, snapshot, source, sha25
   const probe = snapshot
     ? `At block ${snapshot.block} (${snapshot.probed_at}), ${live} of the ${app.length} application, membership and account-abstraction entries had code on ${net.id}; rows marked **not deployed** had none.`
     : `No getCode probe is recorded for this book.`;
+
+  const rootBook = `\`citrate-chain/${current.book.chainPath}\``;
+  let programs;
+  if (archived) {
+    programs = current.book.unpublished
+      ? `Programs must not read this record. The live network is ${current.id}; no release of \`@citratelabs/chain-config\` carries its book, and the release on npm today carries a retired network, so read ${rootBook} directly and check its \`genesisHash\`.`
+      : current.book.packagePending
+        ? `Programs must not read this record. The live network is ${current.id}; its book ships in \`${current.book.packagePending}\`, which is not published yet, and the release on npm today still carries an older network, so until then read ${rootBook} directly and check its \`genesisHash\`.`
+        : `Programs must not read this record. The live book is the current release of \`@citratelabs/chain-config\`.`;
+  } else if (source.unpublished) {
+    programs = `Programs should read the book, not this page. No release of \`@citratelabs/chain-config\` carries this network's book; the release on npm today carries a retired network, so read \`citrate-chain/${net.book.chainPath}\` directly and check its \`genesisHash\`.`;
+  } else if (source.pending) {
+    programs = `Programs should read the book, not this page. \`${source.pending}\` carries this network's book but is not published yet; the release on npm today is still the previous network's, so until then read \`citrate-chain/${net.book.chainPath}\` directly and check its \`genesisHash\`.`;
+  } else {
+    programs = `Programs should read the book, not this page: \`npm install @citratelabs/chain-config\` and import
+\`contracts\`, \`aaStack\`, \`memberSBT\` and \`genesisHash\` from it.`;
+  }
 
   const networkLinks = registry.networks
     .map((n) => `- [${n.id}](/chain/addresses/${n.id}): ${n.status === "current" ? "current" : `retired${n.retiredAt ? ` ${n.retiredAt}` : ""}`}${n.genesisHash ? `, block 0 \`${n.genesisHash}\`` : ""}`)
@@ -180,37 +269,40 @@ ${archived ? `${probe} The live RPC now serves ${current.id}, so a \`cast code\`
 value, so check the status column before you send anything. Re-check any address yourself with
 \`cast code <address> --rpc-url ${book.rpcUrl}\`.`}
 
-${archived ? (current.book.packagePending ? `Programs must not read this record. The live network is ${current.id}; its book ships in \`${current.book.packagePending}\`, which is not published yet, and the release on npm today still carries an older network, so until then read \`citrate-chain/${current.book.chainPath}\` directly and check its \`genesisHash\`.` : `Programs must not read this record. The live book is the current release of \`@citratelabs/chain-config\`.`) : source.pending ? `Programs should read the book, not this page. \`${source.pending}\` carries this network's book but is not published yet; the release on npm today is still the previous network's, so until then read \`citrate-chain/${net.book.chainPath}\` directly and check its \`genesisHash\`.` : `Programs should read the book, not this page: \`npm install @citratelabs/chain-config\` and import
-\`contracts\`, \`aaStack\`, \`memberSBT\` and \`genesisHash\` from it.`} The RPC endpoint is \`${book.rpcUrl}\` and the
+${programs} The RPC endpoint is \`${book.rpcUrl}\` and the
 genesis deployer ${archived ? "was" : "is"} \`${book.deployer}\`.
 
 ## Networks
 
 ${networkLinks}
 
-## Core contracts
+${isTok1bBook(book) ? tok1bSections(book, codeless, archived ? net.id : null) : legacySections(book, codeless, archived ? net.id : null)}`;
+}
 
-${table(book, "contracts", codeless, archived ? net.id : null)}
+function legacySections(book, codeless, archivedId) {
+  return `## Core contracts
+
+${table(book, "contracts", codeless, archivedId)}
 ## Membership
 
 The membership soulbound token and stake vault are top-level entries in the book. They are deployed by
 nonce rather than through the CREATE2 factory, so their addresses can change at every new genesis; always
 read them from the book.
 
-${table(book, "membership", codeless, archived ? net.id : null)}
+${table(book, "membership", codeless, archivedId)}
 ## Account abstraction
 
 The Citrate Keyring account stack (ERC-4337). See [the Keyring section](/aa/identity) for how these fit
 together.
 
-${table(book, "aaStack", codeless, archived ? net.id : null)}
+${table(book, "aaStack", codeless, archivedId)}
 ## Precompiles
 
 Precompiles are fixed genesis addresses. This table is the book's own \`precompiles\` block; the full set,
 including the agent precompiles and which addresses contract code can reach, is on
 [precompile addresses](/chain/precompile-addresses).
 
-${table(book, "precompiles", codeless, archived ? net.id : null)}`;
+${table(book, "precompiles", codeless, archivedId)}`;
 }
 
 // Every page: the stable /chain/addresses page for the current network, then one page per network.
@@ -302,6 +394,39 @@ export function staleAddressHits(text, current, retired) {
       if (current.has(al)) continue;
       const r = retired.get(al);
       if (r) hits.push({ line: i + 1, address: a, net: r.net, name: r.name });
+    }
+  });
+  return hits;
+}
+
+// Contract names that only a retired network's book carries. A hand-written page that names one describes
+// source code, not something on the current network, and must say so (NETWORK_STATUS_NOTE).
+export const NETWORK_STATUS_NOTE = /not on the current network/;
+// A page that cites a retired precompile address must say it is retired (RETIRED_PRECOMPILE_NOTE).
+export const RETIRED_PRECOMPILE_NOTE = /retired on the current network/;
+
+export function absentContractNames(root) {
+  const registry = loadRegistry(root);
+  const current = new Set();
+  const absent = new Map();
+  for (const net of registry.networks) {
+    const { book } = resolveBook(net, root);
+    for (const a of bookAddresses(book)) {
+      if (a.section === "precompiles") continue;
+      if (net.status === "current") current.add(a.name);
+      else if (!absent.has(a.name)) absent.set(a.name, net.id);
+    }
+  }
+  for (const n of current) absent.delete(n);
+  return absent;
+}
+
+export function absentNameHits(text, names) {
+  const hits = [];
+  text.split("\n").forEach((line, i) => {
+    for (const m of line.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)`/g)) {
+      const net = names.get(m[1]);
+      if (net) hits.push({ line: i + 1, name: m[1], net });
     }
   });
   return hits;

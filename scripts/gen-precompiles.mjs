@@ -62,6 +62,7 @@ try {
     modRs: fs.readFileSync(MOD_RS, "utf8"),
     agentForkRs: fs.existsSync(AGENT_FORK_RS) ? fs.readFileSync(AGENT_FORK_RS, "utf8") : null,
     bookPrecompiles: book.precompiles,
+    bookKind: book.bookKind,
     descriptions: PRECOMPILE_DESCRIPTIONS,
     chainId: book.chainId,
   });
@@ -81,7 +82,7 @@ const code = writeOrCheck({ outPath: OUT, content: md, check, tag: TAG, root: RO
 if (!check && code === 0) {
   const by = (k) => built.rows.filter((r) => r.kind === k).length;
   console.log(
-    `[${TAG}] wrote ${path.relative(ROOT, OUT)} (${built.rows.length} precompiles: ${by("pure")} pure, ${by("agent")} agent, ${by("hosted")} hosted; agent pin ${built.pin === undefined ? "absent" : built.pin}; chain @ ${sha})`,
+    `[${TAG}] wrote ${path.relative(ROOT, OUT)} (${built.rows.length} precompiles: ${by("pure")} pure, ${by("agent")} agent, ${by("pq")} post-quantum, ${by("hosted")} hosted, ${built.rows.filter((r) => r.retired).length} retired; agent pin ${built.pin === undefined ? "absent" : built.pin}; chain @ ${sha})`,
   );
 }
 process.exit(code);

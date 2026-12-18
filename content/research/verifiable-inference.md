@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Precompile status.** The proof verifier precompile at `0x0108` is retired on the current network: a call to it always fails ([precompile addresses](/chain/precompile-addresses)). What this page says about it describes the source code.
+
 This is the research-angle account of how a contract on the Citrate Network can trust the result of an AI
 computation it did not run. It is a summary for researchers and reviewers; the proving internals that make
 it work are public in the `citrate-chain` repository and are linked rather than reproduced here.

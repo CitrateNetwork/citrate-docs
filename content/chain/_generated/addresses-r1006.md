@@ -13,23 +13,24 @@ book_deployed_at: 2026-01-01T00:00:00Z
 status: Implemented
 created: 2026-09-07T00:00:00Z
 author: Citrate team
-nav_order: 7
+nav_order: 8
 ---
 
-> **Retired network.** r1006 is no longer the live chain (retired 2026-11-12). These addresses are a record. Do not send to them on the live chain: an address with no code accepts a value transfer and strands it. The live addresses are on [Contract addresses](/chain/addresses) (r1007).
+> **Retired network.** r1006 is no longer the live chain (retired 2026-11-12). These addresses are a record. Do not send to them on the live chain: an address with no code accepts a value transfer and strands it. The live addresses are on [Contract addresses](/chain/addresses) (tok1b).
 
 These are the contract addresses of network **r1006** on chain 40204 (Citrate Network).
 The page is rendered at build time from the published package `@citratelabs/chain-config@0.2.0` (book sha256 `2f92030ac33ec594`), which is the canonical federation address
 book `citrate-chain/contracts/addresses/r1006/40204.root.json`. The addresses are not copied by hand. The book is for the chain whose block 0 is `0xa3651a272fe411948cbb4cf7cca4cee44be4248d32ab4376cea7636821c6cdd4`. Before you trust any address, check that `eth_getBlockByNumber("0x0", false)` on your RPC returns that hash.
 
-At block 648047 (2026-11-09T16:34:08Z), 106 of the 106 application, membership and account-abstraction entries had code on r1006; rows marked **not deployed** had none. The live RPC now serves r1007, so a `cast code` check against it says nothing about these rows.
+At block 648047 (2026-11-09T16:34:08Z), 106 of the 106 application, membership and account-abstraction entries had code on r1006; rows marked **not deployed** had none. The live RPC now serves tok1b, so a `cast code` check against it says nothing about these rows.
 
-Programs must not read this record. The live book is the current release of `@citratelabs/chain-config`. The RPC endpoint is `https://rpc.citrate.ai` and the
+Programs must not read this record. The live network is tok1b; no release of `@citratelabs/chain-config` carries its book, and the release on npm today carries a retired network, so read `citrate-chain/contracts/addresses/40204.json` directly and check its `genesisHash`. The RPC endpoint is `https://rpc.citrate.ai` and the
 genesis deployer was `0xe40325ba1f4cf362b203d9fe2b8160312e926c11`.
 
 ## Networks
 
-- [r1007](/chain/addresses/r1007): current, block 0 `0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631`
+- [tok1b](/chain/addresses/tok1b): current, block 0 `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`
+- [r1007](/chain/addresses/r1007): retired 2026-12-11, block 0 `0xcf68634502b4fca1e977ac8dd35aa006bb40c04208d5cd55f1c2b508bba96631`
 - [r1006](/chain/addresses/r1006): retired 2026-11-12, block 0 `0xa3651a272fe411948cbb4cf7cca4cee44be4248d32ab4376cea7636821c6cdd4`
 - [r1005](/chain/addresses/r1005): retired 2026-11-10
 

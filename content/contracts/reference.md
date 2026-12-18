@@ -24,7 +24,7 @@ Two facts shape how you should treat this page. First, addresses drift: the chai
 
 You need three things to call a Citrate contract: its address, its ABI, and the confidence that the address is what you think it is.
 
-1. Get the addresses. The canonical record of what is deployed is `contracts/addresses/40204.json` in the chain repo, the single table every consumer reads. The same set is published on the [chain addresses page](/chain/addresses) with a deployed or not-deployed status on each row. A `@citratelabs/chain-config` package is built in the chain repo (`packages/chain-config`) but is not published to npm yet, so read the JSON directly. Read from one of these rather than copying addresses into your code by hand; they update when the chain is re-rolled, and prose documentation may lag. (`contracts/DEPLOYED_ADDRESSES.md` is superseded and is no longer the source of truth.)
+1. Get the addresses. The canonical record of what is deployed is `contracts/addresses/40204.json` in the chain repo, the single table every consumer reads. The same set is published on the [chain addresses page](/chain/addresses) with a status on each row. The `@citratelabs/chain-config` package is built in the chain repo (`packages/chain-config`), but no release of it carries the current network's book, so read the JSON directly and check its `genesisHash`. Read from one of these rather than copying addresses into your code by hand; they update when the chain is re-rolled, and prose documentation may lag. (`contracts/DEPLOYED_ADDRESSES.md` is superseded and is no longer the source of truth.)
 
 ```bash
 # The book is plain JSON; fetch it from the chain repo and read what you need.
@@ -71,7 +71,7 @@ The address source of truth and the ABI package, named once:
 | Resource | Where it lives |
 |---|---|
 | Canonical address table | `contracts/addresses/40204.json` (also on [/chain/addresses](/chain/addresses)) |
-| Chain config package | `@citratelabs/chain-config`, source in `citrate-chain/packages/chain-config`, not yet published to npm |
+| Chain config package | `@citratelabs/chain-config`, source in `citrate-chain/packages/chain-config`; the releases on npm carry retired networks |
 | ABIs | regenerate with `forge build`, read the `.abi` key of `out/<Contract>.sol/<Contract>.json` |
 
 Chain facts you will need when configuring a client:
@@ -88,7 +88,7 @@ Chain facts you will need when configuring a client:
 
 Public. Contract addresses are public on-chain data, and the ABIs and build commands are open developer reference. No private keys, no credentials, and no operational endpoints appear here. The public RPC hostname is the only network address you need; raw node addresses are not published, and you do not need them.
 
-One pilot caveat carries from the source repo. The deploys are unsigned at this stage, so verification rests on `eth_getCode` cross-checks rather than cosign certificates. The account-abstraction stack (EntryPoint and the rest) is included in the canonical `contracts/addresses/40204.json` under `aaStack`.
+One pilot caveat carries from the source repo. The deploys are unsigned at this stage, so verification rests on `eth_getCode` cross-checks rather than cosign certificates. The current book has no `aaStack` block: the account contracts that exist on the current network are in its `contracts` table, and one it does not list is not on the current network.
 
 ## Source and verification
 

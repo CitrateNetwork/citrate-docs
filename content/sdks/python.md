@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The Python client for Citrate, for data and ML teams who already live in Python. It reads account state,
 deploys models, runs inference, and drives the economic and education managers against a Citrate node. It
 is a secondary client. The canonical, fullest SDK is the JavaScript one at [JavaScript SDK](/sdks/js); read
