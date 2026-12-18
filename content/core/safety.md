@@ -6,7 +6,9 @@ org_scope: ~
 source_kind: authored
 source: citrate-core/src-tauri/src/ceremony.rs, src-tauri/src/wallet.rs, CLAUDE.md, src-tauri/src/node.rs
 surfaces: [CORE-settings, CORE-node]
-audited_against_sha: 2d88191
+audited_against_sha: ede3ca63
+updated: 2026-12-18T00:00:00Z
+branch: docs/062-install-updates
 status: Implemented
 created: 2026-09-07T00:00:00Z
 author: Citrate team
@@ -45,15 +47,24 @@ one without your approval.
 ## Back up your recovery phrase
 
 During setup the app provisions your account and you take responsibility for its recovery phrase. Back it up
-before you rely on the account for anything that matters, especially before you place a stake. The phrase is
+before you rely on the account for anything that matters, before you rely on the account. The phrase is
 the only way to restore the account on another machine; Citrate cannot recover it for you. Keep it offline.
+
+## Your member account key
+
+Since 0.6.1, value on the network is held by your member account, which your first membership mint
+creates. Its ML-DSA-65 key is made and sealed in this device's keychain, and your account key co-signs.
+The member account has no recovery guardians yet: if this device's keychain is lost, the member account
+and the membership minted to it cannot be recovered. See [membership and mint](/core/membership).
 
 ## Updates
 
-Citrate Core updates itself through a signed updater. Take updates when the app offers them. The node binary
-is delivered with the app and matched to it: do not replace the node binary by hand, because a mismatched
-one can sync cleanly while computing a different view of the ledger and quietly fork you off the network.
-Letting the app manage the binary is what keeps your node on the canonical chain.
+Citrate Core updates itself from a signed feed. Since 0.6.0 every update must carry two signatures, a
+classical Ed25519 one and an ML-DSA-65 one, or the app refuses it, and a required update is enforced only
+when its minimum version is itself signed. Take updates when the app offers them. The node binary is
+delivered with the app and matched to it: do not replace it by hand, because a mismatched one can sync
+cleanly while computing a different view of the ledger and quietly fork you off the network. See
+[updates](/core/updates).
 
 ## What to expose
 
