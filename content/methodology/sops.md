@@ -7,6 +7,7 @@ source_kind: authored
 source: per-surface tutorials + repo READMEs
 surfaces: [METH-sops-pub]
 audited_against_sha: cd729ed
+nav_order: 6
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
