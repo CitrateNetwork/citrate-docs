@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 A walk-through of one complete learning round, run locally against the real `citrate-learning` crate, so you can watch the four phases produce an aggregated embedding, a Belnap state vector, and a deterministic learning root. For researchers. The crate-level steps run today; the on-chain steps are marked where they are not yet wired.
 
 ## What it is

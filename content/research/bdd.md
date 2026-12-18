@@ -12,6 +12,8 @@ author: Citrate team
 status: Specified
 ---
 
+> **Precompile status.** The proof verifier precompile at `0x0108` is retired on the current network: a call to it always fails ([precompile addresses](/chain/precompile-addresses)). What this page says about it describes the source code.
+
 This is the behavioral half of how Citrate pins down correctness: a library of Gherkin acceptance
 specifications that say, in plain Given/When/Then steps, what each piece of the system must do before any
 code is written. It is for researchers and reviewers who want to read the protocol as observable behavior.

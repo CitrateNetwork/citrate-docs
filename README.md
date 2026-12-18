@@ -131,6 +131,17 @@ snapshot differs from the chain's copy, so a new genesis on chain `main` turns i
 follows. The `chain-sync-check` workflow runs both checks against `CitrateNetwork/citrate-chain` at the
 repo variable `CITRATE_CHAIN_REF` (default `main`), on every PR and daily.
 
+The generator reads two book shapes: the earlier one (`contracts`, the top-level membership pair, an
+`aaStack` block) and the TOK1B one (`bookKind: "tok1b"`: `contracts`, `genesis`, the block-0 `accounts`,
+`governance`, `emissionPoolHolder`). A contract the current book does not list is not on the current
+network; the page says so and never shows an earlier network's address in its place. While no chain-config
+release carries the current book, its registry entry is a pinned copy of the chain's root book with
+`book.unpublished: true` (no version is named until the chain names one), and the page tells readers to
+read the chain's root book directly. The current network (tok1b) has no getCode snapshot on the chain yet,
+so its rows read "not probed". `truth-lint` also fails a content page that names a contract only a
+retired network's book carries, or cites a precompile address retired on the current network, without
+saying so.
+
 At a new genesis, once chain-config has published the new book (for example `0.3.0` for r1007), the
 chain has archived the old root book, and the new getCode snapshot is on the chain checkout:
 

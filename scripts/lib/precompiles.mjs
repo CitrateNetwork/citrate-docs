@@ -1,5 +1,5 @@
 // Pure logic behind scripts/gen-precompiles.mjs, kept free of I/O so test/gen-precompiles.test.ts can
-// drive it with fixtures. Inputs:
+// drive it with fixtures (the one reader, RETIRED_PRECOMPILE_SHORTS, serves the content lint). Inputs:
 //   - citrate-chain core/execution/src/precompiles/mod.rs: PURE_PRECOMPILE_ADDRESSES (bridged into the EVM
 //     at every height) and AGENT_FORK_PRECOMPILE_ADDRESSES (bridged from the agent fork height). Each
 //     element line reads `module::path::NAME, // 0xNNNN`.
@@ -7,11 +7,21 @@
 //   - the address book's `precompiles` block (name -> padded address), which also lists the hosted
 //     inference family that is not bridged.
 //   - the docs-owned description map (scripts/lib/precompile-descriptions.mjs).
+//   - on the TOK1B network (the book's `bookKind` is "tok1b"): PQ_PRECOMPILE_ADDRESSES, bridged from block
+//     0 on that network only, and TOK1B_RETIRED_PRECOMPILE_ADDRESSES, the addresses that always fail
+//     there. On a book of an earlier network neither applies. Both arrays are optional in the chain source.
+
+import { readFileSync } from "node:fs";
+const fsRead = (f) => readFileSync(f, "utf8");
 
 export const ARRAYS = {
   PURE_PRECOMPILE_ADDRESSES: "pure",
   AGENT_FORK_PRECOMPILE_ADDRESSES: "agent",
 };
+
+// Optional arrays: a chain ref from before the TOK1B network does not have them.
+export const PQ_ARRAY = "PQ_PRECOMPILE_ADDRESSES";
+export const RETIRED_ARRAY = "TOK1B_RETIRED_PRECOMPILE_ADDRESSES";
 
 const shortOf = (n) => "0x" + n.toString(16).toUpperCase().padStart(4, "0");
 const paddedOf = (n) => "0x" + n.toString(16).padStart(40, "0");
@@ -41,6 +51,29 @@ export function parseArray(src, arrayName) {
   return { entries, errors };
 }
 
+// Parse TOK1B_RETIRED_PRECOMPILE_ADDRESSES. Its elements also name standard precompiles
+// (`standard::ECADD.0, // 0x06`). Returns null when the array is absent.
+export function parseRetired(src) {
+  const re = new RegExp(`pub const ${RETIRED_ARRAY}\\s*:\\s*\\[\\[u8;\\s*20\\];\\s*(\\d+)\\]\\s*=\\s*\\[([\\s\\S]*?)\\];`);
+  const m = re.exec(src);
+  if (!m) return null;
+  const declared = Number(m[1]);
+  const entries = [];
+  const errors = [];
+  for (const raw of m[2].split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("//")) continue;
+    const em = /^([A-Za-z_][\w:]*)(?:\.0)?\s*,\s*\/\/\s*0x([0-9A-Fa-f]{1,4})\b/.exec(line);
+    if (!em) {
+      errors.push(`${RETIRED_ARRAY}: cannot read element line "${line}" (expected \`path::NAME, // 0xNN\`)`);
+      continue;
+    }
+    entries.push({ name: em[1].split("::").pop(), value: parseInt(em[2], 16) });
+  }
+  if (entries.length !== declared && errors.length === 0) errors.push(`${RETIRED_ARRAY}: declares ${declared} elements but ${entries.length} were read`);
+  return { entries, errors };
+}
+
 // The release pin for `chainId`: undefined when absent (no pin table, or the chain id is not in it),
 // null for `None`, a number for `Some(h)`.
 export function parseAgentPin(src, chainId) {
@@ -55,7 +88,12 @@ export function parseAgentPin(src, chainId) {
   return undefined;
 }
 
-function activation(kind, pin) {
+function activation(kind, pin, tok1b) {
+  if (kind === "pq") {
+    return tok1b
+      ? { reachable: "yes", active: "**active from genesis** on this network" }
+      : { reachable: "no, not on this network", active: "not on this network" };
+  }
   if (kind === "pure") return { reachable: "yes", active: "bridged at every height" };
   if (kind === "hosted") return { reachable: "no, not bridged into the EVM", active: "node-hosted only" };
   if (pin === 0) return { reachable: "yes", active: "**active from genesis** (pinned at height 0)" };
@@ -65,8 +103,9 @@ function activation(kind, pin) {
 }
 
 // Join the sources into table rows. Throws one Error listing every inconsistency.
-export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, descriptions, chainId }) {
+export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, bookKind, descriptions, chainId }) {
   const errors = [];
+  const tok1b = bookKind === "tok1b";
   const chain = new Map(); // name -> { value, kind }
   for (const [arrayName, kind] of Object.entries(ARRAYS)) {
     const parsed = parseArray(modRs, arrayName);
@@ -80,6 +119,19 @@ export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, descr
       chain.set(name, { value, kind });
     }
   }
+  const pqParsed = parseArray(modRs, PQ_ARRAY);
+  if (pqParsed) {
+    errors.push(...pqParsed.errors);
+    for (const { name, value } of pqParsed.entries) {
+      if (chain.has(name)) errors.push(`chain lists ${name} twice`);
+      chain.set(name, { value, kind: "pq" });
+    }
+  } else if (tok1b) errors.push(`chain mod.rs has no ${PQ_ARRAY}, and the book is the TOK1B network's`);
+  // Retired addresses apply on the TOK1B network only.
+  const retiredParsed = parseRetired(modRs);
+  if (retiredParsed) errors.push(...retiredParsed.errors);
+  else if (tok1b) errors.push(`chain mod.rs has no ${RETIRED_ARRAY}, and the book is the TOK1B network's`);
+  const retired = new Map(tok1b && retiredParsed ? retiredParsed.entries.map((e) => [e.name, e.value]) : []);
   const pin = parseAgentPin(agentForkRs, chainId);
 
   const book = bookPrecompiles || {};
@@ -97,7 +149,9 @@ export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, descr
   for (const [name, d] of Object.entries(descriptions)) {
     const c = chain.get(name);
     const inBook = d.book !== undefined && Object.prototype.hasOwnProperty.call(book, d.book);
-    if (d.book !== undefined && !inBook) {
+    // A retired precompile is no longer in the book; its row stays, marked retired.
+    // So is one bridged only on the TOK1B network, on a book of an earlier network.
+    if (d.book !== undefined && !inBook && !(c && retired.has(name)) && !(c && c.kind === "pq" && !tok1b)) {
       errors.push(`description map entry ${name} names book key ${d.book}, which the book does not carry`);
     }
     if (!c && !inBook) {
@@ -118,8 +172,14 @@ export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, descr
     }
     if (c) value = c.value;
     const kind = c ? c.kind : "hosted";
-    rows.push({ name, short: shortOf(value), padded: paddedOf(value), value, family: d.family, does: d.does, kind, book: inBook ? d.book : null, ...activation(kind, pin) });
+    const act = retired.has(name)
+      ? { reachable: "no, always fails", active: "**retired on this network** (always fails)" }
+      : activation(kind, pin, tok1b);
+    rows.push({ name, short: shortOf(value), padded: paddedOf(value), value, family: d.family, does: d.does, kind, book: inBook ? d.book : null, retired: retired.has(name), ...act });
   }
+  // Retired addresses that are not Citrate precompiles (standard ones), for the page's prose.
+  const rowNames = new Set(rows.map((r) => r.name));
+  const retiredStandard = [...retired].filter(([n]) => !rowNames.has(n)).sort((a, b) => a[1] - b[1]).map(([, v]) => "0x" + v.toString(16).padStart(2, "0"));
   const seen = new Map();
   for (const r of rows) {
     if (seen.has(r.value)) errors.push(`${r.name} and ${seen.get(r.value)} share ${r.short}`);
@@ -131,10 +191,21 @@ export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, descr
     throw err;
   }
   rows.sort((a, b) => a.value - b.value);
-  return { rows, pin };
+  return { rows, pin, retiredStandard };
 }
 
-export function renderPrecompilesMd({ rows, pin, chainId, chainName, sha }) {
+const listOf = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join(""));
+
+export function renderPrecompilesMd({ rows, pin, retiredStandard = [], chainId, chainName, sha }) {
+  const pq = rows.filter((r) => r.kind === "pq" && r.reachable === "yes");
+  const retiredRows = rows.filter((r) => r.retired);
+  const networkText =
+    pq.length || retiredRows.length || retiredStandard.length
+      ? `\n${pq.length ? `On this network ${listOf(pq.map((r) => `\`${r.short}\``))} ${pq.length > 1 ? "are" : "is"} bridged from block 0 (\`PQ_PRECOMPILE_ADDRESSES\`). ` : ""}${retiredRows.length ? `${listOf(retiredRows.map((r) => `\`${r.short}\``))} ${retiredRows.length > 1 ? "are" : "is"} retired on this network (\`TOK1B_RETIRED_PRECOMPILE_ADDRESSES\`): a call to a retired address always fails.` : ""}\n`
+      : "";
+  const standardText = retiredStandard.length
+    ? `Of the standard Ethereum precompiles, ${listOf(retiredStandard.map((a) => `\`${a}\``))} are retired on this network and always fail; the others are unchanged and not listed.`
+    : `The standard\nEthereum precompiles at \`0x01\` to \`0x09\` are unchanged and not listed.`;
   const agent = rows.filter((r) => r.kind === "agent");
   const pinText =
     pin === 0
@@ -168,14 +239,26 @@ from the chain source at commit \`${sha}\`: the bridged sets \`PURE_PRECOMPILE_A
 addresses and do not move across re-rolls.
 
 ${pinText}
-
+${networkText}
 "From contracts" says whether contract code can call the address. The hosted inference family is served by the
-node and is not bridged into the EVM, so a contract call to it does not reach the model runtime. The standard
-Ethereum precompiles at \`0x01\` to \`0x09\` are unchanged and not listed. For how to call these, see
+node and is not bridged into the EVM, so a contract call to it does not reach the model runtime. ${standardText} For how to call these, see
 [precompiles](/chain/precompiles).
 
 | Address | Padded address | Name | Family | What it does | From contracts | Activation on ${chainId} |
 |---|---|---|---|---|---|---|
 ${table}
 `;
+}
+
+// The Citrate precompile addresses the committed page marks as retired on the current network
+// (`0x0108`-style), for the content lint. Reads the generated page, so it needs no chain checkout.
+export function RETIRED_PRECOMPILE_SHORTS(root) {
+  const file = `${root}/content/chain/_generated/precompiles.md`;
+  let text = "";
+  try {
+    text = fsRead(file);
+  } catch {
+    return [];
+  }
+  return [...text.matchAll(/^\| `(0x[0-9A-F]{4})` \|.*retired on this network/gm)].map((m) => m[1]);
 }

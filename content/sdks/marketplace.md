@@ -12,6 +12,8 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
 The TypeScript client for Citrate Market. It reads marketplace state, pays per inference request over the
 x402 path, signs from a Citrate Keyring or a browser-injected account, and builds the calldata for posting
 inference and training jobs and buying compute credits, all on chain id `40204`. For integrators and app

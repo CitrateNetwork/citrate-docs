@@ -12,6 +12,10 @@ created: 2026-06-17T00:00:00Z
 author: Citrate team
 ---
 
+> **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
+
+> **Precompile status.** The proof verifier precompile at `0x0108` is retired on the current network: a call to it always fails ([precompile addresses](/chain/precompile-addresses)). What this page says about it describes the source code.
+
 > **Pre-launch technical reference.** Any token amounts, fees, collateral, rewards, or economic behavior below describe experimental testnet software, not finalized launch terms or promised benefits. [Launch tokenomics remain to be determined](/chain/economics).
 
 
