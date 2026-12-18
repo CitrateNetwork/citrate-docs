@@ -138,3 +138,6 @@ The 0.6.0 and 0.6.1 text is the published update feed notes, recorded byte for b
 read on 2026-12-18 with no cache-buster. The 0.6.3 list is from the merged pull requests on citrate-core
 main at `ede3ca63`. Status: **Implemented**, pre-audit; the 0.6.3 items are merged, not released, and not
 runtime-proven.
+
+The proof labels used across these pages (implemented, wired, runtime-proven) follow the method the
+team builds with; see [Agentile](/methodology/agentile).
