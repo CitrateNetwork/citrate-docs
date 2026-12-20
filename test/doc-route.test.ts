@@ -13,7 +13,8 @@ describe("docRouteExists: what the doc catch-all serves with 200", () => {
     expect(docRouteExists("/core/run-a-node")).toBe(true);
     expect(docRouteExists("/sdks/js")).toBe(true);
     expect(docRouteExists("/internal/audit")).toBe(true); // a gated fixture: DocView gates it per viewer
-    expect(docRouteExists("/start/tutorials")).toBe(true); // a nav node, rendered as a labeled stub
+    // Every node of the merged sidebar resolves (DocView renders an unauthored one as a labeled stub).
+    for (const n of flattenNav(MERGED_NAV)) if (n.slug && !/^\/(sandboxes|admin)(\/|$)/.test(n.slug)) expect(docRouteExists(n.slug), n.slug).toBe(true);
   });
   it("is false for the paths the core tutorials pointed at, and other made-up paths", () => {
     for (const p of ["/tutorials/first-validator", "/tutorials/mcp-claude", "/tutorials/claims", "/tutorials/x402", "/sdk/js", "/no/such/page"]) {
