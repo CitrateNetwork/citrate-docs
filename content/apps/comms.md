@@ -113,7 +113,7 @@ map at a pinned commit. It carries no secrets: no keys, no tokens, and no privat
 loopback administration and bearer-token operational details, and any operator deployment credentials, stay
 out of every tier. The system's security rests on the protocol and the build-graph-enforced server-blind
 relay, not on keeping this page vague. It runs on-premise and air-gapped alongside the on-premise compliance
-agent in [the air-gapped agent sidecar](/apps/nist-agent).
+agent, the air-gapped agent sidecar (Citrate NIST Agent, no public page yet).
 
 ## Source and verification
 

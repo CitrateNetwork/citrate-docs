@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { DocView } from "@/components/doc-view";
 import { CONTENT_DOCS } from "@/content/_generated/content";
 import { docDescription } from "@/lib/seo/doc-metadata";
+import { docRouteExists } from "@/lib/content/doc-route";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -26,5 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Tier-aware doc route. Fixture slugs are root-level (e.g. /chain/rpc), matched by this catch-all. */
 export default async function DocPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
-  return <DocView slug={"/" + slug.join("/")} />;
+  const path = "/" + slug.join("/");
+  // An unknown path is a real 404 (status included), not a 200 "Not found" card.
+  if (!docRouteExists(path)) notFound();
+  return <DocView slug={path} />;
 }
