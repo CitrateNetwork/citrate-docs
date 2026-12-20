@@ -175,4 +175,4 @@ You ran the four phases a live checkpoint runs, Observe, Orient with paraconsist
 - On-chain surfaces named above: `core/api/src/server.rs` (`citrate_createTrainingJob`, `citrate_getTrainingJob`) and `contracts/src/edu/ai-gateway/AILearningCycleCorePortable.sol`.
 - Status by surface. The crate-level round (Steps 1 through 5) is Implemented (pre-audit) and runs as shown. The on-chain path (Step 6) is Specified, with `citrate_getTrainingJob` and the cycle contract present and `citrate_createTrainingJob` not yet functional.
 - No keys, endpoints, or credentials appear in this tutorial.
-- Related: [Citrate Orchard](/research/learning), [paraconsistent aggregation](/research/paraconsistent), [education contracts](/contracts/edu), [JSON-RPC reference](/chain/rpc).
+- Related: [Citrate Orchard](/research/learning), [paraconsistent aggregation](/research/paraconsistent), [JSON-RPC reference](/chain/rpc).

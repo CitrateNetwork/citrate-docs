@@ -36,7 +36,7 @@ service. The compliance floor therefore depends on where Citrate runs:
   for the surrounding services.
 - Citrate Ground, on-premise. The customer's deployment carries the floor for its own context: HIPAA for
   health, NIST 800-171 and 800-53 with ITAR considerations for federal and regulated work, SOC 2 generally.
-- Citrate Schools. FERPA, COPPA, and CIPA, covered separately under [K-12 and education](/enterprise/k12).
+- Citrate Schools. FERPA, COPPA, and CIPA, covered separately (no public page yet).
 
 The table below describes Citrate's own readiness work to support customers who must meet these frameworks.
 It does not assert that any certification has been earned where it has not.
@@ -49,7 +49,7 @@ It does not assert that any certification has been earned where it has not.
 3. For an authoritative, current, per-framework status with evidence, request the gated package. It is
    available to contracted and identity-verified principals and assessors under agreement. See
    [compliance posture, full](/enterprise/compliance-full).
-4. For the K-12 floor specifically, read [K-12 and education](/enterprise/k12). For the federal context,
+4. The K-12 floor has no public page yet. For the federal context,
    read [federal](/enterprise/federal).
 
 ## Reference
@@ -65,7 +65,7 @@ per-framework digests in `citrate-compliance/frameworks/`.
 | FedRAMP (Low and Moderate) | Not started as an authorization; sponsor-gated. Outline material is authored. | FedRAMP is the cloud pathway. Because the first deployments are on-premise, it is not required for them. An authorization requires an agency sponsor, a cloud provider, and a third-party assessor. |
 | FIPS 140-3 | In progress, and out of our hands. The underlying cryptographic module is in the validation queue. | Validation timing is controlled by the validation program, not by Citrate. Tracked as a known residual. |
 | ITAR and EAR | An export-control overlay; public-surface leakage scanning and a disclaimer-check gate are in place. | Responsibility for any controlled technical data deployed in the software remains with the customer. An outside-counsel opinion is still pending. |
-| FERPA, COPPA, CIPA | The education-privacy floor for the school product track. | See [K-12 and education](/enterprise/k12). |
+| FERPA, COPPA, CIPA | The education-privacy floor for the school product track. | No public page yet. |
 
 ## Design rationale
 

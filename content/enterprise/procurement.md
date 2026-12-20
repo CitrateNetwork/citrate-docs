@@ -59,8 +59,7 @@ A typical deal proceeds in this order.
 
 To receive the procurement template, the master agreement, and the rate card under agreement, contact the
 commercial team through your account channel. Per-deal materials are released after non-disclosure and
-identity verification. See [district registration](/apps/district-registration) for the K-12 onboarding
-path specifically.
+identity verification. The K-12 district onboarding path has no public page yet.
 
 ## Reference
 

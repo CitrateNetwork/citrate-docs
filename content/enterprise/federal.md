@@ -18,7 +18,7 @@ This page confirms that a federal and on-prem isolation package exists and expla
 
 For federal and defense engagements, Citrate maintains a confidential package covering the federal control families, the authorization pathway, and the export-control overlay that those engagements require. Citrate runs on-premise on Citrate Ground and can run air-gapped, so a customer deploys inside their own authorization boundary, on their own hardware. The vendor performs no data services and is not itself inside that boundary.
 
-The package ties to the air-gapped deployment described for [Citrate NIST Agent](/apps/nist-agent), which is the surface that runs against the federal control corpus on Citrate Ground. The detail behind all of this, the control implementations, the system security plan bodies, and any sponsor or assessor particulars, stays in the private home. No scores, control detail, sponsor names, or customer specifics appear on this page or anywhere in the public docs.
+The package ties to the air-gapped deployment described for Citrate NIST Agent (no public page yet), which is the surface that runs against the federal control corpus on Citrate Ground. The detail behind all of this, the control implementations, the system security plan bodies, and any sponsor or assessor particulars, stays in the private home. No scores, control detail, sponsor names, or customer specifics appear on this page or anywhere in the public docs.
 
 These frameworks are in progress, not certified. Nothing on this page is a claim of authorization to operate, of certification, or of attestation. The honest public summary is at [Compliance posture](/enterprise/compliance).
 
@@ -32,7 +32,7 @@ Access is for people with a contractual reason to read the package: federal cont
 
 ## Access and canon
 
-The package is confidential. It is served at request time from its private home, under a non-disclosure agreement, to named recipients only. It is never copied into this documentation tree, and the public build never includes it. Every access is logged. The sanitized public summary, which anyone may read, is at [Compliance posture](/enterprise/compliance); for the schools deployment context see [Citrate Schools](/enterprise/k12).
+The package is confidential. It is served at request time from its private home, under a non-disclosure agreement, to named recipients only. It is never copied into this documentation tree, and the public build never includes it. Every access is logged. The sanitized public summary, which anyone may read, is at [Compliance posture](/enterprise/compliance). The schools deployment context has no public page yet.
 
 ## Source and verification
 

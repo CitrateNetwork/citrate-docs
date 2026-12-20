@@ -57,7 +57,7 @@ The contract families and where each is documented. Addresses for every contract
 
 | Family | What it covers | Page |
 |---|---|---|
-| Education | classrooms, mentorship, learning pools | [/contracts/edu](/contracts/edu) |
+| Education | classrooms, mentorship, learning pools | no page yet |
 | Compute | the compute marketplace, pools, pricing, verification | [/contracts/compute](/contracts/compute) |
 | Models | model registry, marketplace, access control, LoRA | [/contracts/models](/contracts/models) |
 | Network economics | wrapped SALT, liquid staking, treasury, cashout | [/contracts/economics](/contracts/economics) |

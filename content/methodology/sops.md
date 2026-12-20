@@ -55,7 +55,7 @@ Commercial and operator procedures (commercial tier; operator depth is identity-
 | Run a training worker | operator | [compute pool](/compute/pool) |
 | Rewards, reputation, and slashing protection | operator | [Citrate Node](/operators/run-a-node) |
 | Request a verification packet | enterprise customer | enterprise and compliance (commercial) |
-| District onboarding | enterprise customer (verified) | [district registration](/apps/district-registration) |
+| District onboarding | enterprise customer (verified) | district registration (no public page yet) |
 
 Entries without a live link are tracked stubs in the registry; this index is the checklist for filling
 them.
