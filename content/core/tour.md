@@ -82,7 +82,7 @@ view adds each reply's model, steps, and sources. Approval cards, failed steps, 
 | **Status** | the node's height, peers, and sync state, the **Verify ID** card, your node bond, and enrollment; see [run a node](/core/run-a-node) | always |
 | **Machines** | your linked computers and the read-only firewall check; see [connect your machines](/core/fleet-wizard) | always |
 | **Storage** | **Files**, **Memory**, **Pins**, and **Backup** | always |
-| the account and staking tab | **Overview**, **Staking**, **Activity**, and **Identity**; see [your member account and staking](/core/wallet) | always |
+| `Wallet` | **Overview**, **Staking**, **Activity**, and **Identity**; see [your member account and staking](/core/wallet) | always |
 | **Services**, **Advanced**, and other advanced tabs | the node's local services and node configuration | High-control |
 
 ![Node › Status: height, peers, sync, the node bond, and enrollment.](/core/app-node.png)
@@ -93,7 +93,7 @@ view adds each reply's model, steps, and sources. Approval cards, failed steps, 
 
 ![Node › Storage › Memory: the local memory graph you and your agents read and write.](/core/app-storage.png)
 
-![Node, the account and staking tab: your member account, staking, activity, and identity.](/core/app-wallet.png)
+![`Node › Wallet`: your member account, staking, activity, and identity.](/core/app-wallet.png)
 
 ## Marketplace
 

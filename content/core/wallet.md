@@ -15,7 +15,7 @@ author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 4.5
 ---
 
-The account and staking tab on **Node** shows your member account, your node bond, what you sent, and your identity on the
+The `Wallet` tab on **Node** shows your member account, your node bond, what you sent, and your identity on the
 network. This page is for members who want to send, receive, check their bond, or find the membership and
 guardian cards in Citrate Core 0.6.6. Getting your member token is covered in [membership](/core/membership).
 
@@ -27,7 +27,7 @@ every number from the network; the header shows which endpoint it read from.
 
 It has four tabs: **Overview**, **Staking**, **Activity**, and **Identity**.
 
-![Node, the account and staking tab: the member account, balance, Send, and Receive.](/core/app-wallet.png)
+![`Node › Wallet`: the member account, balance, Send, and Receive.](/core/app-wallet.png)
 
 ## How to use it
 
@@ -58,7 +58,7 @@ labelled with that network's genesis.
 **Identity**, in order:
 
 1. Your membership token and its on-chain emblem, or a line saying it mints with a paid membership.
-2. The other accounts you linked.
+2. `Linked wallets`: the other accounts you linked.
 3. The membership card, where the relay fallback for the member token appears; see
    [membership](/core/membership).
 4. **Recovery guardians**; see [recovery guardians](/core/recovery-guardians).

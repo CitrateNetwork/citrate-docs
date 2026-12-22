@@ -29,7 +29,7 @@ Every release from 0.6.0 to 0.6.6 was a required update, so the oldest version t
   **Membership** and the number of steps done out of seven. Click it to see the steps and act on them. It
   disappears when every step is done and comes back if a step needs you again. See
   [membership](/core/membership).
-- **Read from the network.** Setup, the account and staking tab on **Node**, and **Node › Status** read your membership
+- **Read from the network.** Setup, the `Wallet` tab on **Node**, and **Node › Status** read your membership
   from the network. Your member token shows as done as soon as it is on the network. If sending the mint came
   back unclear, Core keeps checking the network and tells you when the token appears. The staked amount comes
   from your node bond, and the node bond rows refresh on their own, about every 45 seconds.
@@ -68,7 +68,7 @@ Every release from 0.6.0 to 0.6.6 was a required update, so the oldest version t
   member account by itself, asking at most one approval to link the member account.
 - **Node enrollment.** With a member token, Core enrolls your node as a block producer from your member account,
   after your approval.
-- **Recovery guardians.** On the **Identity** tab of the account and staking tab on **Node** you can name two to five other members as recovery
+- **Recovery guardians.** On the `Identity` tab of the `Wallet` tab on **Node** you can name two to five other members as recovery
   guardians in one approval. By default any 2 of 3 can approve a recovery, which waits 14 days, and your device
   can stop it. The screen to start a recovery from a new device is not in 0.6.6. Optional, not part of setup. See [recovery guardians](/core/recovery-guardians).
 - **Fewer questions from your agent.** New setups start at **Auto for safe actions** in your Citrate Workspace
