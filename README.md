@@ -137,8 +137,14 @@ The generator reads two book shapes: the earlier one (`contracts`, the top-level
 network; the page says so and never shows an earlier network's address in its place. While no chain-config
 release carries the current book, its registry entry is a pinned copy of the chain's root book with
 `book.unpublished: true` (no version is named until the chain names one), and the page tells readers to
-read the chain's root book directly. The current network (tok1b) has no getCode snapshot on the chain yet,
-so its rows read "not probed". `truth-lint` also fails a content page that names a contract only a
+read the chain's root book directly. The chain has not committed a getCode snapshot of the current network (tok1b) yet,
+so this repo records one: `npm run docs:probe-addresses` makes read-only `eth_getCode` calls against the book's
+RPC (it refuses an RPC whose chain id or block-0 hash is not the book's) and writes
+`content/chain/address-books/tok1b.code-snapshot.json`, registered with `"recordedBy": "citrate-docs"` and no
+`chainPath`. The page says who recorded the probe. Once the chain commits its own probe of the same book at
+`verification/address-code.snapshot.json`, `gen-addresses --check` fails until the registry points
+`codeSnapshot.chainPath` at it. `book.chainCommit` names the citrate-chain commit that last wrote a book, and the
+page cites it. `truth-lint` also fails a content page that names a contract only a
 retired network's book carries, or cites a precompile address retired on the current network, without
 saying so.
 

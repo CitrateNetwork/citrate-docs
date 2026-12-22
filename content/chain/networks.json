@@ -1,5 +1,5 @@
 {
-  "//": "Networks on chain 40204 whose address books docs.citrate.ai publishes. Edit this file at a new genesis (see README.md, Chain-generated pages); the sha256 pins and the pinned book copies are written by npm run docs:addresses -- --sync --chain <citrate-chain>. book.unpublished: no @citratelabs/chain-config release carries the book, so the page renders from the pinned copy of the chain's root book.",
+  "//": "Networks on chain 40204 whose address books docs.citrate.ai publishes. Edit this file at a new genesis (see README.md, Chain-generated pages); the sha256 pins and the pinned book copies are written by npm run docs:addresses -- --sync --chain <citrate-chain>. book.unpublished: no @citratelabs/chain-config release carries the book, so the page renders from the pinned copy of the chain's root book. book.chainCommit: the citrate-chain commit that last wrote the book. codeSnapshot.recordedBy \"citrate-docs\": a getCode probe this repo recorded (npm run docs:probe-addresses) while the chain has not committed its own probe of the network.",
   "chainId": 40204,
   "current": "tok1b",
   "networks": [
@@ -11,7 +11,12 @@
         "file": "content/chain/address-books/tok1b.json",
         "sha256": "1496cef3522f169b6cd517f1ca7e0b8d5286bd2c34e22c7eec079a6337a20655",
         "chainPath": "contracts/addresses/40204.json",
+        "chainCommit": "db6981ac",
         "unpublished": true
+      },
+      "codeSnapshot": {
+        "file": "content/chain/address-books/tok1b.code-snapshot.json",
+        "recordedBy": "citrate-docs"
       }
     },
     {

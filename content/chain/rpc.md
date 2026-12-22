@@ -110,6 +110,11 @@ Registered in `core/api/src/eth_rpc.rs` and `core/api/src/server.rs`.
 The standard filter, send, and node-metadata methods are also present (`eth_sendRawTransaction`,
 `eth_newFilter`, `eth_syncing`, `net_version`, `web3_clientVersion`, and so on).
 
+The `finalized` and `safe` block tags are accepted, but on the current network both resolve to block 0,
+the genesis block, because checkpoint finality runs in observed mode and is not enforced. Use a confirmation
+depth against `latest` instead, and read `citrate_getFinalityStatus` for the finality state. The details are in
+[consensus, current status](/chain/consensus#current-status).
+
 ### Chain and DAG (`chain_*`, `citrate_*`)
 
 The `chain_*` namespace reads the BlockDAG directly; `citrate_getDagStats` summarizes the current tip set.
@@ -122,6 +127,7 @@ Registered in `core/api/src/server.rs` and `core/api/src/eth_rpc.rs`.
 | `chain_getBlock` | `[hashOrHeight]` | a block |
 | `chain_getTransaction` | `[hash]` | a transaction |
 | `citrate_getDagStats` | none | tips, blue score, height, GhostDAG params |
+| `citrate_getFinalityStatus` | none | checkpoint finality as this node holds it: `mode`, `enforcement`, `finalized`, `pending`, `interval`, `voteDepth` |
 
 ### Economics (`citrate_*`)
 

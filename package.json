@@ -26,6 +26,7 @@
     "docs:api": "node scripts/gen-api-refs.mjs",
     "docs:addresses": "node scripts/gen-addresses.mjs",
     "docs:precompiles": "node scripts/gen-precompiles.mjs",
+    "docs:probe-addresses": "node scripts/probe-address-code.mjs",
     "docs:chain-check": "node scripts/gen-addresses.mjs --check && node scripts/gen-precompiles.mjs --check",
     "docs:changelog": "node scripts/gen-changelog.mjs",
     "docs:freshness": "node scripts/gen-freshness.mjs"
