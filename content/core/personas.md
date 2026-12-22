@@ -5,10 +5,11 @@ tier: public
 source_kind: authored
 source: citrate-agent-runtime/agent-loop/personas/personas.toml, agent-loop/tracks, agent-loop/PERSONAS.md; citrate-core/src/components/PersonaPicker.tsx
 surfaces: [CORE-agent, CORE-settings]
-audited_against_sha: 81ef7a0
+audited_against_sha: 3ec260d9
 status: Implemented (pre-audit), arrives with Citrate Core 0.5.0
 created: 2026-10-04T00:00:00Z
-branch: hup/n7-docs-almanac-retro
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 11
 ---
@@ -28,11 +29,12 @@ signing ceremony.
 
 ## How to use it
 
-1. Choose a persona at the end of onboarding, or later in **Settings** under **Hermes, persona**.
+1. Choose a persona on the **Choose your agent's voice** setup card, or later in **Settings › Agent ›
+   2 · Details › Personas & voice**.
    The default is Hermes's own voice, which changes nothing.
 2. Start a piece of work. Hermes opens with the persona's default track unless you pick another.
 3. Run a track workflow from the chat with `/run <workflow>`, for example `/run status-note`.
-4. To make your own persona, use the custom form in the same Settings card: a name, a voice, a tone
+4. To make your own persona, use the custom form in the same section: a name, a voice, a tone
    and one to twelve writing rules. It is checked before it is saved, and it stays on your machine.
 5. Turn on **Read replies aloud** if you want Hermes to speak. It is off by default and uses your
    system's voice.

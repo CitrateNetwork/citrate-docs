@@ -4,20 +4,24 @@ codex_slug: /core/for-agents
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core/src/surfaces/Agent.tsx, src-tauri/src/ceremony.rs, src-tauri/src/lib.rs
+source: citrate-core/src/shell/places.ts, src-tauri/src/lanes/l1/acp_chat.rs, src-tauri/src/node_mcp.rs, src-tauri/src/ceremony.rs, src-tauri/src/lib.rs
 surfaces: [CORE-agent]
-audited_against_sha: 2d88191
-status: Implemented
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit), checked against Citrate Core 0.6.6
 created: 2026-09-07T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: docs/066-core-features
 author: Citrate team
 nav_order: 6
 ---
 
 Citrate Core is designed to be operated by an agent as well as a person. This page is for anyone pointing an
-agent at their node and account, whether that is the on-device agent in the `Agent` surface or an external
-one you connect.
+agent at their node and account, whether that is an agent in the **Agent** place (Hermes, goose, or Codex; see
+[the Agent place](/core/agents)) or an external one you connect through the [node MCP server](/core/node-mcp).
+How much an on-device agent may do without asking is on [permissions and autonomy](/core/permissions), and the
+cards it waits on are on [approvals](/core/approvals).
 
-![The Agent surface: a keyless workbench whose actions route to you for approval.](/core/app-agent.png)
+![The Agent place: agents hold no key, and their actions route to you for approval.](/core/app-agent.png)
 
 ## The one rule that makes this safe
 

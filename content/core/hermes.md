@@ -3,13 +3,13 @@ title: Hermes, the agent in Citrate Core
 codex_slug: /core/hermes
 tier: public
 source_kind: authored
-source: citrate-core/src/agent, src-tauri/src/hermes.rs; citrate-agent-runtime/agent-sidecar, agent-loop
+source: citrate-core/src/agent, src-tauri/src/hermes.rs, src-tauri/src/searxng_setup.rs, src/surfaces/hermes/HermesControls.tsx; citrate-agent-runtime/agent-sidecar, agent-loop
 surfaces: [CORE-agent]
-audited_against_sha: 81ef7a0
-status: Implemented (pre-audit), introduced in Citrate Core 0.5.0; current in 0.6.2 with the additions listed under "Since 0.6.0"
-updated: 2026-12-18T00:00:00Z
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit), introduced in Citrate Core 0.5.0; current in 0.6.6 with the additions listed under "Since 0.6.0"
+updated: 2026-12-22T00:00:00Z
 created: 2026-10-04T00:00:00Z
-branch: hup/n7-docs-almanac-retro
+branch: docs/066-core-features
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 8
 ---
@@ -33,17 +33,21 @@ an MCP client can all look at the same Hermes session.
 
 ## How to use it
 
-1. Open the **Agent** surface. Hermes starts with the model your machine was matched to during
+1. Open **Agent › Chat**. Hermes starts with the model your machine was matched to during
    onboarding (the tier probe picks it; a small machine gets a small model).
 2. Ask for what you want in plain language. For a longer piece of work, pick a track (full project,
    smart contract, code, creative, or project management) and answer its short interview.
-3. Pick a voice if you like, at the end of onboarding or in **Settings** under **Hermes, persona**.
+3. Pick a voice if you like, on the **Choose your agent's voice** setup card or in **Settings › Agent ›
+   2 · Details › Personas & voice**.
    Hermes ships with six [personas](/core/personas); each changes tone and the skills on offer, never
    the approval rules.
 4. Watch the approvals. An action that needs you appears as a card that says what will happen.
-   Allow it once, or deny it.
-5. Turn on the extras you want in **Settings**. Web search, page reading, the managed browser, the
-   shell and the [node MCP server](/core/node-mcp) are all off until you turn them on.
+   Choose **Allow** or **Deny**. How often Hermes has to ask is set on
+   [permissions and autonomy](/core/permissions); since 0.6.4 new setups start at Auto for safe actions in
+   your workspace folder.
+5. Turn on the extras you want in **Settings › Agent**. The managed browser, the shell outside your granted
+   folders, and the [node MCP server](/core/node-mcp) are off until you turn them on. Web search is on by
+   default since 0.6.4 for members who never saved their web settings.
 
 ## Reference
 
@@ -51,12 +55,12 @@ an MCP client can all look at the same Hermes session.
 |---|---|---|
 | Chat with a local model | on | [Getting started](/core/getting-started) |
 | Folder grants: read and write only inside folders you choose | no folder granted | [agent-grants](https://github.com/CitrateNetwork/citrate-agent-runtime/tree/main/agent-grants) |
-| Web search, page reading and the decide step | off | [HERMES_WEB_SEARCH_AND_DECIDE](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/HERMES_WEB_SEARCH_AND_DECIDE.md) |
+| Web search, page reading and the decide step | on since 0.6.4 for members who never saved web settings; on macOS and Linux Core sets up a private SearXNG on first use (about a minute, "Setting up web search"); on Windows it needs your own SearXNG | [HERMES_WEB_SEARCH_AND_DECIDE](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/HERMES_WEB_SEARCH_AND_DECIDE.md) |
 | The Browser pop-out, where you watch Hermes browse | off | [HERMES_BROWSER](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/HERMES_BROWSER.md) |
 | Sign-in to sites you chose, a bounded number of times | no budget granted | [WEB_SIGNING_BUDGETS](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/WEB_SIGNING_BUDGETS.md) |
 | Tools from MCP servers you add | none added | [MCP_USER_SERVERS](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/MCP_USER_SERVERS.md) |
 | Skills, and learning a new one from verified work | reviewed set installed | [Skills](/core/skills) |
-| Deploying a contract through the deploy gate | deploy waits for a READY verdict and your approval | the DeployGate section of [formal/README](https://github.com/CitrateNetwork/citrate-core/blob/main/src-tauri/formal/README.md); deploy gas from the faucet (off by default): [FAUCET_IN_APP](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/FAUCET_IN_APP.md) |
+| Deploying a contract through the deploy gate | deploy waits for a READY verdict and your approval | the DeployGate section of [formal/README](https://github.com/CitrateNetwork/citrate-core/blob/main/src-tauri/formal/README.md); the faucet is off during the soak, and the Hermes faucet request was retired in 0.6.4 |
 | Connecting your other machines | off | [Fleet wizard](/core/fleet-wizard) |
 
 ## Since 0.6.0
@@ -67,17 +71,23 @@ an MCP client can all look at the same Hermes session.
   after you approve it. See [approvals](/core/approvals).
 - **Connections (0.6.2).** Hermes can use GitHub, Notion, and Google tools through Core's gateway; every
   change asks first. See [the Agent place](/core/agents#connections).
-- **Coming in 0.6.3 (merged on main, not released).** Hermes can hand one coding task to Codex after one
-  card, a project can let Hermes make local git branches without asking, and a Hermes session waiting on
-  you appears in the inbox. See [permissions and autonomy](/core/permissions).
+- **0.6.3.** No 12-second cut-off on a turn. Hermes can hand one coding task to Codex after one card, a
+  project can let Hermes make local git branches without asking, and a Hermes card waits for you with no
+  deadline and appears in the inbox. See [permissions and autonomy](/core/permissions).
+- **0.6.4.** Auto for safe actions over your workspace folder is the preselected default; Hermes no longer asks
+  before saving a memory or a journal entry at that level; its command card offers **Allow for this session**;
+  web search works with no setup on macOS and Linux.
+- **0.6.6.** Actions the built-in local model asks for now run and can follow one another. Asked about your
+  stake, Hermes answers from your node bond. Cards read **Allow** or **Deny**, and a step that did not run is
+  never shown as done.
 
 ## Design rationale
 
 Open agents fail in familiar ways: they grade their own work as a success, they act before asking,
 and they hang without saying why. Hermes is built against each of those. The model never decides
 that a step is done; verifiers do. The sidecar cannot sign at all, so a mistake in the agent cannot
-move value without you. Each risky ability starts off, so a member who never opens Settings gets the
-same app as before plus a better chat.
+move value without you. The defaults that do act without a card (Auto for safe actions, web search) are
+bounded to your workspace folder and to reads, and everything that leaves this computer still asks.
 
 ## Failure modes
 

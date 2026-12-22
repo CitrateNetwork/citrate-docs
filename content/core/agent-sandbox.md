@@ -6,11 +6,11 @@ org_scope: ~
 source_kind: authored
 source: citrate-agent-runtime/agent-shell/src/agent_sandbox.rs, agent_sandbox_windows.rs, windows_refusal.rs, sandbox.rs; citrate-core/src-tauri/src/lanes/l2/hic/sandbox_launch.rs, store.rs
 surfaces: [CORE-agent]
-audited_against_sha: 72a888c
-status: Implemented (pre-audit) in the agent runtime. In Citrate Core 0.6.2 Core does not yet start agent sessions in the sandbox, so no session runs at HIC-3
-updated: 2026-12-18T00:00:00Z
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit) in the agent runtime. In Citrate Core 0.6.6 Core does not yet start agent sessions in the sandbox, so no session runs at HIC-3
 created: 2026-11-30T00:00:00Z
-branch: docs/v60-agent-sandbox-limits
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 13
 ---
@@ -26,8 +26,10 @@ sandbox is enforced. A session with no record, a sandbox that is not enforced, o
 runs at HIC-1, and the level view says so. HIC-3 never depends on the
 agent's own word: the record comes from the sandbox, not from the agent.
 
-> **In Citrate Core 0.6.2.** Core does not yet start Hermes, goose, or Codex sessions inside this
-> sandbox, so every session that chose HIC-3 runs at HIC-1 and asks each time. This page describes the
+> **In Citrate Core 0.6.6.** Core does not yet start Hermes, goose, or Codex sessions inside this
+> sandbox, so every session that chose HIC-3 runs at HIC-1 and asks each time. Since 0.6.4, under **Auto
+> for safe actions** or **Allow for this session**, ordinary commands from Hermes, Codex, and goose run
+> outside this sandbox in your granted folders, after Core reads the command. This page describes the
 > sandbox as the agent runtime implements it. See [permissions and autonomy](/core/permissions).
 
 ## What the sandbox isolates

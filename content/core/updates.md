@@ -6,10 +6,11 @@ org_scope: ~
 source_kind: authored
 source: citrate-core src/shell/updater.ts, src/shell/UpdateBanner.tsx, src-tauri/src/update_policy.rs, src-tauri/tauri.conf.json (plugins.updater), docs/UPDATER_E2E.md, docs/releases/v0.6.0.md to v0.6.2; the live update feed (0.6.2)
 surfaces: [CORE-updater, CORE-settings]
-audited_against_sha: ede3ca63
-status: Implemented (pre-audit). The in-app update is proven end to end on Linux AppImage in the packaged test harness; the Windows update from one installed version to the next is not yet proven (citrate-core issue 777)
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit). The in-app update is proven end to end on Linux AppImage in the packaged test harness; the Windows update has a CI update-in-place job (#1894, #1933) and is not recorded as proven on a member's installed machine
 created: 2026-12-18T00:00:00Z
-branch: docs/062-install-updates
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.4
 ---
@@ -46,16 +47,16 @@ The app never restarts on its own. Even for a required update, the restart is yo
 
 ## Required updates
 
-A release can be marked required, also called forced. Citrate Core 0.6.0, 0.6.1, and 0.6.2 were all
-required. Two things mark one:
+A release can be marked required, also called forced. Every release from Citrate Core 0.6.0 to 0.6.6
+was required. Two things mark one:
 
 - The notes begin with `[critical]`. The banner says **Critical update available** and the app starts
   the download by itself. You can still dismiss the banner, and the restart waits for you.
-- The feed carries a signed update policy that sets a minimum version, for example 0.6.2. Core verifies
+- The feed carries a signed update policy that sets a minimum version, for example 0.6.6. Core verifies
   the policy against the pinned updater key and keeps the highest verified minimum. An unsigned or
   wrongly signed policy changes nothing, so a tampered feed cannot lock you out.
 
-Below the minimum, the app shows only **Update required: Citrate Core 0.6.2 or later**, with the line
+Below the minimum, the app shows only **Update required: Citrate Core 0.6.6 or later**, with the line
 "This version can no longer be used." Nothing behind it can be used, and app shortcuts are off. The
 screen cannot be dismissed. It says the update is downloading, or that it is downloaded and ready to
 restart. Your keys, account, and data stay on the device and are kept by the update. If the app cannot
@@ -72,7 +73,7 @@ follow. 0.6.0, for example, moved to a new network genesis that earlier versions
 | macOS | replaces the app in **Applications** and reopens it |
 | Linux AppImage | replaces the AppImage file and reopens it |
 | Linux `.deb` | installs the new package through `pkexec`, which asks for your password |
-| Windows | runs the new installer for your account. In the feed since 0.6.1; not yet proven from one installed version to the next |
+| Windows | runs the new installer for your account. In the feed since 0.6.1; covered by a CI update-in-place job, not recorded as proven on a member's installed machine. Since 0.6.4 an update no longer stalls while a local model is loaded |
 
 ## Design rationale
 

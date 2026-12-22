@@ -6,9 +6,9 @@ org_scope: ~
 source_kind: authored
 source: citrate-core/src-tauri/src/ceremony.rs, src-tauri/src/wallet.rs, CLAUDE.md, src-tauri/src/node.rs
 surfaces: [CORE-settings, CORE-node]
-audited_against_sha: ede3ca63
-updated: 2026-12-18T00:00:00Z
-branch: docs/062-install-updates
+audited_against_sha: 3ec260d9
+updated: 2026-12-22T00:00:00Z
+branch: docs/066-core-features
 status: Implemented
 created: 2026-09-07T00:00:00Z
 author: Citrate team
@@ -54,8 +54,19 @@ the only way to restore the account on another machine; Citrate cannot recover i
 
 Since 0.6.1, value on the network is held by your member account, which your first membership mint
 creates. Its ML-DSA-65 key is made and sealed in this device's keychain, and your account key co-signs.
-The member account has no recovery guardians yet: if this device's keychain is lost, the member account
-and the membership minted to it cannot be recovered. See [membership and mint](/core/membership).
+Since 0.6.4 you can name two to five other members as recovery guardians for your member account, on
+**Node › Wallet › Identity**. A recovery they approve waits 14 days, and this device can stop it. Starting a
+recovery from a new device is not in Core 0.6.6; it arrives in a later update, and the guardians you set now
+are the ones who will approve it. See [recovery guardians](/core/recovery-guardians). Without guardians, if this device's
+keychain is lost, the member account and the membership minted to it cannot be recovered. See
+[membership](/core/membership).
+
+## Your node's producer key
+
+Once your member token is live, Core creates your node's producer key, `proposer.key`, in the node's data
+folder (0.6.6). It is a 32-byte ed25519 seed, readable only by your user, and Core never overwrites it. It
+cannot be recovered from public data, so back it up alongside the node's other key files. See
+[run a node](/core/run-a-node).
 
 ## Updates
 

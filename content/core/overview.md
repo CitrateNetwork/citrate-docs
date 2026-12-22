@@ -4,12 +4,12 @@ codex_slug: /core/overview
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core/README.md, src/App.tsx, src/shell/Sidebar.tsx, docs/CITRATE_CORE_FEATURE_MAP_AND_SITEMAP.md
+source: citrate-core/README.md, src/App.tsx, src/shell/places.ts, src/shell/PlaceView.tsx, src-tauri/tauri.conf.json
 surfaces: [CORE-shell, CORE-dashboard]
-audited_against_sha: ede3ca63
-updated: 2026-12-18T00:00:00Z
-branch: docs/062-onboarding-membership-node
-status: Implemented (pre-audit), Citrate Core 0.6.2
+audited_against_sha: 3ec260d9
+updated: 2026-12-22T00:00:00Z
+branch: docs/066-core-features
+status: Implemented (pre-audit), Citrate Core 0.6.6
 created: 2026-09-07T00:00:00Z
 author: Citrate team
 nav_order: 1
@@ -22,12 +22,10 @@ operating system keyring and never leave the machine.
 
 It is for people who want to hold their account and run a node on their own hardware, at home or in a
 business, without stitching a browser, a key-holding extension, and a server together by hand. It runs on macOS (Apple Silicon),
-Linux, and Windows. Chain id is 40204 (testnet beta). The current release is 0.6.2; see
-[what changed](/core/releases).
+Linux, and Windows. Chain id is 40204 (testnet beta). The current release is 0.6.6, and it is also the
+oldest version that can follow the network; see [what changed](/core/releases).
 
-> **Screenshot pending.** Slot for the 0.6.2 window with the four places (`/core/app-shell-062.png`). The
-> SHOTS lane lists finished images in its report. The earlier dashboard image showed the pre-0.6.0 sidebar
-> and was removed.
+![The Citrate Core window: the four places and the agent chat.](/core/app-00-shell.png)
 
 ## What is inside the window
 
@@ -36,14 +34,22 @@ the gear (`src/shell/places.ts`):
 
 - **Agent**: **Chat**, **Work**, **Setup** (your setup checklist), and **Agents** (which agent answers a
   new chat). See [the Agent place](/core/agents).
-- **Groups**: group **Chat**, **Members**, and **Train together** for training rounds.
-- **Node**: **Status**, **Machines**, **Storage**, and `Wallet`. See [run a node](/core/run-a-node).
-- **Marketplace**: **Models** and **Apps**.
+- **Groups**: group **Chat** (with **Alerts**), **Members**, **Train together** for training rounds, and
+  **ALF** for ALF members. See [groups and training](/core/groups).
+- **Node**: **Status**, **Machines**, **Storage**, and **Wallet**. See [run a node](/core/run-a-node) and
+  [wallet](/core/wallet).
+- **Marketplace**: **Models** and **Apps**. See [models and apps](/core/models).
+- **Settings**: the gear page, plus **Agent**, **Connections**, and **Work** tabs. See
+  [settings](/core/settings).
 
-**High-control mode**, in **Settings › App** or the account menu, shows advanced tabs such as
-**Node › Services** and **Advanced**. It is off by default.
+**High-control mode**, in **Settings › App** or the account menu, shows advanced tabs: **Agent › Journal**
+and **Learn**, the **Train together** sub-tabs, and **Node › Services**, **Advanced**, and other advanced node tabs. It is
+off by default.
 
-The [tour](/core/tour) walks the surfaces with screenshots; some of its images predate 0.6.0. If you are
+Membership setup is a small badge in the bottom-right corner of every page until its steps are done; see
+[membership](/core/membership).
+
+The [tour](/core/tour) walks every tab and lists what is switched off in 0.6.6. If you are
 installing for the first time, start with [install](/core/install), then
 [getting started](/core/getting-started).
 
@@ -66,16 +72,16 @@ same services documented across this handbook:
 |---|---|
 | `Node` | the Citrate Network node it runs locally, joined to chain 40204 |
 | `Node › Wallet` | your account and your member account, through the [Citrate Keyring](/aa/identity) |
-| `Models`, `Agent` | on-device inference and the [inference gateway](/sdks/inference-gateway) |
-| `Files`, `Storage` | network file storage and the [memory graph](/apps/memories) |
-| `Comms`, `Groups` | the server-blind [messaging relay](/apps/comms) |
-| `Train` | federated [model training](/research/learning) rounds |
+| `Marketplace › Models`, `Agent` | on-device inference and the [inference gateway](/sdks/inference-gateway) |
+| `Node › Storage` | network file storage and the [memory graph](/apps/memories) |
+| `Groups › Chat` | the server-blind [messaging relay](/apps/comms) |
+| `Groups › Train together` | federated [model training](/research/learning) rounds (viewing only on the current network) |
 
 ## Where to go next
 
 1. [Install](/core/install) for your platform, then [getting started](/core/getting-started) for the
    first run.
-2. [Membership and mint](/core/membership) creates your member account.
+2. [Membership](/core/membership) walks the setup badge and your member token.
 3. [A tour of Citrate Core](/core/tour) is the screen-by-screen reference.
 4. [Run a node](/core/run-a-node) covers the `Node` surface and safe operation at home or in a business.
 5. [Keys and safety](/core/safety) covers the keyring, signing, backups, and updates.
