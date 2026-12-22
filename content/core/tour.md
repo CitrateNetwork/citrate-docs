@@ -4,137 +4,136 @@ codex_slug: /core/tour
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core/src/surfaces/, src/shell/Sidebar.tsx, docs/CITRATE_CORE_FEATURE_MAP_AND_SITEMAP.md
-surfaces: [CORE-dashboard, CORE-wallet, CORE-node, CORE-models, CORE-storage, CORE-files, CORE-agent, CORE-groups, CORE-comms, CORE-cluster, CORE-train, CORE-journal, CORE-connections, CORE-community, CORE-commissary, CORE-settings, CORE-alf]
-audited_against_sha: 2d88191
-status: Implemented
+source: citrate-core src/shell/places.ts, src/shell/PlaceView.tsx, src/shell/routes/l1.tsx, src/shell/routes/l6.tsx, src/surfaces/, src/onboarding/SetupBadge.tsx, src/notify/InboxBell.tsx, src/shell/FullAutonomyBanner.tsx, release/flags.json
+surfaces: [CORE-shell, CORE-dashboard, CORE-agent, CORE-groups, CORE-train, CORE-node, CORE-cluster, CORE-storage, CORE-files, CORE-wallet, CORE-models, CORE-commissary, CORE-journal, CORE-connections, CORE-settings, CORE-alf]
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit), Citrate Core 0.6.6
 created: 2026-09-07T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: docs/066-core-features
 author: Citrate team
 nav_order: 3
 ---
 
-This is the screen-by-screen tour of Citrate Core. Each surface is a page in the sidebar; the sidebar groups
-them as **You**, **Your Groups**, **Your Node**, and **More**. The `Node` surface has its own page,
-[run a node](/core/run-a-node).
+This is the screen-by-screen tour of Citrate Core 0.6.6. It is for members finding their way around the
+window, and for anyone checking which screens exist and which are switched off.
 
-## You
+## What it is
 
-### Dashboard
+Since 0.6.0 the window is organised into four places, **Agent**, **Groups**, **Node**, and **Marketplace**,
+each with its own tabs, plus **Settings** behind the gear (`src/shell/places.ts`). A few tabs show only in
+**High-control mode**, which is off by default; turn it on in the account menu or in **Settings › App**. The
+tables below mark those tabs.
 
-The home surface. A strip of node vitals across the top (height, peers, finality, node state, staked
-amount, and today's validating status), the on-device agent in the center, recent account activity on the
-right, and a set of short tutorials.
+Some things sit on every screen:
 
-![The dashboard: node vitals, the on-device agent, recent activity, and tutorials.](/core/app-dashboard.png)
+- **The membership badge**, bottom right, while membership setup has steps left. See
+  [membership](/core/membership).
+- **The inbox bell**, where an approval card that is waiting for you also appears. See
+  [approvals](/core/approvals).
+- **The account menu**: sync status, the setup pill, and the High-control switch.
+- **The full autonomy banner**, while full autonomy is on, with the time left and a Stop button. See
+  [permissions and autonomy](/core/permissions).
+- **The update banner**, and the required-update screen when a required update is waiting. See
+  [updates](/core/updates).
 
-### Account
+## Agent
 
-Your Citrate Keyring account, under the `Wallet` label. Four tabs: **Overview**, **Staking**, **Activity**,
-and **Identity**. Overview shows liquid SALT, staked SALT, and wrapped SALT, a paymaster meter for
-sponsored actions, and the send and receive panels. The receive panel shows your smart account address,
-which deploys lazily on its first outgoing action, so deposits are safe before the account has ever sent
-anything.
+| Tab | What it is | Shown |
+|---|---|---|
+| **Chat** | the home screen: a strip of node vitals, the agent chat with its sessions, and a right rail with the setup card, widgets, and background tasks | always |
+| **Work** | the work your agent has been given and where each item stands | always |
+| **Setup** | the setup checklist, see [getting started](/core/getting-started) | always |
+| **Agents** | which agent answers a new chat: Hermes, Codex, or goose; see [the Agent place](/core/agents) | always |
+| **Journal** | a plain-language record of what your agent and node have done | High-control |
+| **Learn** | what Hermes has learned, see [skills](/core/skills) | High-control |
 
-![The account surface, Overview tab: balances, the paymaster meter, and send and receive.](/core/app-wallet.png)
+![Agent › Chat, the home screen: node vitals, the agent chat, and the right rail.](/core/app-dashboard.png)
 
-### Storage
+The chat has a **⋯** menu for its tools. **Simple** view, the default, shows the conversation; **Advanced**
+view adds each reply's model, steps, and sources. Approval cards, failed steps, Stop, and Undo always show.
 
-Your memory graph: a local, searchable knowledge store that agents and the app read from and write to.
-Entries are yours, held on device, and can be anchored to the network when you choose.
+![Agent › Agents: choose which agent answers a new chat.](/core/app-agent.png)
 
-![Storage: the local memory graph you and your agents read and write.](/core/app-storage.png)
+![Agent › Journal: what your agent and node have done, in plain language.](/core/app-journal.png)
 
-### Files
+## Groups
 
-Your files on the network storage layer. Pin, browse, and manage content addressed by hash.
+| Tab | What it is | Shown |
+|---|---|---|
+| **Chat** | group chats (**Groups**) and node and cluster alerts (**Alerts**) over the server-blind [messaging relay](/apps/comms) | always |
+| **Members** | a group's roster, roles, and invites | always |
+| **Train together** | training rounds you match; joining is not available on the current network, see [groups and training](/core/groups#train-together) | always |
+| Train together sub-tabs | the live round, opening a round, datasets, adapters, and round settlement | High-control |
+| **ALF** | the ALF learning and mentorship programs | ALF members only |
 
-![Files: content-addressed storage on the network.](/core/app-files.png)
+![Groups › Chat: group conversations, pins, and attachments.](/core/app-groups.png)
 
-### Models
+![Groups › Chat › Alerts: round drafts, Hermes answers, and invite requests.](/core/app-comms.png)
 
-Browse and manage AI models available to the app, including the local inference model the node can serve.
+![Groups › Train together: the rounds that match this node.](/core/app-train.png)
 
-![Models: browse and manage the models available on device and on the network.](/core/app-models.png)
+![Groups › ALF: the learning and mentorship programs.](/core/app-alf.png)
 
-### Agent
+## Node
 
-A keyless agent workbench. The agent can act on your behalf, and every action it wants to sign is routed to
-you for approval through the same ceremony the rest of the app uses. It never holds a key.
+| Tab | What it is | Shown |
+|---|---|---|
+| **Status** | the node's height, peers, and sync state, the **Verify ID** card, your node bond, and enrollment; see [run a node](/core/run-a-node) | always |
+| **Machines** | your linked computers and the read-only firewall check; see [connect your machines](/core/fleet-wizard) | always |
+| **Storage** | **Files**, **Memory**, **Pins**, and **Backup** | always |
+| the account and staking tab | **Overview**, **Staking**, **Activity**, and **Identity**; see [your member account and staking](/core/wallet) | always |
+| **Services**, **Advanced**, and other advanced tabs | the node's local services and node configuration | High-control |
 
-![Agent: a keyless workbench whose signatures route to you for approval.](/core/app-agent.png)
+![Node › Status: height, peers, sync, the node bond, and enrollment.](/core/app-node.png)
 
-### Connections
+![Node › Machines: your linked computers.](/core/app-cluster.png)
 
-The people and services your account is connected to across the federation.
+![Node › Storage › Files: your files on the network storage layer.](/core/app-files.png)
 
-![Connections: your links to people and services across the federation.](/core/app-connections.png)
+![Node › Storage › Memory: the local memory graph you and your agents read and write.](/core/app-storage.png)
 
-### Journal
+![Node, the account and staking tab: your member account, staking, activity, and identity.](/core/app-wallet.png)
 
-A running record of what your node and account have done, in plain language, useful for keeping a personal
-log or handing context to an agent.
+## Marketplace
 
-![Journal: a plain-language record of what your node and account have done.](/core/app-journal.png)
+| Tab | What it is | Shown |
+|---|---|---|
+| **Models** | the models on this computer, downloads, and download approvals; see [models and apps](/core/models) | always |
+| **Apps** | the Store: a signed catalog of first-party listings, empty until the catalog signing key is issued | always |
 
-## Your Groups
+![Marketplace › Models: local models, capabilities, and download approvals.](/core/app-models.png)
 
-### Groups
+![Marketplace › Apps: the signed store catalog, empty until its signing key is issued.](/core/app-commissary.png)
 
-Create and join groups, assign roles, manage a roster, and send messages. Groups are the unit of shared
-membership and access.
+## Settings
 
-![Groups: create and join groups, assign roles, and manage a roster.](/core/app-groups.png)
+The gear opens **Settings**, with three tabs of its own, **Agent**, **Connections**, and **Work**, and the
+gear page's sections: account and roles, connections, API endpoints and keys, keys and security,
+memberships and billing, privacy and recovery, and the app. The full map is on [settings](/core/settings).
 
-### Comms
+![Settings: the gear page and its sections.](/core/app-settings.png)
 
-Messaging over the server-blind Citrate relay. The relay carries sealed messages without being able to read
-them; see [Citrate Comms](/apps/comms) for the protocol.
+![Settings › Connections: the services your agents may use, one list.](/core/app-connections.png)
 
-![Comms: sealed messaging over the server-blind relay.](/core/app-comms.png)
+## Switched off in 0.6.6
 
-### Cluster
+These exist in the code and are off by default (`release/flags.json`) or not reachable from a tab:
 
-Join a compute cluster and share files and capacity with its members.
+- The **Marketplace › Apps** catalog: nothing is listed until a catalog signed with the catalog key can be
+  verified, and that key has not been issued.
+- Installing MCP servers from the Marketplace (`MARKETPLACE_INSTALL`); add one in **Settings › Agent ›
+  2 · Details › MCP servers**.
+- Remote MCP sign-in for connections (`MCP_REMOTE_AUTH`).
+- The signed mesh transport between your machines (`TRANSPORT_SIGNED_OFF`), unless you turn it on.
+- Local vision models (`MODELS_LOCAL_VISION`).
+- Hermes over ACP (`HERMES_ACP_PARITY`); Hermes runs through its own sidecar.
+- Joining a training round on the current network (`PQ_FL_SEND_IN_BUILD` in `src/fl/joinAvailability.ts`).
+- The Community screen and the MCP and connected-apps routes under Marketplace have no tab.
 
-![Cluster: join a compute cluster and share capacity with its members.](/core/app-cluster.png)
+## Source and verification
 
-### Train
-
-Take part in federated model training rounds from your own machine. Your data stays local; only the agreed
-updates leave the device.
-
-![Train: take part in federated training rounds with your data staying local.](/core/app-train.png)
-
-### Community
-
-The wider community surface: shared spaces and activity across the network.
-
-![Community: shared spaces and activity across the network.](/core/app-community.png)
-
-## More
-
-### Commissary
-
-Where memberships and entitlements are taken and managed. Checkout opens in your browser; the outcome
-returns to the app.
-
-![Commissary: take and manage memberships and entitlements.](/core/app-commissary.png)
-
-### Settings
-
-Application settings, grouped into sections for the account, the node, identity, models, storage, and the
-app itself. This is where you manage the local configuration described in [keys and safety](/core/safety).
-
-![Settings: application, account, node, and identity configuration.](/core/app-settings.png)
-
-### ALF
-
-The ALF learning surface: the education and mentorship programs on the network, reachable from inside the
-app.
-
-![ALF: the learning and mentorship surface inside the app.](/core/app-alf.png)
-
-## Next
-
-The one surface not shown above is `Node`, the operator console for the node this app runs. It has its own
-page: [run a node](/core/run-a-node).
+Places and tabs: citrate-core `src/shell/places.ts` and `src/shell/PlaceView.tsx`; the Agents and
+Marketplace routes: `src/shell/routes/l1.tsx` and `l6.tsx`; flags: `release/flags.json`. Checked against
+`3ec260d9` (0.6.6). The images on this page are refreshed by the screenshots lane; an image that still shows
+the pre-0.6.0 sidebar is older than the text. Status: **Implemented**, pre-audit.

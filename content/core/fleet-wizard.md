@@ -5,10 +5,11 @@ tier: public
 source_kind: authored
 source: citrate-core/src-tauri/src/fleet*.rs, src/fleet, docs/FLEET_WIZARD_RUNBOOK.md
 surfaces: [CORE-cluster]
-audited_against_sha: 81ef7a0
+audited_against_sha: 3ec260d9
 status: Implemented (pre-audit), arrives with Citrate Core 0.5.0; two-machine run on member hardware pending
 created: 2026-10-04T00:00:00Z
-branch: hup/n7-docs-almanac-retro
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 12
 ---
@@ -21,14 +22,14 @@ in the core repo.
 
 ## What it is
 
-The wizard lives on the **Cluster** surface. It checks this machine, can look for your other
+The wizard lives on **Node › Machines** (the cluster view moved there from Groups in 0.6.0). It checks this machine, can look for your other
 machines on the local network if you allow it, pairs two machines with a one-time link or QR code,
 and helps with Tailscale when the machines cannot reach each other. When both machines are linked to
 you, the pairing also carries each machine's link code, so each one knows the other is yours.
 
 ## How to use it
 
-1. On the machine that already runs Citrate Core, open **Cluster** and start the wizard. It shows
+1. On the machine that already runs Citrate Core, open **Node › Machines** and start the wizard. It shows
    this machine's tier (from the same local check as onboarding) and a suggested role. Rename the
    machine if you like; that name is what your other machines see.
 2. Optional: tick **Find machines** to look for other Citrate Core machines on this network. It is

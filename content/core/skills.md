@@ -5,10 +5,11 @@ tier: public
 source_kind: authored
 source: citrate-core/skills.lock, src-tauri/skills, docs/HERMES_LEARNING.md; citrate-agent-runtime/agent-loop/src/skills.rs, agent-learn
 surfaces: [CORE-agent]
-audited_against_sha: 81ef7a0
+audited_against_sha: 3ec260d9
 status: Implemented (pre-audit), arrives with Citrate Core 0.5.0; publishing to the network is off
 created: 2026-10-04T00:00:00Z
-branch: hup/n7-docs-almanac-retro
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 10
 ---
@@ -36,10 +37,11 @@ Skills come from three places:
 
 ## How to use it
 
-1. In the **Agent** surface, ask Hermes which skills it has. A [persona](/core/personas) narrows
+1. In **Agent › Chat**, ask Hermes which skills it has. A [persona](/core/personas) narrows
    the list to the skills that fit its role.
 2. Ask for the work, not the skill. Hermes loads a skill when the task matches its description.
-3. To teach Hermes, open **What Hermes learned**, then **Teach Hermes**. Write a task and the phrases
+3. To teach Hermes, open **Agent › Learn** (shown with **High-control mode** on), then **What Hermes
+   learned** and **Teach Hermes**. Write a task and the phrases
    a correct answer must contain. Hermes runs it on your local model.
 4. If every check passed, Hermes may propose keeping a skill or a memory. Review the card, which shows
    the content and every check result, then choose **Accept** or **Reject**.

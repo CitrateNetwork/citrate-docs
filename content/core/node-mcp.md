@@ -3,12 +3,13 @@ title: Use your node from another agent (node MCP server)
 codex_slug: /core/node-mcp
 tier: public
 source_kind: authored
-source: citrate-core/src-tauri/src/node_mcp_*.rs, docs/NODE_MCP_SERVER.md
+source: citrate-core src-tauri/src/node_mcp.rs, src/components/HermesMcpCard.tsx; citrate-core/src-tauri/src/node_mcp_*.rs, docs/NODE_MCP_SERVER.md
 surfaces: [CORE-settings, CORE-agent]
-audited_against_sha: 81ef7a0
-status: Implemented (pre-audit), off by default, arrives with Citrate Core 0.5.0
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit), off by default; introduced in Citrate Core 0.5.0, current in 0.6.6
 created: 2026-10-04T00:00:00Z
-branch: hup/n7-docs-almanac-retro
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 9
 ---
@@ -39,8 +40,10 @@ up in the app, and anything that signs goes through the signing ceremony you alr
 6. Revoke a token from the same list at any time. Its next request is refused and its pending
    requests close.
 
-To let Hermes use the same tools, turn on **Your node** in the Agent surface under **Connected tools
-(MCP)**. Hermes gets the read tools only.
+To let Hermes use the same tools, turn on this node in **Connected tools (MCP)**, in **Settings › Agent ›
+2 · Details › MCP servers** (moved there from the Agent page). Hermes gets the read tools only. Separately,
+since 0.6.1 Hermes can propose node actions through its own node tools; each one shows an approval card and
+runs only after you approve it. See [approvals](/core/approvals).
 
 ## Reference
 
@@ -48,7 +51,7 @@ To let Hermes use the same tools, turn on **Your node** in the Agent surface und
 |---|---|---|
 | Read tools | `node_status`, `chain_head`, `get_balance`, `chain_call`, `get_logs`, `memory_search`, `cluster_status` | Answer at once. Each answer says whether it came from your node or the public 40204 endpoint. |
 | Write tools | `tx_propose`, `deploy_propose`, `pin_add`, `invite_create`, `cluster_join` | Create a request you approve in the app. A transaction is signed only through the signing ceremony. |
-| Budgeted tool | `faucet_request` | Runs inside a faucet budget you granted in Settings, Budgets. Off by default. |
+| Budgeted tool | `faucet_request` | Runs inside a faucet budget you granted. The faucet is off during the soak, so it has nothing to draw on. |
 | Status | `request_status` | A client sees only its own requests: pending, approved, rejected, failed or expired. |
 
 The complete list, the limits and the protocol notes are in

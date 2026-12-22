@@ -4,17 +4,18 @@ codex_slug: /core/install
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core docs/releases/v0.6.2.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json; the signed update feed (downloads/updater/latest.json, 0.6.2); citrate-landing src/lib/download.ts
+source: citrate-core docs/releases/v0.6.2.md to v0.6.6.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json; the signed update feed (downloads/updater/latest.json, 0.6.6); citrate-landing src/lib/download.ts
 surfaces: [CORE-install]
-audited_against_sha: ede3ca63
-status: Implemented (pre-audit). Citrate Core 0.6.2 is the current release (published 2026-12-16)
+audited_against_sha: 3ec260d9
+status: Implemented (pre-audit). Citrate Core 0.6.6 is the current release (published 2026-12-22)
 created: 2026-12-18T00:00:00Z
-branch: docs/062-install-updates
+branch: docs/066-core-features
+updated: 2026-12-22T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.2
 ---
 
-This page installs Citrate Core 0.6.2 on your computer. It is for anyone setting up the app for the
+This page installs Citrate Core 0.6.6 on your computer. It is for anyone setting up the app for the
 first time, on a Mac, a Linux desktop, or a Windows PC. If you already have Citrate Core, you do not
 need this page: the app updates itself, see [updates](/core/updates).
 
@@ -31,8 +32,8 @@ before mainnet.
 | Linux ARM64 | AppImage or `.deb` | Needs glibc 2.39 or later (Ubuntu 24.04 or later, Debian 13 or later), for example a DGX Spark |
 | Windows | x64 installer, `.exe` | Windows 11, or Windows 10 version 1803 or later. Not for Windows 10 on ARM; Windows 11 on ARM is untested |
 
-The installer is a download of roughly 540 to 880 MB depending on the platform (0.6.2: Windows about
-540 MB, macOS about 790 MB, Linux 820 to 880 MB). On first run the app
+The installer is a download of roughly 540 to 880 MB depending on the platform (measured on 0.6.2: Windows
+about 540 MB, macOS about 790 MB, Linux 820 to 880 MB). On first run the app
 fetches a local model of about 4.6 GB from Citrate's own mirror, so plan for a few gigabytes more of
 free disk, and more as the ledger grows. A first sync of the node takes several hours.
 
@@ -98,10 +99,18 @@ What the Windows build does not have in this release:
 
 - The coding agents, Codex and goose, are not in the Windows build. Hermes is.
 - The installer is not code signed, as above.
-- The update feed lists a Windows entry since 0.6.1, so the app offers updates on Windows. A real
-  installed Windows update from one version to the next has not yet been recorded as proven
-  (citrate-core issue #777). If an update does not complete, download the current installer and run it;
-  your data folder is kept.
+- Setup does not grant the `Citrate Workspace` folder by itself, so Auto for safe actions needs a folder
+  granted for writing first (Settings › Agent › 2 · Details › Terminal & folders).
+- Web search needs your own SearXNG for now; Core sets it up by itself only on macOS and Linux.
+
+What works on Windows since 0.6.3 and 0.6.4: local AI models load and answer (the 0.6.2 local model server
+closed while loading), Core no longer opens console windows, and updating while a local model is loaded no
+longer stalls the installer.
+
+The update feed lists a Windows entry since 0.6.1, so the app offers updates on Windows. citrate-core's
+continuous integration has a Windows update-in-place job (#1894, #1933); a member's installed update from
+one version to the next is not recorded here as proven. If an update does not complete, download the current
+installer and run it; your data folder is kept.
 
 ## After you install
 
@@ -121,8 +130,8 @@ it for you.
 
 ## Source and verification
 
-Platform list: the 0.6.2 signed update feed carries `darwin-aarch64`, `linux-x86_64`,
+Platform list: the 0.6.6 signed update feed carries `darwin-aarch64`, `linux-x86_64`,
 `linux-x86_64-deb`, `linux-aarch64`, `linux-aarch64-deb`, and `windows-x86_64`. Linux glibc floors:
 citrate-core `docs/RELEASE_LINUX.md`. Windows install steps: the owner-approved text on the download
-page. Status: **Implemented**, pre-audit. The Windows update path is implemented, not yet proven on a
-real installed machine.
+page. Checked against citrate-core `3ec260d9` (0.6.6). Status: **Implemented**, pre-audit. The Windows update
+path is implemented and covered by a CI job, not recorded as proven on a member's installed machine.
