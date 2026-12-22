@@ -35,8 +35,8 @@ Network parameters, verified against the chain README at SHA `9d5959e`:
 | Chain id | 40204 (testnet beta) |
 | Launch network economics | [To be determined before launch](/chain/economics) |
 | Consensus | GhostDAG, k = 18, max-parents 10 |
-| Block production | a single block producer operated by Citrate today; ECVRF-P256-SHA256 (RFC 9381) proofs are checked; stake-gated eligibility is staged and off by default |
-| Finality | probabilistic confirmation, about 2 s per block; checkpoint finality is specified, not running (target design: a 100-member committee, 67 quorum, 50-block interval) |
+| Block production | seven block-producer accounts in block 0 of the current network, one-second slots; ECVRF-P256-SHA256 (RFC 9381) proofs are checked |
+| Finality | probabilistic confirmation, about 1 s per block; checkpoint voting runs in observed mode and is not enforced, so the `finalized` and `safe` tags return genesis ([current status](/chain/consensus#current-status)) |
 | Default JSON-RPC | `127.0.0.1:8545` |
 | Default WebSocket | `127.0.0.1:8546` |
 | Default REST | `127.0.0.1:3000` |

@@ -51,6 +51,16 @@ export function loadRegistry(root) {
       throw new Error(`${REGISTRY}: ${n.id}: the current network must come from the published package, or name the pending release in book.packagePending, or say that none is named yet with book.unpublished`);
     }
     if (n.book.packagePending && !PENDING.test(n.book.packagePending)) throw new Error(`${REGISTRY}: ${n.id}: book.packagePending must be @citratelabs/chain-config@x.y.z`);
+    if (n.book.chainCommit !== undefined && !/^[0-9a-f]{7,40}$/.test(n.book.chainCommit)) throw new Error(`${REGISTRY}: ${n.id}: book.chainCommit must be a citrate-chain commit id`);
+    if (n.codeSnapshot) {
+      if (!n.codeSnapshot.file) throw new Error(`${REGISTRY}: ${n.id}: codeSnapshot.file missing`);
+      // A probe recorded by this repo (scripts/probe-address-code.mjs) has no chain copy to compare with;
+      // it must say so with recordedBy, and it gives way to the chain's own probe once that is committed.
+      if (!n.codeSnapshot.chainPath && n.codeSnapshot.recordedBy !== "citrate-docs") {
+        throw new Error(`${REGISTRY}: ${n.id}: codeSnapshot needs chainPath, or recordedBy "citrate-docs" for a probe this repo recorded`);
+      }
+      if (n.codeSnapshot.chainPath && n.codeSnapshot.recordedBy) throw new Error(`${REGISTRY}: ${n.id}: codeSnapshot cannot name both chainPath and recordedBy`);
+    }
   }
   return reg;
 }
@@ -131,6 +141,13 @@ function sectionEntries(book, section) {
   return Object.entries(book[section] || {}).filter(([, v]) => typeof v === "string" && ADDR.test(v));
 }
 
+// The key a getCode snapshot uses for an entry: "<book section>.<name>", or the bare name for a top-level
+// entry (the earlier membership pair, the TOK1B pool holder).
+export function entryKey(book, section, name) {
+  const prefix = sectionsOf(book).find(([s]) => s === section)[1];
+  return prefix ? `${prefix}.${name}` : name;
+}
+
 // Every address the page publishes, with its section.
 export function bookAddresses(book) {
   const out = [];
@@ -139,9 +156,8 @@ export function bookAddresses(book) {
 }
 
 function table(book, section, codeless, archivedId, heading = "Contract") {
-  const prefix = sectionsOf(book).find(([s]) => s === section)[1];
   const rows = sectionEntries(book, section).map(([name, addr]) => {
-    const key = prefix ? `${prefix}.${name}` : name;
+    const key = entryKey(book, section, name);
     let status;
     if (section === "precompiles") status = "precompile (no code by design)";
     else if (section === "holder") status = "holder address (not a contract)";
@@ -155,8 +171,34 @@ function table(book, section, codeless, archivedId, heading = "Contract") {
 
 // The sections of a TOK1B-shaped book. The earlier network's membership pair and aaStack block are not
 // in this book; the page names them as absent so a reader does not go looking for their old addresses.
-function tok1bSections(book, codeless, archivedId) {
+// Contracts of an earlier network that this book replaces with a versioned successor (ValidatorRegistry ->
+// ValidatorRegistryV2). `retiredNames` maps a contract name only a retired network carries to the newest
+// retired network that has it. The earlier address is never printed on a current page.
+export function supersededContracts(book, retiredNames) {
+  if (!retiredNames) return [];
+  const out = [];
+  for (const name of Object.keys(book.contracts || {}).sort()) {
+    const m = /^(.+?)V\d+$/i.exec(name);
+    if (m && retiredNames.has(m[1]) && typeof book.contracts[m[1]] !== "string") out.push({ old: m[1], now: name, lastOn: retiredNames.get(m[1]) });
+  }
+  return out;
+}
+
+function tok1bSections(book, codeless, archivedId, retiredNames) {
   const has = (n) => typeof (book.contracts || {})[n] === "string";
+  const superseded = archivedId ? [] : supersededContracts(book, retiredNames);
+  const supersededTable = superseded.length
+    ? `## Superseded contracts
+
+These contracts of an earlier network are replaced on this network by the contract named beside them. The
+earlier address is not on this network and is not listed here; it is on the retired network's page.
+
+| Earlier contract | Superseded by | Last on |
+|---|---|---|
+${superseded.map((r) => `| \`${r.old}\` | \`${r.now}\` | [${r.lastOn}](/chain/addresses/${r.lastOn}) (retired) |`).join("\n")}
+
+`
+    : "";
   const list = (names) => names.filter(has).map((n) => `\`${n}\``).join(", ");
   const membership = list(["MemberSBTv2", "CitrateMembershipVerifierV2", "NodeGrantPool", "OrganizationSBT", "AgentSBT"]);
   const accounts = list(["EntryPoint", "SenderCreator", "PQAccount", "PQAccountFactory", "Paymaster", "GuardianRecoveryModule", "GuardianRecoveryModuleV2"]);
@@ -166,7 +208,7 @@ Every contract in block 0 of this network. A contract that is not in this table 
 the book lists what exists and never a placeholder address.
 
 ${table(book, "contracts", codeless, archivedId)}
-## Membership
+${supersededTable}## Membership
 
 \`CitrateMemberSBT\` and \`MembershipStakeVault\` are not on this network.${membership ? ` The membership contracts this network does have are in the core table above: ${membership}.` : ""}
 
@@ -205,11 +247,15 @@ const sourceLine = (source, sha) =>
       ? `a pinned copy of the chain's root book (\`${source.file}\`, sha256 \`${sha.slice(0, 16)}\`; it gives way to \`${source.pending}\` once that is published)`
       : `a frozen copy of the chain's archived book (\`${source.file}\`, sha256 \`${sha.slice(0, 16)}\`)`;
 
-export function renderNetworkPage({ registry, net, book, snapshot, source, sha256: sha, slug }) {
+// The citrate-chain commit that last wrote the book, when the registry names it.
+const commitNote = (net) => (net.book.chainCommit ? ` (last written at citrate-chain commit \`${net.book.chainCommit}\`)` : "");
+
+export function renderNetworkPage({ registry, net, book, snapshot, source, sha256: sha, slug, retiredNames }) {
   const archived = net.status === "archived";
   const current = registry.networks.find((n) => n.status === "current");
   const codeless = snapshot ? new Set(snapshot.codeless || []) : null;
-  const app = bookAddresses(book).filter((a) => a.section !== "precompiles");
+  // The pool holder is an address with no code by design; it is not counted as an entry that should have code.
+  const app = bookAddresses(book).filter((a) => a.section !== "precompiles" && a.section !== "holder");
   const live = codeless ? app.filter((a) => !codeless.has(a.section === "membership" ? a.name : `${a.section}.${a.name}`)).length : null;
   const title = slug === "/chain/addresses" ? "Contract addresses" : `Contract addresses: ${net.id}${archived ? " (retired)" : ""}`;
   const navOrder = slug === "/chain/addresses" ? 5 : 6 + registry.networks.findIndex((n) => n.id === net.id);
@@ -218,8 +264,12 @@ export function renderNetworkPage({ registry, net, book, snapshot, source, sha25
     ? `> **Retired network.** ${net.id} is no longer the live chain${net.retiredAt ? ` (retired ${net.retiredAt})` : ""}. These addresses are a record. Do not send to them on the live chain: an address with no code accepts a value transfer and strands it. The live addresses are on [Contract addresses](/chain/addresses) (${current.id}).\n\n`
     : "";
 
+  const what = isTok1bBook(book) ? "contract, deployer, block-0 account and governance" : "application, membership and account-abstraction";
+  const recorded = snapshot && net.codeSnapshot && net.codeSnapshot.recordedBy === "citrate-docs"
+    ? ` This probe was recorded by this site (\`${net.codeSnapshot.file}\`, written by \`scripts/probe-address-code.mjs\` with read-only \`eth_getCode\` calls against ${snapshot.rpc || book.rpcUrl}); the chain repository has not committed its own probe of this network yet.`
+    : "";
   const probe = snapshot
-    ? `At block ${snapshot.block} (${snapshot.probed_at}), ${live} of the ${app.length} application, membership and account-abstraction entries had code on ${net.id}; rows marked **not deployed** had none.`
+    ? `At block ${snapshot.block} (${snapshot.probed_at}), ${live} of the ${app.length} ${what} entries had code on ${net.id}; rows marked **not deployed** had none.${recorded}`
     : `No getCode probe is recorded for this book.`;
 
   const rootBook = `\`citrate-chain/${current.book.chainPath}\``;
@@ -263,7 +313,7 @@ nav_order: ${navOrder}
 
 ${banner}These are the contract addresses of network **${net.id}** on chain ${book.chainId} (${book.chainName}).
 The page is rendered at build time from ${sourceLine(source, sha)}, which is the canonical federation address
-book \`citrate-chain/${net.book.chainPath}\`. The addresses are not copied by hand.${book.genesisHash ? ` The book is for the chain whose block 0 is \`${book.genesisHash}\`. Before you trust any address, check that \`eth_getBlockByNumber("0x0", false)\` on your RPC returns that hash.` : ""}
+book \`citrate-chain/${net.book.chainPath}\`${commitNote(net)}. The addresses are not copied by hand.${book.genesisHash ? ` The book is for the chain whose block 0 is \`${book.genesisHash}\`. Before you trust any address, check that \`eth_getBlockByNumber("0x0", false)\` on your RPC returns that hash.` : ""}
 
 ${archived ? `${probe} The live RPC now serves ${current.id}, so a \`cast code\` check against it says nothing about these rows.` : `${probe} A call to an address with no code returns empty data, and a value transfer to one succeeds and strands the
 value, so check the status column before you send anything. Re-check any address yourself with
@@ -276,7 +326,7 @@ genesis deployer ${archived ? "was" : "is"} \`${book.deployer}\`.
 
 ${networkLinks}
 
-${isTok1bBook(book) ? tok1bSections(book, codeless, archived ? net.id : null) : legacySections(book, codeless, archived ? net.id : null)}`;
+${isTok1bBook(book) ? tok1bSections(book, codeless, archived ? net.id : null, retiredNames) : legacySections(book, codeless, archived ? net.id : null)}`;
 }
 
 function legacySections(book, codeless, archivedId) {
@@ -308,11 +358,12 @@ ${table(book, "precompiles", codeless, archivedId)}`;
 // Every page: the stable /chain/addresses page for the current network, then one page per network.
 export function buildPages(root) {
   const registry = loadRegistry(root);
+  const retiredNames = absentContractNames(root);
   const pages = [];
   const render = (net, slug, outName) => {
     const r = resolveBook(net, root);
     const snapshot = loadSnapshot(net, root, r.book);
-    const content = renderNetworkPage({ registry, net, book: r.book, snapshot, source: r.source, sha256: r.sha256, slug });
+    const content = renderNetworkPage({ registry, net, book: r.book, snapshot, source: r.source, sha256: r.sha256, slug, retiredNames });
     pages.push({ outPath: path.join(root, OUT_DIR, outName), content, net: net.id });
   };
   const current = registry.networks.find((n) => n.status === "current");
@@ -323,6 +374,9 @@ export function buildPages(root) {
 
 // Compare every registered book (and its getCode snapshot) with the citrate-chain checkout. A difference
 // means the chain has moved on (a new genesis, a re-probe) and the registry has not.
+// Where the chain commits its getCode probe of the live book (verification/check_address_code.py --probe).
+export const CHAIN_SNAPSHOT_PATH = path.join("verification", "address-code.snapshot.json");
+
 export function chainCrossCheck(root, chainDir) {
   const registry = loadRegistry(root);
   const problems = [];
@@ -335,7 +389,16 @@ export function chainCrossCheck(root, chainDir) {
       const theirs = sha256(fs.readFileSync(chainFile));
       if (theirs !== r.sha256) problems.push(`${net.id}: the book (${r.sha256.slice(0, 16)}) differs from citrate-chain ${net.book.chainPath} (${theirs.slice(0, 16)})`);
     }
-    if (net.codeSnapshot) {
+    if (net.codeSnapshot && !net.codeSnapshot.chainPath) {
+      // A probe this repo recorded. Once the chain commits its own probe of the same book, use that one.
+      const chainSnap = path.join(chainDir, CHAIN_SNAPSHOT_PATH);
+      if (fs.existsSync(chainSnap)) {
+        const theirs = JSON.parse(fs.readFileSync(chainSnap, "utf8"));
+        if (theirs.book_deployedAt === r.book.deployedAt && theirs.genesisHash === r.book.genesisHash) {
+          problems.push(`${net.id}: citrate-chain now carries its own getCode probe of this book (${CHAIN_SNAPSHOT_PATH}); set codeSnapshot.chainPath to it, drop recordedBy, and re-sync`);
+        }
+      }
+    } else if (net.codeSnapshot) {
       const snapChain = path.join(chainDir, net.codeSnapshot.chainPath);
       if (!fs.existsSync(snapChain)) problems.push(`${net.id}: citrate-chain has no ${net.codeSnapshot.chainPath}`);
       else {
@@ -355,7 +418,7 @@ export function syncFromChain(root, chainDir) {
   const file = path.join(root, REGISTRY);
   const registry = JSON.parse(fs.readFileSync(file, "utf8"));
   for (const net of registry.networks) {
-    if (net.codeSnapshot) fs.copyFileSync(path.join(chainDir, net.codeSnapshot.chainPath), path.join(root, net.codeSnapshot.file));
+    if (net.codeSnapshot && net.codeSnapshot.chainPath) fs.copyFileSync(path.join(chainDir, net.codeSnapshot.chainPath), path.join(root, net.codeSnapshot.file));
     if (net.book.package) {
       const req = createRequire(path.join(root, "package.json"));
       net.book.sha256 = sha256(fs.readFileSync(req.resolve(`${net.book.package}/${net.book.file || "40204.json"}`)));

@@ -290,3 +290,48 @@ describe("--check drift detection", () => {
     expect(r.stderr).toMatch(/--check needs a citrate-chain checkout/);
   });
 });
+
+describe("call reference and standard precompiles (DOCS-066)", () => {
+  it("every description map entry carries a call reference: input, output, gas and the source module", async () => {
+    // @ts-expect-error -- plain ESM data module
+    const { PRECOMPILE_DESCRIPTIONS } = await import("@/scripts/lib/precompile-descriptions.mjs");
+    for (const [name, d] of Object.entries(PRECOMPILE_DESCRIPTIONS) as [string, { call?: Record<string, string> }][]) {
+      expect(d.call, name).toBeTruthy();
+      for (const k of ["input", "output", "gas", "source"]) {
+        expect(typeof d.call![k], `${name}.${k}`).toBe("string");
+        expect(d.call![k].length, `${name}.${k}`).toBeGreaterThan(0);
+        // A pipe would break the table; an em-dash fails the content lint.
+        expect(d.call![k], `${name}.${k}`).not.toMatch(/[|\u2014]/);
+      }
+      expect(d.call!.source, name).toMatch(/^[a-z0-9_/]+\.rs$/);
+    }
+  });
+
+  it("renders the call reference only for rows that carry one, and the standard table from the retired array", () => {
+    const withCall = { ...tok1bDescriptions, MLDSA65_VERIFY: { ...tok1bDescriptions.MLDSA65_VERIFY, call: { input: "pk, sig", output: "word", gas: "14,000 + 12 per word", source: "mldsa65.rs" } } };
+    const { rows, retiredStandard } = buildPrecompileRows({ ...tok1bBase, descriptions: withCall });
+    const md = renderPrecompilesMd({ rows, pin: 0, retiredStandard, chainId: 40204, chainName: "Citrate Network", sha: "abcdef12" });
+    expect(md).toMatch(/## Call reference/);
+    expect(md).toMatch(/^\| `0x0123` \| `MLDSA65_VERIFY` \| pk, sig \| word \| 14,000 \+ 12 per word \| `mldsa65.rs` \|$/m);
+    expect(md).not.toMatch(/^\| `0x0107` \| `TENSOR_COMMIT` \| /m);
+    expect(md).toMatch(/^\| `0x08` \| BN254 ecPairing \(EIP-197\) \| \*\*retired on this network\*\* \(always fails\) \|$/m);
+    expect(md).toMatch(/^\| `0x0a` \| KZG point evaluation \(EIP-4844\) \| \*\*retired on this network\*\*/m);
+    expect(md).toMatch(/^\| `0x01` \| ecrecover \| unchanged \|$/m);
+    expect(md).toMatch(/no contract on this network can verify a BN254 pairing or a\nKZG proof/);
+  });
+
+  it("on an older book the standard table retires nothing and makes no pairing claim", () => {
+    const { rows, retiredStandard } = buildPrecompileRows({ ...tok1bBase, bookKind: undefined, bookPrecompiles: { ...book, InferenceProofVerify: "0x0000000000000000000000000000000000000108" } });
+    const md = renderPrecompilesMd({ rows, pin: 0, retiredStandard, chainId: 40204, chainName: "Citrate Network", sha: "abcdef12" });
+    expect(md).toMatch(/^\| `0x08` \| BN254 ecPairing \(EIP-197\) \| unchanged \|$/m);
+    expect(md).not.toMatch(/can verify a BN254 pairing/);
+  });
+
+  it("the committed page carries the call reference and retires the BN254 and KZG precompiles", () => {
+    const page = fs.readFileSync(path.join(ROOT, "content/chain/_generated/precompiles.md"), "utf8");
+    expect(page).toMatch(/^\| `0x0123` \| `MLDSA65_VERIFY` \| .* \| 14,000 \+ 12 per 32-byte word of input \| `mldsa65.rs` \|$/m);
+    expect(page).toMatch(/^\| `0x0131` \| `STARK_VERIFY` \| .* \| 350,000 \+ 1 per byte of input \| `stark_verify.rs` \|$/m);
+    for (const a of ["0x06", "0x07", "0x08", "0x0a"]) expect(page).toMatch(new RegExp(`^\\| \`${a}\` \\| .* \\| \\*\\*retired on this network\\*\\*`, "m"));
+    for (const a of ["0x01", "0x02", "0x03", "0x04", "0x05", "0x09"]) expect(page).toMatch(new RegExp(`^\\| \`${a}\` \\| .* \\| unchanged \\|$`, "m"));
+  });
+});

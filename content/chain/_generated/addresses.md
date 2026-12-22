@@ -18,9 +18,9 @@ nav_order: 5
 
 These are the contract addresses of network **tok1b** on chain 40204 (Citrate Network).
 The page is rendered at build time from a pinned copy of the chain's root book (`content/chain/address-books/tok1b.json`, sha256 `1496cef3522f169b`), which is the canonical federation address
-book `citrate-chain/contracts/addresses/40204.json`. The addresses are not copied by hand. The book is for the chain whose block 0 is `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`. Before you trust any address, check that `eth_getBlockByNumber("0x0", false)` on your RPC returns that hash.
+book `citrate-chain/contracts/addresses/40204.json` (last written at citrate-chain commit `db6981ac`). The addresses are not copied by hand. The book is for the chain whose block 0 is `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`. Before you trust any address, check that `eth_getBlockByNumber("0x0", false)` on your RPC returns that hash.
 
-No getCode probe is recorded for this book. A call to an address with no code returns empty data, and a value transfer to one succeeds and strands the
+At block 944595 (2026-12-22T18:46:35Z), 57 of the 57 contract, deployer, block-0 account and governance entries had code on tok1b; rows marked **not deployed** had none. This probe was recorded by this site (`content/chain/address-books/tok1b.code-snapshot.json`, written by `scripts/probe-address-code.mjs` with read-only `eth_getCode` calls against https://rpc.citrate.ai); the chain repository has not committed its own probe of this network yet. A call to an address with no code returns empty data, and a value transfer to one succeeds and strands the
 value, so check the status column before you send anything. Re-check any address yourself with
 `cast code <address> --rpc-url https://rpc.citrate.ai`.
 
@@ -41,42 +41,52 @@ the book lists what exists and never a placeholder address.
 
 | Contract | Address | Status |
 |---|---|---|
-| `AgentSBT` | `0x0efb71e3a05b97b5a4c33b9e79cd53d9006714de` | not probed |
-| `AttestorRegistry` | `0x5bf351473d0cb68806325e97d617e1ff68b8e87a` | not probed |
-| `Burner` | `0xe378f841d4134c2f3566c8b5e5b180500c23f621` | not probed |
-| `CitrateMembershipVerifierV2` | `0x9e6f0daef9ddec7bc5b595c18448312673205abd` | not probed |
-| `DatasetRegistry` | `0xc327a049a5921802c11f3489b9ab2694e2747925` | not probed |
-| `EmergencyPause` | `0x9383abe68d1265ab319410cf1959cba7088e3cdb` | not probed |
-| `EntryPoint` | `0x6d4179b8d1e8a0e66eefd1726782aaf7f519019c` | not probed |
-| `FLRoundVerifier` | `0x4b3bb025d8ad5fa99aeb086c0cbeb314e610c070` | not probed |
-| `FederatedRoundLedger` | `0x3c3c3f978cf13888d57caa63fe14b24b1470f55e` | not probed |
-| `FeeRouter` | `0x9b147c1801108ad7e30ff0c73ac362865ee68888` | not probed |
-| `GovernanceTimelock` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | not probed |
-| `GovernedParameters` | `0x431806cd3f3322623009693cb77f3e46cdb8ea78` | not probed |
-| `GuardianCancellerV2` | `0xca52a654fe238ff7d9f390271be2317c7492ad35` | not probed |
-| `GuardianRecoveryModule` | `0x31470b4d70b4437519169d2b07d58379757ed3bc` | not probed |
-| `GuardianRecoveryModuleV2` | `0xa9c10dd0e94e0f93000958e47fd88bbcc1be1ec1` | not probed |
-| `InferenceRouter` | `0x9f150242f2788d5bdea92fa61e934785574ba649` | not probed |
-| `MemberSBTv2` | `0xb35848ea81b1070849641d382b6052b486c7ad3c` | not probed |
-| `ModelRegistry` | `0xffaaff22a2383839ae7d7ba5e8d08c192453e5ca` | not probed |
-| `NodeGrantPool` | `0xb5033704675414a784e0b82a4d8dba7e18b635cb` | not probed |
-| `OrgBudgets` | `0x9d9449930b989e3216ebaedb82f3550b33b1269f` | not probed |
-| `OrganizationSBT` | `0x527f1ffb5c95ab481f83e961590b84b409788cd0` | not probed |
-| `PQAccount` | `0x9a3086fe346a8da51e17a2d89e36d5e74fdee4d8` | not probed |
-| `PQAccountFactory` | `0x24f277ecf319748da2bf58b217b3de9009b0fa5b` | not probed |
-| `Paymaster` | `0x3a515eed7191df0f8b453ecd974b6551c9a7d258` | not probed |
-| `PrivilegedSunset` | `0x5e507ab74f257fe2e66b82f71d466474c8481a0f` | not probed |
-| `ProviderRegistry` | `0x76e4cc001037eb6c4fcc603fd36e490dfa58c39a` | not probed |
-| `SbtGovernor` | `0xf250bc1437fb71070d29885c733be92e66dd4ce6` | not probed |
-| `SenderCreator` | `0x15d87fe188c2d8de351a2849275e8e6402fd9f20` | not probed |
-| `StakingTiers` | `0x7d6ec9ccec16f96578c26376887987a88259175d` | not probed |
-| `TaskVerifier` | `0xe4cdb77f829e719bebf49267d312ec34a2c124b3` | not probed |
-| `TeamVesting` | `0x86a1399150bd7908f06f1b8b9f9049d1b91c4900` | not probed |
-| `Treasury` | `0x9346ed3b72a6d91eca7ac03f7ad852b81ebd8829` | not probed |
-| `UsageReceipts` | `0xe9233f894c75861c90f5b3e9f603ead4f95917b5` | not probed |
-| `ValidatorRegistryV2` | `0x00076bab33b52ea8423d14074c5e26e9cf3c80b4` | not probed |
-| `WorkAttestations` | `0xa051556a188401b007accbb6952aed911a5e2915` | not probed |
-| `WorkMarket` | `0x8e7669f170bd20df8af7f6d73a36873d85ad6bb3` | not probed |
+| `AgentSBT` | `0x0efb71e3a05b97b5a4c33b9e79cd53d9006714de` | deployed |
+| `AttestorRegistry` | `0x5bf351473d0cb68806325e97d617e1ff68b8e87a` | deployed |
+| `Burner` | `0xe378f841d4134c2f3566c8b5e5b180500c23f621` | deployed |
+| `CitrateMembershipVerifierV2` | `0x9e6f0daef9ddec7bc5b595c18448312673205abd` | deployed |
+| `DatasetRegistry` | `0xc327a049a5921802c11f3489b9ab2694e2747925` | deployed |
+| `EmergencyPause` | `0x9383abe68d1265ab319410cf1959cba7088e3cdb` | deployed |
+| `EntryPoint` | `0x6d4179b8d1e8a0e66eefd1726782aaf7f519019c` | deployed |
+| `FLRoundVerifier` | `0x4b3bb025d8ad5fa99aeb086c0cbeb314e610c070` | deployed |
+| `FederatedRoundLedger` | `0x3c3c3f978cf13888d57caa63fe14b24b1470f55e` | deployed |
+| `FeeRouter` | `0x9b147c1801108ad7e30ff0c73ac362865ee68888` | deployed |
+| `GovernanceTimelock` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | deployed |
+| `GovernedParameters` | `0x431806cd3f3322623009693cb77f3e46cdb8ea78` | deployed |
+| `GuardianCancellerV2` | `0xca52a654fe238ff7d9f390271be2317c7492ad35` | deployed |
+| `GuardianRecoveryModule` | `0x31470b4d70b4437519169d2b07d58379757ed3bc` | deployed |
+| `GuardianRecoveryModuleV2` | `0xa9c10dd0e94e0f93000958e47fd88bbcc1be1ec1` | deployed |
+| `InferenceRouter` | `0x9f150242f2788d5bdea92fa61e934785574ba649` | deployed |
+| `MemberSBTv2` | `0xb35848ea81b1070849641d382b6052b486c7ad3c` | deployed |
+| `ModelRegistry` | `0xffaaff22a2383839ae7d7ba5e8d08c192453e5ca` | deployed |
+| `NodeGrantPool` | `0xb5033704675414a784e0b82a4d8dba7e18b635cb` | deployed |
+| `OrgBudgets` | `0x9d9449930b989e3216ebaedb82f3550b33b1269f` | deployed |
+| `OrganizationSBT` | `0x527f1ffb5c95ab481f83e961590b84b409788cd0` | deployed |
+| `PQAccount` | `0x9a3086fe346a8da51e17a2d89e36d5e74fdee4d8` | deployed |
+| `PQAccountFactory` | `0x24f277ecf319748da2bf58b217b3de9009b0fa5b` | deployed |
+| `Paymaster` | `0x3a515eed7191df0f8b453ecd974b6551c9a7d258` | deployed |
+| `PrivilegedSunset` | `0x5e507ab74f257fe2e66b82f71d466474c8481a0f` | deployed |
+| `ProviderRegistry` | `0x76e4cc001037eb6c4fcc603fd36e490dfa58c39a` | deployed |
+| `SbtGovernor` | `0xf250bc1437fb71070d29885c733be92e66dd4ce6` | deployed |
+| `SenderCreator` | `0x15d87fe188c2d8de351a2849275e8e6402fd9f20` | deployed |
+| `StakingTiers` | `0x7d6ec9ccec16f96578c26376887987a88259175d` | deployed |
+| `TaskVerifier` | `0xe4cdb77f829e719bebf49267d312ec34a2c124b3` | deployed |
+| `TeamVesting` | `0x86a1399150bd7908f06f1b8b9f9049d1b91c4900` | deployed |
+| `Treasury` | `0x9346ed3b72a6d91eca7ac03f7ad852b81ebd8829` | deployed |
+| `UsageReceipts` | `0xe9233f894c75861c90f5b3e9f603ead4f95917b5` | deployed |
+| `ValidatorRegistryV2` | `0x00076bab33b52ea8423d14074c5e26e9cf3c80b4` | deployed |
+| `WorkAttestations` | `0xa051556a188401b007accbb6952aed911a5e2915` | deployed |
+| `WorkMarket` | `0x8e7669f170bd20df8af7f6d73a36873d85ad6bb3` | deployed |
+
+## Superseded contracts
+
+These contracts of an earlier network are replaced on this network by the contract named beside them. The
+earlier address is not on this network and is not listed here; it is on the retired network's page.
+
+| Earlier contract | Superseded by | Last on |
+|---|---|---|
+| `GuardianCanceller` | `GuardianCancellerV2` | [r1007](/chain/addresses/r1007) (retired) |
+| `ValidatorRegistry` | `ValidatorRegistryV2` | [r1007](/chain/addresses/r1007) (retired) |
 
 ## Membership
 
@@ -91,7 +101,7 @@ list is not on this network. The account contracts this network does have are in
 
 | Contract | Address | Status |
 |---|---|---|
-| `ArachnidDeterministicDeployer` | `0x4e59b44847b379578588920ca78fbf26c0b4956c` | not probed |
+| `ArachnidDeterministicDeployer` | `0x4e59b44847b379578588920ca78fbf26c0b4956c` | deployed |
 
 ## Block-0 accounts
 
@@ -99,24 +109,24 @@ The accounts created in block 0, by the name the book gives them.
 
 | Account | Address | Status |
 |---|---|---|
-| `RESERVE_A` | `0xf34edc579484f89b31aa453550a91923eb164f30` | not probed |
-| `RESERVE_B` | `0xe33367425f95e4aa455b39ff9abbbf6b421f32b2` | not probed |
-| `RESERVE_C` | `0x46e7c6520b93663e7fed59924ebfb0fd0e156487` | not probed |
-| `beneficiary:TeamVesting` | `0x3ae5031cd8fea18fd8b11413d9cbe0fb057f40c3` | not probed |
-| `producer:0` | `0x87e735af7308e3564554edadb26cc647ac3b9fa3` | not probed |
-| `producer:1` | `0xbac14a862140cb5c7905a1e4518b6b4acfdaf619` | not probed |
-| `producer:2` | `0x886bb9ec178b126191a400f8d0f55c449ba1e490` | not probed |
-| `producer:3` | `0xa97b5835ab78922cbbb81dc253786ac7b2a637f1` | not probed |
-| `producer:4` | `0x8dd04050a873cf4713af494b3e4489c5a98b0f5d` | not probed |
-| `producer:5` | `0xe94897c9931ffce1568810fcf6aec7a1efaaffc1` | not probed |
-| `producer:6` | `0x91d8a0b61add3c44a63756fe9783206b0910bc1c` | not probed |
-| `role:Emergency` | `0x914eafcdc21a5958998e980371ba9f003f9d475c` | not probed |
-| `role:FLCommitter` | `0xd2417856e5058da99267491ae5bd1a26bfaf9139` | not probed |
-| `role:FLCoordinator` | `0x9f121113071b8d0f8cce490b13d028f961f7679b` | not probed |
-| `role:Guardian` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | not probed |
-| `role:InitialAttestor` | `0xc0969503a43d6369eab40c955ced6c5dd737834f` | not probed |
-| `role:Orchestrator` | `0x49dfe6449a58d3ebe12abc88c4c203f8c3cb8331` | not probed |
-| `role:PaymasterOwner` | `0x39bc05891e0dd181d8210f5729f1b7e110bc20e3` | not probed |
+| `RESERVE_A` | `0xf34edc579484f89b31aa453550a91923eb164f30` | deployed |
+| `RESERVE_B` | `0xe33367425f95e4aa455b39ff9abbbf6b421f32b2` | deployed |
+| `RESERVE_C` | `0x46e7c6520b93663e7fed59924ebfb0fd0e156487` | deployed |
+| `beneficiary:TeamVesting` | `0x3ae5031cd8fea18fd8b11413d9cbe0fb057f40c3` | deployed |
+| `producer:0` | `0x87e735af7308e3564554edadb26cc647ac3b9fa3` | deployed |
+| `producer:1` | `0xbac14a862140cb5c7905a1e4518b6b4acfdaf619` | deployed |
+| `producer:2` | `0x886bb9ec178b126191a400f8d0f55c449ba1e490` | deployed |
+| `producer:3` | `0xa97b5835ab78922cbbb81dc253786ac7b2a637f1` | deployed |
+| `producer:4` | `0x8dd04050a873cf4713af494b3e4489c5a98b0f5d` | deployed |
+| `producer:5` | `0xe94897c9931ffce1568810fcf6aec7a1efaaffc1` | deployed |
+| `producer:6` | `0x91d8a0b61add3c44a63756fe9783206b0910bc1c` | deployed |
+| `role:Emergency` | `0x914eafcdc21a5958998e980371ba9f003f9d475c` | deployed |
+| `role:FLCommitter` | `0xd2417856e5058da99267491ae5bd1a26bfaf9139` | deployed |
+| `role:FLCoordinator` | `0x9f121113071b8d0f8cce490b13d028f961f7679b` | deployed |
+| `role:Guardian` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | deployed |
+| `role:InitialAttestor` | `0xc0969503a43d6369eab40c955ced6c5dd737834f` | deployed |
+| `role:Orchestrator` | `0x49dfe6449a58d3ebe12abc88c4c203f8c3cb8331` | deployed |
+| `role:PaymasterOwner` | `0x39bc05891e0dd181d8210f5729f1b7e110bc20e3` | deployed |
 
 | Entry | Address | Status |
 |---|---|---|
@@ -126,8 +136,8 @@ The accounts created in block 0, by the name the book gives them.
 
 | Role | Address | Status |
 |---|---|---|
-| `GOVERNANCE` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | not probed |
-| `GUARDIAN` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | not probed |
+| `GOVERNANCE` | `0xa4952a887e67b01eccf68c7e56ada8e456cbf17e` | deployed |
+| `GUARDIAN` | `0xfff40829f056cf6c9c80832852a0e6991847baae` | deployed |
 
 ## Precompiles
 
