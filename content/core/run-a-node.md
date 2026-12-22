@@ -57,7 +57,7 @@ The tabs:
 | Status | **This node** (running, height, sync), **Network** (peers, the network you are on), **Validator** (enrollment, whether block production is on, and why not), the node bond row, and the **Verify ID** card while your ID is not verified |
 | Machines | your linked computers, and **Check the firewall** |
 | Storage | **Files**, **Memory**, **Pins**, and **Backup** |
-| the account and staking tab | your member account, staking, activity, and identity; see [your member account and staking](/core/wallet) |
+| `Wallet` | your member account, staking, activity, and identity; see [your member account and staking](/core/wallet) |
 | Services, Advanced, and other advanced tabs | shown only with **High-control mode** on (in **Settings › App** or the account menu); **Advanced** holds the node configuration |
 
 ![Node › Status: height, peers, sync, the node bond, and enrollment.](/core/app-node.png)
