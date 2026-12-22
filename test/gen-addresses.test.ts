@@ -27,8 +27,12 @@ import {
   absentNameHits,
   NETWORK_STATUS_NOTE,
   RETIRED_PRECOMPILE_NOTE,
+  supersededContracts,
+  CHAIN_SNAPSHOT_PATH,
   // @ts-expect-error -- plain ESM helper shared with scripts/gen-addresses.mjs
 } from "@/scripts/lib/addresses.mjs";
+// @ts-expect-error -- plain ESM script with an exported pure helper
+import { probeBook } from "@/scripts/probe-address-code.mjs";
 
 const ROOT = path.resolve(__dirname, "..");
 const sha = (b: Buffer | string) => crypto.createHash("sha256").update(b).digest("hex");
@@ -199,6 +203,7 @@ describe("book resolution", () => {
     fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ name: "x", dependencies: {} }));
     const net = { id: "rX", status: "archived", book: { package: "citrate-book-rX", file: "40204.json", sha256: "0".repeat(64), chainPath: "c" } };
     expect(() => resolveBook(net, root)).toThrow(/citrate-book-rX is not installed: run npm ci/);
+    expect(() => resolveBook(net, root)).toThrow(/Cannot find module 'citrate-book-rX\/40204\.json'/);
   });
 
   it("refuses a book whose bytes differ from the sha256 pin", () => {
@@ -402,8 +407,8 @@ describe("chain cross-check (--check --chain)", () => {
       const src = resolveBook(net, ROOT);
       fs.mkdirSync(path.dirname(path.join(chain, net.book.chainPath)), { recursive: true });
       fs.writeFileSync(path.join(chain, net.book.chainPath), src.bytes);
-      const n = net as Net & { codeSnapshot?: { file: string; chainPath: string } };
-      if (n.codeSnapshot) {
+      const n = net as Net & { codeSnapshot?: { file: string; chainPath?: string } };
+      if (n.codeSnapshot && n.codeSnapshot.chainPath) {
         fs.mkdirSync(path.dirname(path.join(chain, n.codeSnapshot.chainPath)), { recursive: true });
         fs.copyFileSync(path.join(ROOT, n.codeSnapshot.file), path.join(chain, n.codeSnapshot.chainPath));
       }
@@ -506,5 +511,101 @@ describe("hand-written pages", () => {
     expect(raw).not.toMatch(/under `aaStack`/);
     expect(raw).not.toMatch(/not yet published to npm|is not published to npm yet/);
     expect(raw).toMatch(/no release of it carries the current network's book/i);
+  });
+});
+
+describe("getCode probe recorded by this site (DOCS-066)", () => {
+  function regWith(root: string, snap: object | undefined): string {
+    const text = JSON.stringify(TOK1B_SHAPE, null, 2) + "\n";
+    fs.mkdirSync(path.join(root, "content/chain"), { recursive: true });
+    fs.writeFileSync(path.join(root, "content/chain/b.json"), text);
+    const net: Record<string, unknown> = { id: "rb", status: "current", genesisHash: TOK1B_SHAPE.genesisHash, book: { file: "content/chain/b.json", sha256: sha(text), chainPath: "contracts/addresses/40204.json", unpublished: true } };
+    if (snap) net.codeSnapshot = snap;
+    fs.writeFileSync(path.join(root, "content/chain/networks.json"), JSON.stringify({ chainId: 40204, current: "rb", networks: [net] }));
+    return root;
+  }
+
+  it("the registry refuses a snapshot with no chain copy unless it says this site recorded it", () => {
+    expect(() => loadRegistry(regWith(tmpRoot(), { file: "s.json" }))).toThrow(/recordedBy/);
+    expect(() => loadRegistry(regWith(tmpRoot(), { file: "s.json", chainPath: "x", recordedBy: "citrate-docs" }))).toThrow(/both/);
+    expect(() => loadRegistry(regWith(tmpRoot(), { file: "s.json", recordedBy: "someone" }))).toThrow(/recordedBy/);
+    expect(() => loadRegistry(regWith(tmpRoot(), { file: "s.json", recordedBy: "citrate-docs" }))).not.toThrow();
+  });
+
+  it("the live network carries this site's probe and names the chain commit that wrote its book", () => {
+    const reg = loadRegistry(ROOT);
+    const t = reg.networks.find((n: { id: string }) => n.id === "tok1b");
+    expect(t.codeSnapshot).toEqual({ file: "content/chain/address-books/tok1b.code-snapshot.json", recordedBy: "citrate-docs" });
+    expect(t.book.chainCommit).toMatch(/^[0-9a-f]{7,40}$/);
+    const snap = JSON.parse(fs.readFileSync(path.join(ROOT, t.codeSnapshot.file), "utf8"));
+    expect(snap.recordedBy).toBe("citrate-docs");
+    expect(snap.genesisHash).toBe(TOK1B_GENESIS);
+    expect(snap.book_deployedAt).toBe(resolveBook(t, ROOT).book.deployedAt);
+  });
+
+  it("the live page says who recorded the probe, counts only entries that should have code, and names the commit", () => {
+    const page = fs.readFileSync(path.join(ROOT, "content/chain/_generated/addresses.md"), "utf8");
+    expect(page).toMatch(/This probe was recorded by this site/);
+    expect(page).toMatch(/last written at citrate-chain commit `[0-9a-f]{7,40}`/);
+    expect(page).not.toMatch(/No getCode probe is recorded/);
+    expect(page).toMatch(/\| `emissionPoolHolder` \| `0x[0-9a-f]{40}` \| holder address \(not a contract\) \|/);
+    expect(page).toMatch(/\| `ValidatorRegistryV2` \| `0x[0-9a-f]{40}` \| deployed \|/);
+  });
+
+  it("renders a recorded probe: a codeless contract is not deployed, the pool holder is not counted", () => {
+    const net = { id: "rB", status: "current", book: { file: "f", sha256: "a".repeat(64), chainPath: "c", unpublished: true, chainCommit: "abcdef12" }, codeSnapshot: { file: "s.json", recordedBy: "citrate-docs" } };
+    const reg2 = { chainId: 40204, current: "rB", networks: [net] };
+    const snapshot = { chainId: 40204, block: 5, probed_at: "2026-02-03T00:00:00Z", book_deployedAt: TOK1B_SHAPE.deployedAt, rpc: "https://rpc.citrate.ai", recordedBy: "citrate-docs", codeless: ["contracts.ModelRegistry", "emissionPoolHolder"] };
+    const md = renderNetworkPage({ registry: reg2, net, book: TOK1B_SHAPE, snapshot, source: { kind: "vendored", file: "f", unpublished: true }, sha256: "a".repeat(64), slug: "/chain/addresses" });
+    // 2 contracts + 1 deployer + 2 accounts + 2 governance = 7 entries that should have code; ModelRegistry has none.
+    expect(md).toMatch(/6 of the 7 contract, deployer, block-0 account and governance entries had code/);
+    expect(md).toMatch(/\| `ModelRegistry` \| `0x2222222222222222222222222222222222222222` \| \*\*not deployed\*\* \(no code\) \|/);
+    expect(md).toMatch(/\| `MemberSBTv2` \| `0x7777777777777777777777777777777777777777` \| deployed \|/);
+    expect(md).toMatch(/recorded by this site/);
+    expect(md).toMatch(/commit `abcdef12`/);
+    expect(md).not.toMatch(/—/);
+  });
+
+  it("lists a contract replaced by a versioned successor as superseded, never with the earlier address", () => {
+    const book = { ...TOK1B_SHAPE, contracts: { ...TOK1B_SHAPE.contracts, ValidatorRegistryV2: "0xdddddddddddddddddddddddddddddddddddddddd" } };
+    const retired = new Map([["ValidatorRegistry", "r1007"]]);
+    expect(supersededContracts(book, retired)).toEqual([{ old: "ValidatorRegistry", now: "ValidatorRegistryV2", lastOn: "r1007" }]);
+    // A successor whose base is still in the book is not superseding anything.
+    expect(supersededContracts({ ...book, contracts: { ...book.contracts, ValidatorRegistry: "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" } }, retired)).toEqual([]);
+    const net = { id: "rB", status: "current", book: { file: "f", sha256: "a".repeat(64), chainPath: "c", unpublished: true } };
+    const md = renderNetworkPage({ registry: { chainId: 40204, current: "rB", networks: [net] }, net, book, snapshot: null, source: { kind: "vendored", file: "f", unpublished: true }, sha256: "a".repeat(64), slug: "/chain/addresses", retiredNames: retired });
+    expect(md).toMatch(/## Superseded contracts/);
+    expect(md).toMatch(/\| `ValidatorRegistry` \| `ValidatorRegistryV2` \| \[r1007\]\(\/chain\/addresses\/r1007\) \(retired\) \|/);
+  });
+
+  it("the committed live page marks r1007's ValidatorRegistry superseded by ValidatorRegistryV2", () => {
+    const page = fs.readFileSync(path.join(ROOT, "content/chain/_generated/addresses.md"), "utf8");
+    expect(page).toMatch(/\| `ValidatorRegistry` \| `ValidatorRegistryV2` \| \[r1007\]/);
+    const r1007 = resolveBook(loadRegistry(ROOT).networks.find((n: { id: string }) => n.id === "r1007"), ROOT).book;
+    expect(page).not.toContain(r1007.contracts.ValidatorRegistry);
+  });
+
+  it("the cross-check turns red once the chain commits its own probe of the same book", () => {
+    const root = regWith(tmpRoot(), { file: "content/chain/s.json", recordedBy: "citrate-docs" });
+    const chain = tmpRoot();
+    fs.mkdirSync(path.join(chain, "contracts/addresses"), { recursive: true });
+    fs.copyFileSync(path.join(root, "content/chain/b.json"), path.join(chain, "contracts/addresses/40204.json"));
+    expect(chainCrossCheck(root, chain)).toEqual([]);
+    fs.mkdirSync(path.join(chain, "verification"), { recursive: true });
+    fs.writeFileSync(path.join(chain, CHAIN_SNAPSHOT_PATH), JSON.stringify({ chainId: 40204, genesisHash: "0x" + "11".repeat(32), book_deployedAt: "2020-01-01T00:00:00Z", codeless: [] }));
+    expect(chainCrossCheck(root, chain)).toEqual([]);
+    fs.writeFileSync(path.join(chain, CHAIN_SNAPSHOT_PATH), JSON.stringify({ chainId: 40204, genesisHash: TOK1B_SHAPE.genesisHash, book_deployedAt: TOK1B_SHAPE.deployedAt, codeless: [] }));
+    expect(chainCrossCheck(root, chain).join("\n")).toMatch(/now carries its own getCode probe/);
+  });
+
+  it("probeBook records codeless entries by their snapshot keys and refuses a malformed getCode result", async () => {
+    const codeless = new Set(["0x2222222222222222222222222222222222222222", TOK1B_SHAPE.emissionPoolHolder]);
+    const snap = await probeBook(TOK1B_SHAPE, async (a: string) => (codeless.has(a) ? "0x" : "0x6080"), { block: 7, probedAt: "2026-02-03T00:00:00Z", rpc: "https://rpc.citrate.ai" });
+    expect(snap.codeless).toEqual(["contracts.ModelRegistry", "emissionPoolHolder"]);
+    expect(snap.with_code_count).toBe(6);
+    expect(snap.precompiles_codeless_by_design).toBe(1);
+    expect(snap.recordedBy).toBe("citrate-docs");
+    expect(snap.book_deployedAt).toBe(TOK1B_SHAPE.deployedAt);
+    await expect(probeBook(TOK1B_SHAPE, async () => null, { block: 1, probedAt: "x", rpc: "r" })).rejects.toThrow(/unexpected result/);
   });
 });

@@ -1,0 +1,14 @@
+{
+  "chainId": 40204,
+  "genesisHash": "0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e",
+  "block": 944595,
+  "probed_at": "2026-12-22T18:46:35Z",
+  "book_deployedAt": "2026-12-11T16:42:17Z",
+  "rpc": "https://rpc.citrate.ai",
+  "recordedBy": "citrate-docs",
+  "with_code_count": 57,
+  "codeless": [
+    "emissionPoolHolder"
+  ],
+  "precompiles_codeless_by_design": 22
+}

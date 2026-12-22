@@ -41,17 +41,27 @@ You do not run GhostDAG directly; you read its output. To follow the live order 
 1. Ask the node for its current tips, the heads it is building on.
 2. Read a block and note its blue score; the higher the blue score, the closer to the selected tip.
 3. Walk the selected-parent chain back from the tip to see the order the network agreed on.
-4. Check a block's depth behind the selected tip. The deeper it is, the more work a competing branch would need to displace it. There is no protocol finality point today: see [current status](#current-status).
+4. Check a block's depth behind the selected tip. The deeper it is, the more work a competing branch would need to displace it. There is no enforced finality point today, and the `finalized` tag returns genesis: see [current status](#current-status).
 
 The runnable steps, with the exact JSON-RPC calls, are in [read the DAG](/chain/tutorials/read-the-dag). To construct the engine in Rust, see the example at the end of this page.
 
 ## Current status
 
-Confirmation on the testnet is probabilistic: a block gains weight as later blocks build on it. Checkpoint finality is specified, not running. The node constructs `CheckpointManager`, but no production code path calls `propose()` yet. `FinalityTracker` and `ChainSelector::with_finality` are exercised by tests only. The RPC does not serve the `finalized` block tag.
+This section describes the live network, tok1b (block 0 `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`), checked against `https://rpc.citrate.ai` on 2026-12-22 at height 944,595.
 
-The public testnet runs a single block producer operated by Citrate. Stake-gated proposer eligibility is staged: it is off by default and turns on when a validator registry is configured (`CITRATE_VALIDATOR_REGISTRY`). The one-hundred-member committee with a quorum of sixty-seven, described below, is the target design, not the current state.
+**"Finalized" means genesis for now.** Checkpoint finality runs in observed mode on tok1b: committee checkpoint voting is compiled on from genesis (`CHECKPOINT_VOTING_FROM_GENESIS` in `core/consensus/src/checkpoint_gadget.rs`), but the table of networks where a finalized checkpoint is enforced, `CHECKPOINT_ENFORCEMENT_GENESES`, is empty in this build. No checkpoint certificate is applied, so the node's finalized height stays at block 0.
 
-If you credit deposits or settle payments against Citrate testnet blocks, choose your own confirmation depth and treat it as a risk decision, not a protocol guarantee. The machine-readable record of these facts is `verification/claims.json` in citrate-chain (`deterministic_checkpoint_finality`, `consensus_ghostdag`).
+What an integrator sees today:
+
+- `eth_getBlockByNumber("finalized", false)` and `eth_getBlockByNumber("safe", false)` both return block 0, the genesis block, not a recent block. A library that waits for a transaction to reach `finalized` will wait indefinitely.
+- `citrate_getFinalityStatus` returns `"mode": "observed"`, `"enforcement": false` and `"finalized": null`, with `"interval": 50` and `"voteDepth": 3`. This method is the honest source for the finality state; read it before you rely on either tag.
+- A reorganization is bounded only by the undo window, `MAX_REORG_DEPTH` = 10,000 blocks (`canonical_apply`, see `core/api/src/explorer_rpc.rs`). Shallow, same-height reorgs are routine on a BlockDAG with several producers in each one-second slot; most are one block deep.
+
+Confirmation on the live network is therefore probabilistic: a block gains weight as later blocks build on it. If you credit deposits or settle payments against Citrate blocks, choose your own confirmation depth against `latest` and treat it as a risk decision, not a protocol guarantee. Checkpoint enforcement is planned for a later network re-genesis, after the current soak period, once every consensus signer runs checkpoints; this page will change when it does, and `citrate_getFinalityStatus` will report `"enforcement": true`.
+
+Block 0 of tok1b names seven block-producer accounts (`producer:0` to `producer:6` in the [address book](/chain/addresses)), and the slot is one second (`SLOT_DURATION`, `core/consensus/src/genesis_params.rs`). The one-hundred-member committee with a quorum of sixty-seven, described below, is the default checkpoint configuration in the library, not the size of the live producer set.
+
+The machine-readable record of these facts is `verification/claims.json` in citrate-chain (`deterministic_checkpoint_finality`, `consensus_ghostdag`).
 
 ## Reference
 
@@ -83,13 +93,13 @@ Proposer eligibility uses an elliptic-curve verifiable random function over NIST
 
 `FinalityTracker` marks a block final once it sits under enough confirmations, `confirmation_depth = 100` by default (`FinalityConfig`, `src/finality.rs:42`). `FinalityStatus` is `Finalized`, `PendingFinalization`, or `Unfinalized`. When a `ChainSelector` is built `with_finality`, it refuses a reorganization that would rewrite a block the tracker marked final (`src/chain_selection.rs:25`). The node does not build it that way today, so this protection is specified, not running.
 
-### Committee checkpoint finality, `src/checkpoint.rs` (specified, not running)
+### Committee checkpoint finality, `src/checkpoint.rs` and `src/checkpoint_gadget.rs` (voting, not enforced)
 
-The checkpoint layer is designed to add deterministic finality on top of depth tracking. It is implemented and tested as a library, but no production code path proposes checkpoints yet. `CheckpointManager` coordinates a deterministically selected committee that signs over `(height || block_hash)` with ed25519, and the signatures are aggregated. A checkpoint finalizes once a quorum signs (`CheckpointState::has_quorum`). The chain id is bound into the signed message so a vote on one chain cannot replay onto another (`src/checkpoint.rs:90`).
+The checkpoint layer is designed to add deterministic finality on top of depth tracking. On tok1b the gadget in `checkpoint_gadget.rs` proposes checkpoints and signs and relays votes, but enforcement is off (`CHECKPOINT_ENFORCEMENT_GENESES` is empty), so a finalized checkpoint does not move the `finalized` tag; see [current status](#current-status). `CheckpointManager` coordinates a deterministically selected committee that signs over `(height || block_hash)` with ed25519, and the signatures are aggregated. A checkpoint finalizes once a quorum signs (`CheckpointState::has_quorum`). The chain id is bound into the signed message so a vote on one chain cannot replay onto another (`src/checkpoint.rs:90`).
 
 `CheckpointConfig::default()` sets `interval = 50` blocks, `committee_size = 100`, and `quorum_threshold = 67`, which is two-thirds of one hundred plus one (`src/checkpoint.rs:98`).
 
-In wall-clock terms under current testnet parameters (measured block time about 2 s), a block is included in about 2 s. Once checkpoints run, one would be due every 50 blocks, about 100 s at the measured block time. Until then there is no finality latency to quote.
+In wall-clock terms on tok1b (one-second slots, about one height per second measured from block 0 to height 944,595), a block is included in about 1 s. Once checkpoints are enforced, one would be due every 50 blocks, about 50 s. Until then there is no finality latency to quote.
 
 ### Example
 
@@ -124,8 +134,8 @@ Two choices guard the ledger. Blue score is recomputed rather than trusted, so a
 ## Failure modes
 
 - A block arriving with a forged `blue_score` is rejected at admission; ordering ignores the header value and uses the recomputed one.
-- As designed, a reorganization that would rewrite a finalized block is refused by a finality-aware `ChainSelector`, which returns a finality error rather than reverting history. That path is specified, not running, on the testnet.
-- In the checkpoint design, a checkpoint cannot finalize without a quorum of sixty-seven of one hundred committee signatures, so a minority of the committee cannot force a checkpoint. Chain-id binding stops a valid vote from one network being replayed onto another. Neither applies on the live testnet until checkpoints run.
+- As designed, a reorganization that would rewrite a finalized block is refused by a finality-aware `ChainSelector`, which returns a finality error rather than reverting history. That path is specified, not running, on the live network.
+- In the checkpoint design, a checkpoint cannot finalize without a quorum of sixty-seven of one hundred committee signatures, so a minority of the committee cannot force a checkpoint. Chain-id binding stops a valid vote from one network being replayed onto another. Neither protects the live network until checkpoints are enforced.
 
 ## Access and canon
 
@@ -134,5 +144,5 @@ Public. The GhostDAG model, the parameters, and the audited surface are protocol
 ## Source and verification
 
 - Source files: `core/consensus/src/types.rs`, `src/ghostdag.rs`, `src/ecvrf.rs`, `src/vrf.rs`, `src/finality.rs`, `src/chain_selection.rs`, `src/checkpoint.rs`.
-- Audited against SHA `9d5959e`.
-- Status: GhostDAG ordering and VRF checks are implemented; checkpoint finality is specified, not running. Pre external audit. The crate is internally tested and TLA+-checked in several areas; it has not completed a third-party audit, so read "tested" as tested, not certified.
+- Audited against SHA `9d5959e`; the current-status and checkpoint sections against citrate-chain `bcffc385` and the live RPC on 2026-12-22.
+- Status: GhostDAG ordering and VRF checks are implemented; checkpoint voting is implemented and runs in observed mode; checkpoint enforcement is implemented and off on tok1b, so `finalized` and `safe` return genesis. Pre external audit. The crate is internally tested and TLA+-checked in several areas; it has not completed a third-party audit, so read "tested" as tested, not certified.

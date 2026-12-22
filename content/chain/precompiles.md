@@ -114,7 +114,7 @@ ADR-005; it is not yet implemented.
 ### Belnap-q16 lattice aggregation
 
 Code: `core/execution/src/precompiles/q16/`. Address `0x0110`, `BELNAP_AGGREGATE`. A second learning slot,
-`0x0111` (`ROUTING_INFERENCE`), is wired in the dispatcher but is future work (RM-FL-2).
+`0x0111` (`ROUTING_INFERENCE`), is bridged into the EVM: a fixed Q16 routing network at one shape, 768 inputs to 3 outputs, whose input and gas are in the [call reference](/chain/precompile-addresses#call-reference).
 
 The substrate is a hand-rolled, integer-only, saturating Q16.16 fixed-point library (`q16/mod.rs`, type
 `Q16(i64)`, where the real value is `inner / 2^16`). Every operation uses only `i64` math, with an `i128`
@@ -132,6 +132,33 @@ False}. The output is bit-deterministic; gas is `2000 + 50 * dim`.
   bytes in all.
 - The off-chain f32 reference is `core/learning/src/belnap.rs`. The precompile matches it at the semantic
   level, sign and confidence regime, not at byte equality, because the reference uses f32.
+
+## Checked on the live network
+
+On 2026-12-22 we called these addresses with read-only `eth_call` against `https://rpc.citrate.ai` (tok1b, height about 944,600). Each call is safe to repeat; none writes state.
+
+| Address | Input | Result |
+|---|---|---|
+| `0x0120` `ED25519_VERIFY` | RFC 8032 test 1 (public key, signature, empty message) | `0x…01`, valid |
+| `0x0123` `MLDSA65_VERIFY` | one byte, `0x00` (malformed) | `0x…00`, a zero word, not an error |
+| `0x0131` `STARK_VERIFY` | AIR id 1, which is not registered | `0x…00`, a zero word |
+| `0x0200` `EIP712_VERIFY` | one byte (too short) | `0x…00`, the zero address |
+| `0x02` sha256 | `abc` | `0xba7816bf…f20015ad`, unchanged from Ethereum |
+| `0x06`, `0x07`, `0x08` | zero-filled input, or empty for `0x08` | JSON-RPC error -32000, `PrecompileError`: retired on the current network |
+| `0x0a` | 192 zero bytes | error -32000, `PrecompileError`: retired on the current network |
+| `0x0108`, `0x0130` | one byte | error -32000: retired on the current network |
+| `0x0104` | one byte | error -32000: a reserved address that always fails |
+| `0x0101` `MODEL_INFERENCE` | one byte | error -32000: the hosted inference family is not reachable from contracts |
+
+To repeat one, for example the ED25519 check:
+
+```bash
+cast call 0x0000000000000000000000000000000000000120 \
+  0xd75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511ae5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b \
+  --rpc-url https://rpc.citrate.ai
+```
+
+Do not read gas from `eth_estimateGas` on these addresses: the node's estimate adds a margin, and for an empty call to `0x08` it returns a plain-transfer estimate even though the call itself fails. The gas each precompile charges is in the [call reference](/chain/precompile-addresses#call-reference), read from the source.
 
 ## Design rationale
 
@@ -170,10 +197,10 @@ inference, proof-verification, and attestation internals, are not on this page; 
   `core/execution/src/precompiles/{x402.rs,tensor_format.rs}`,
   `core/execution/src/precompiles/q16/{mod.rs,belnap.rs}`, `core/execution/src/precompiles/compute.rs`,
   `core/execution/src/tensor/`, `core/learning/src/belnap.rs`
-- Audited against SHA: `9d5959e`
+- Audited against SHA: `9d5959e`; the live checks and the `0x0111` status against citrate-chain `bcffc385` on 2026-12-22
 - Status: Implemented (pre-audit). The tensor format, the `0x010A` to `0x010F` Q16 compute primitives, and
-  the x402 and q16 precompiles run on testnet 40204. `0x0111 ROUTING_INFERENCE` is wired in the dispatcher
-  but is future work (RM-FL-2), and the `0x0130` recursive-fold CommD verifier is feature-gated. The agent
+  the x402 and q16 precompiles run on testnet 40204. `0x0111 ROUTING_INFERENCE` is bridged at one fixed shape,
+  and the `0x0130` recursive-fold CommD verifier is retired on the current network. The agent
   precompiles `0x0112`, `0x0113`, `0x0121` and `0x0122` are active from genesis on 40204 from the 2026-10-05
   re-roll; the [precompile addresses](/chain/precompile-addresses) page reports the activation the chain
   source pins.

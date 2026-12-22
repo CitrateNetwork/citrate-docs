@@ -12,6 +12,7 @@
 //     there. On a book of an earlier network neither applies. Both arrays are optional in the chain source.
 
 import { readFileSync } from "node:fs";
+import { STANDARD_PRECOMPILES } from "./precompile-descriptions.mjs";
 const fsRead = (f) => readFileSync(f, "utf8");
 
 export const ARRAYS = {
@@ -175,7 +176,7 @@ export function buildPrecompileRows({ modRs, agentForkRs, bookPrecompiles, bookK
     const act = retired.has(name)
       ? { reachable: "no, always fails", active: "**retired on this network** (always fails)" }
       : activation(kind, pin, tok1b);
-    rows.push({ name, short: shortOf(value), padded: paddedOf(value), value, family: d.family, does: d.does, kind, book: inBook ? d.book : null, retired: retired.has(name), ...act });
+    rows.push({ name, short: shortOf(value), padded: paddedOf(value), value, family: d.family, does: d.does, call: d.call || null, kind, book: inBook ? d.book : null, retired: retired.has(name), ...act });
   }
   // Retired addresses that are not Citrate precompiles (standard ones), for the page's prose.
   const rowNames = new Set(rows.map((r) => r.name));
@@ -216,6 +217,43 @@ export function renderPrecompilesMd({ rows, pin, retiredStandard = [], chainId, 
   const table = rows
     .map((r) => `| \`${r.short}\` | \`${r.padded}\` | \`${r.name}\` | ${r.family} | ${r.does} | ${r.reachable} | ${r.active} |`)
     .join("\n");
+  const withCall = rows.filter((r) => r.call);
+  const callTable = withCall.length
+    ? `
+## Call reference
+
+Input layout, output and gas for each address, as the chain source parses and charges them (the module is
+named under Source, in \`core/execution/src/precompiles/\`). A "Q16 tensor" is the canonical tensor format in
+\`tensor_format.rs\`: a rank byte (0 to 4), the shape as big-endian u32 values, a dtype byte, then the data, with
+each Q16.16 element an 8-byte little-endian i64. Where the output says "an error", the call frame fails: a
+contract's \`STATICCALL\` returns 0, and a top-level \`eth_call\` returns JSON-RPC error -32000. A zero word is a
+successful call that returns 32 zero bytes. Gas is the precompile's own charge, on top of the transaction's
+intrinsic gas. The hosted inference rows describe the node's own interface: contract code cannot reach those
+addresses (see "From contracts" above), and a retired row is listed for its old layout only.
+
+| Address | Name | Input | Output | Gas | Source |
+|---|---|---|---|---|---|
+${withCall.map((r) => `| \`${r.short}\` | \`${r.name}\` | ${r.call.input} | ${r.call.output} | ${r.call.gas} | \`${r.call.source}\` |`).join("\n")}
+`
+    : "";
+  const retiredStd = new Set(retiredStandard);
+  const standardTable = `
+## Standard Ethereum precompiles
+
+The standard set is served by the EVM's own Cancun precompiles, except where this network retires an address.${
+    retiredStd.has("0x08") && retiredStd.has("0x0a")
+      ? ` A retired address is registered to fail every call, so no contract on this network can verify a BN254 pairing or a
+KZG proof.`
+      : ""
+  }
+
+| Address | Name | On ${chainId} |
+|---|---|---|
+${STANDARD_PRECOMPILES.map(([v, n]) => {
+    const a = "0x" + v.toString(16).padStart(2, "0");
+    return `| \`${a}\` | ${n} | ${retiredStd.has(a) ? "**retired on this network** (always fails)" : "unchanged"} |`;
+  }).join("\n")}
+`;
   return `---
 title: Precompile addresses
 codex_slug: /chain/precompile-addresses
@@ -247,7 +285,7 @@ node and is not bridged into the EVM, so a contract call to it does not reach th
 | Address | Padded address | Name | Family | What it does | From contracts | Activation on ${chainId} |
 |---|---|---|---|---|---|---|
 ${table}
-`;
+${callTable}${standardTable}`;
 }
 
 // The Citrate precompile addresses the committed page marks as retired on the current network
