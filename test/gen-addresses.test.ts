@@ -203,6 +203,7 @@ describe("book resolution", () => {
     fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ name: "x", dependencies: {} }));
     const net = { id: "rX", status: "archived", book: { package: "citrate-book-rX", file: "40204.json", sha256: "0".repeat(64), chainPath: "c" } };
     expect(() => resolveBook(net, root)).toThrow(/citrate-book-rX is not installed: run npm ci/);
+    expect(() => resolveBook(net, root)).toThrow(/Cannot find module 'citrate-book-rX\/40204\.json'/);
   });
 
   it("refuses a book whose bytes differ from the sha256 pin", () => {

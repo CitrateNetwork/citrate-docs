@@ -75,8 +75,9 @@ export function resolveBook(net, root) {
       file = req.resolve(`${net.book.package}/${net.book.file || "40204.json"}`);
     } catch {
       // The books are npm aliases in package.json; a node_modules installed before an alias was
-      // added does not have it. Say so instead of a bare "Cannot find module".
-      throw new Error(`${net.id}: the address book package ${net.book.package} is not installed: run npm ci`);
+      // added does not have it. Say so, and keep node's own wording ("Cannot find module '<name>'")
+      // so a reader, or the local CI gate when the install ran on a build host, sees the cause.
+      throw new Error(`${net.id}: the address book package ${net.book.package} is not installed: run npm ci (Cannot find module '${net.book.package}/${net.book.file || "40204.json"}')`);
     }
     const pkgJson = path.join(path.dirname(file), "..", "package.json");
     const pkg = JSON.parse(fs.readFileSync(pkgJson, "utf8"));
