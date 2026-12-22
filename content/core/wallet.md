@@ -1,5 +1,5 @@
 ---
-title: The wallet, your member account in Citrate Core
+title: Your member account and staking in Citrate Core
 codex_slug: /core/wallet
 tier: public
 org_scope: ~
@@ -15,30 +15,30 @@ author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 4.5
 ---
 
-**Node › Wallet** shows your member account, your node bond, what you sent, and your identity on the
+The account and staking tab on **Node** shows your member account, your node bond, what you sent, and your identity on the
 network. This page is for members who want to send, receive, check their bond, or find the membership and
 guardian cards in Citrate Core 0.6.6. Getting your member token is covered in [membership](/core/membership).
 
 ## What it is
 
 On this network value is held by your **member account**, which your first member token creates. Its
-ML-DSA-65 key is made and sealed in this device's keychain, and your wallet key co-signs. The wallet reads
+ML-DSA-65 key is made and sealed in this device's keychain, and your account key co-signs. The tab reads
 every number from the network; the header shows which endpoint it read from.
 
-The wallet has four tabs: **Overview**, **Staking**, **Activity**, and **Identity**.
+It has four tabs: **Overview**, **Staking**, **Activity**, and **Identity**.
 
-![Node › Wallet: the member account, balance, Send, and Receive.](/core/app-wallet.png)
+![Node, the account and staking tab: the member account, balance, Send, and Receive.](/core/app-wallet.png)
 
 ## How to use it
 
 **Overview.**
 
 - The tiles show your liquid balance and what is staked. Before your member account exists the balance tile
-  says "no member account yet · the wallet key holds no SALT on this network". The wSALT tile reads "not
+  says there is no member account yet and that the device's own account key holds no SALT on this network. The wSALT tile reads "not
   available yet".
 - **Send.** Enter the address and amount, then choose **Review & sign**. A review opens with the send decoded
   into plain terms: how much, from your member account, to whom, and who pays the network fee. For members
-  the fee is sponsored. Approving signs once with your wallet key and this device's member key. Send is off,
+  the fee is sponsored. Approving signs once with your account key and this device's member key. Send is off,
   and says why, until your member account exists on the network.
 - If an earlier send has no confirmed outcome yet, Send waits and offers **Check again**, so the same send is
   not made twice.
@@ -58,7 +58,7 @@ labelled with that network's genesis.
 **Identity**, in order:
 
 1. Your membership token and its on-chain emblem, or a line saying it mints with a paid membership.
-2. **Linked wallets.**
+2. The other accounts you linked.
 3. The membership card, where the relay fallback for the member token appears; see
    [membership](/core/membership).
 4. **Recovery guardians**; see [recovery guardians](/core/recovery-guardians).
@@ -82,7 +82,7 @@ labelled with that network's genesis.
 
 Every send is reviewed in decoded form and signed once, so a send you did not read cannot leave. A send with
 no confirmed outcome blocks the next one, because retrying an unconfirmed send is how money is sent twice.
-The wallet shows no address until a send to it can arrive, so nobody is given an address that loses funds.
+The tab shows no address until a send to it can arrive, so nobody is given an address that loses funds.
 
 ## Failure modes
 
@@ -94,6 +94,6 @@ The wallet shows no address until a send to it can arrive, so nobody is given an
 
 ## Source and verification
 
-Wallet: citrate-core `src/surfaces/Wallet.tsx`. Send, review, and Receive: `src/wallet/pqCall.ts` and
+The tab: citrate-core `src/surfaces/Wallet.tsx`. Send, review, and Receive: `src/wallet/pqCall.ts` and
 `src/shell/store.ts`. Node bond: `src/wallet/nodeGrant.ts` and `src/wallet/NodeGrantRow.tsx`. Faucet note:
 `src-tauri/src/faucet.rs`. Checked against `3ec260d9` (0.6.6). Status: **Implemented**, pre-audit.

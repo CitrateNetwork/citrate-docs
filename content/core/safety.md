@@ -55,7 +55,7 @@ the only way to restore the account on another machine; Citrate cannot recover i
 Since 0.6.1, value on the network is held by your member account, which your first membership mint
 creates. Its ML-DSA-65 key is made and sealed in this device's keychain, and your account key co-signs.
 Since 0.6.4 you can name two to five other members as recovery guardians for your member account, on
-**Node › Wallet › Identity**. A recovery they approve waits 14 days, and this device can stop it. Starting a
+the **Identity** tab of the account and staking tab on **Node**. A recovery they approve waits 14 days, and this device can stop it. Starting a
 recovery from a new device is not in Core 0.6.6; it arrives in a later update, and the guardians you set now
 are the ones who will approve it. See [recovery guardians](/core/recovery-guardians). Without guardians, if this device's
 keychain is lost, the member account and the membership minted to it cannot be recovered. See

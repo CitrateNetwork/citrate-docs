@@ -29,12 +29,12 @@ Every release from 0.6.0 to 0.6.6 was a required update, so the oldest version t
   **Membership** and the number of steps done out of seven. Click it to see the steps and act on them. It
   disappears when every step is done and comes back if a step needs you again. See
   [membership](/core/membership).
-- **Read from the network.** Setup, **Node › Wallet**, staking, and **Node › Status** read your membership
+- **Read from the network.** Setup, the account and staking tab on **Node**, and **Node › Status** read your membership
   from the network. Your member token shows as done as soon as it is on the network. If sending the mint came
   back unclear, Core keeps checking the network and tells you when the token appears. The staked amount comes
   from your node bond, and the node bond rows refresh on their own, about every 45 seconds.
 - **Your node.** Once your member token is live, Core creates your node's producer key itself. Setup shows two
-  cards, **Node bond** and **Enroll your node**; enrolling opens a wallet review for you to approve. Setup says
+  cards, **Node bond** and **Enroll your node**; enrolling opens a member account review for you to approve. Setup says
   **Producing blocks** only when the network shows blocks from your node. See [run a node](/core/run-a-node).
 - **Model downloads.** A model that needs your approval before it downloads shows the approval at the top of
   **Marketplace › Models**, and the model's button reads **Awaiting your approval** until you accept or cancel.
@@ -62,13 +62,13 @@ Every release from 0.6.0 to 0.6.6 was a required update, so the oldest version t
   enrolled, node bond, and producing blocks. Each step shows what Core reads for it now, and a step this version
   cannot do on your network says so. (0.6.6 moved this card into the corner badge.)
 - **ID verification is optional.** You can sign in, pay, and run a full node without it. A paid membership that
-  waits on your ID reads "Paid. Verify your ID to start producing and earning." **Node › Status** shows the same
+  waits on your ID asks you to verify it before your node can produce blocks. **Node › Status** shows the same
   with a **Verify ID** button.
 - **Automatic member token.** Once you have paid and your ID is verified, Core makes your member token on your
   member account by itself, asking at most one approval to link the member account.
 - **Node enrollment.** With a member token, Core enrolls your node as a block producer from your member account,
   after your approval.
-- **Recovery guardians.** On **Node › Wallet › Identity** you can name two to five other members as recovery
+- **Recovery guardians.** On the **Identity** tab of the account and staking tab on **Node** you can name two to five other members as recovery
   guardians in one approval. By default any 2 of 3 can approve a recovery, which waits 14 days, and your device
   can stop it. The screen to start a recovery from a new device is not in 0.6.6. Optional, not part of setup. See [recovery guardians](/core/recovery-guardians).
 - **Fewer questions from your agent.** New setups start at **Auto for safe actions** in your Citrate Workspace

@@ -36,8 +36,8 @@ the gear (`src/shell/places.ts`):
   new chat). See [the Agent place](/core/agents).
 - **Groups**: group **Chat** (with **Alerts**), **Members**, **Train together** for training rounds, and
   **ALF** for ALF members. See [groups and training](/core/groups).
-- **Node**: **Status**, **Machines**, **Storage**, and **Wallet**. See [run a node](/core/run-a-node) and
-  [wallet](/core/wallet).
+- **Node**: **Status**, **Machines**, **Storage**, and the account and staking tab. See [run a node](/core/run-a-node)
+  and [your member account and staking](/core/wallet).
 - **Marketplace**: **Models** and **Apps**. See [models and apps](/core/models).
 - **Settings**: the gear page, plus **Agent**, **Connections**, and **Work** tabs. See
   [settings](/core/settings).
@@ -71,7 +71,7 @@ same services documented across this handbook:
 | Surface in Core | What it talks to |
 |---|---|
 | `Node` | the Citrate Network node it runs locally, joined to chain 40204 |
-| `Node › Wallet` | your account and your member account, through the [Citrate Keyring](/aa/identity) |
+| the account and staking tab on `Node` | your account and your member account, through the [Citrate Keyring](/aa/identity) |
 | `Marketplace › Models`, `Agent` | on-device inference and the [inference gateway](/sdks/inference-gateway) |
 | `Node › Storage` | network file storage and the [memory graph](/apps/memories) |
 | `Groups › Chat` | the server-blind [messaging relay](/apps/comms) |

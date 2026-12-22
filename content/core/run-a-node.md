@@ -42,7 +42,7 @@ producing.
    ML-DSA-65 consensus key; Core never sees it.
 3. **Node bond.** The **Node bond** card and the bond row on **Node › Status** show your bond as the network
    records it (`NodeGrantPool`), refreshed about every 45 seconds. The bond is sponsored during the soak.
-4. **Enroll your node.** The **Enroll your node** card opens a wallet review for each enrollment call (the
+4. **Enroll your node.** The **Enroll your node** card opens a member account review for each enrollment call (the
    node's registration, then binding its keys), sent from your member account and sponsored. Nothing is signed
    without your approval.
 5. **Producing blocks.** The membership badge marks **Producing blocks** done only when the network shows
@@ -57,7 +57,7 @@ The tabs:
 | Status | **This node** (running, height, sync), **Network** (peers, the network you are on), **Validator** (enrollment, whether block production is on, and why not), the node bond row, and the **Verify ID** card while your ID is not verified |
 | Machines | your linked computers, and **Check the firewall** |
 | Storage | **Files**, **Memory**, **Pins**, and **Backup** |
-| Wallet | your member account, staking, activity, and identity; see [wallet](/core/wallet) |
+| the account and staking tab | your member account, staking, activity, and identity; see [your member account and staking](/core/wallet) |
 | Services, Advanced, and other advanced tabs | shown only with **High-control mode** on (in **Settings › App** or the account menu); **Advanced** holds the node configuration |
 
 ![Node › Status: height, peers, sync, the node bond, and enrollment.](/core/app-node.png)

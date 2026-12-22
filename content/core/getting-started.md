@@ -30,7 +30,7 @@ using the app.
 
 ### 1. Welcome
 
-The welcome screen says what runs on this machine: a node, a wallet, and Hermes. Your keys stay here,
+The welcome screen says what runs on this machine: a node, your account and keys, and Hermes. Your keys stay here,
 running a node is free, and membership is optional. Choose **Join the network**.
 
 ![The Citrate Core welcome screen](/core/onboarding-s0-welcome.png)
@@ -89,7 +89,7 @@ Two things guide the rest of setup, and neither blocks you from using the app:
 | Verify your identity | completes the identity check; optional, needed for the member token and producing |
 | Membership | reads your membership on your Citrate account, see [membership](/core/membership) |
 | Node bond | your node bond, read from the network, see [run a node](/core/run-a-node) |
-| Enroll your node | enrolls your node as a block producer after a wallet review |
+| Enroll your node | enrolls your node as a block producer after a member account review |
 
 On a network without the current contracts, the last two read "Membership bond grant" and "Activate your
 validator" and say plainly that they are not available there.

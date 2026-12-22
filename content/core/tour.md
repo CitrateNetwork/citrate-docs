@@ -64,7 +64,7 @@ view adds each reply's model, steps, and sources. Approval cards, failed steps, 
 | **Chat** | group chats (**Groups**) and node and cluster alerts (**Alerts**) over the server-blind [messaging relay](/apps/comms) | always |
 | **Members** | a group's roster, roles, and invites | always |
 | **Train together** | training rounds you match; joining is not available on the current network, see [groups and training](/core/groups#train-together) | always |
-| Train together sub-tabs | **Live**, **Open**, **Datasets**, **Adapters**, **Payouts** | High-control |
+| Train together sub-tabs | the live round, opening a round, datasets, adapters, and round settlement | High-control |
 | **ALF** | the ALF learning and mentorship programs | ALF members only |
 
 ![Groups › Chat: group conversations, pins, and attachments.](/core/app-groups.png)
@@ -82,7 +82,7 @@ view adds each reply's model, steps, and sources. Approval cards, failed steps, 
 | **Status** | the node's height, peers, and sync state, the **Verify ID** card, your node bond, and enrollment; see [run a node](/core/run-a-node) | always |
 | **Machines** | your linked computers and the read-only firewall check; see [connect your machines](/core/fleet-wizard) | always |
 | **Storage** | **Files**, **Memory**, **Pins**, and **Backup** | always |
-| **Wallet** | **Overview**, **Staking**, **Activity**, and **Identity**; see [wallet](/core/wallet) | always |
+| the account and staking tab | **Overview**, **Staking**, **Activity**, and **Identity**; see [your member account and staking](/core/wallet) | always |
 | **Services**, **Advanced**, and other advanced tabs | the node's local services and node configuration | High-control |
 
 ![Node › Status: height, peers, sync, the node bond, and enrollment.](/core/app-node.png)
@@ -93,7 +93,7 @@ view adds each reply's model, steps, and sources. Approval cards, failed steps, 
 
 ![Node › Storage › Memory: the local memory graph you and your agents read and write.](/core/app-storage.png)
 
-![Node › Wallet: your member account, staking, activity, and identity.](/core/app-wallet.png)
+![Node, the account and staking tab: your member account, staking, activity, and identity.](/core/app-wallet.png)
 
 ## Marketplace
 

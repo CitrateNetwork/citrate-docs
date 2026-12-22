@@ -62,8 +62,8 @@ again**. Below it, **Matches** shows rounds that fit your terms.
   not yet send round joins from your member account. On a network without the `WorkMarket` contract, Matches
   says rounds open after it is deployed, and offers **Check an adapter file**, **Ask Hermes**, and
   **Advanced**.
-- With **High-control mode** on, the round sub-tabs appear: **Live round**, **Open a round**, **Datasets**,
-  **Adapters**, and **Payouts**.
+- With **High-control mode** on, more round sub-tabs appear: the live round, opening a round, datasets,
+  adapters, and round settlement.
 - **Settings › Work** holds your terms for training work (hours, mains power only, weekdays only, and which
   data classes a round may read), per-round consent with **Withdraw**, an optional HIC-2 envelope (off by
   default) that limits joins per week and machine hours per round, and **This computer**, which sets up this

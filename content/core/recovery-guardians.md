@@ -33,7 +33,7 @@ who will be able to approve it." Until then, a lost device keychain still means 
 ## How to use it
 
 1. Get your member token first. Guardians can be added only once your member account is on the network.
-2. Open **Node › Wallet › Identity** and find **Recovery guardians · optional**. Choose **Set up guardians**.
+2. Open the **Identity** tab of the account and staking tab on **Node** and find **Recovery guardians · optional**. Choose **Set up guardians**.
 3. Enter each guardian's member account address. They find it on their own guardians card, under **Your
    guardian address**, with **Copy**. You can give each a name; names stay on this device only (up to 40
    characters).

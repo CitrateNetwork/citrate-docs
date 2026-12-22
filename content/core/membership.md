@@ -39,8 +39,8 @@ The seven steps (`src/onboarding/onboardingSteps.ts`):
 | Producing blocks | the network shows blocks from your node's producer key |
 
 **ID verification is optional.** You can sign in, pay for a membership, and run your node as a full node
-without it. A paid membership that waits on your ID reads "Paid. Verify your ID to start producing and
-earning." The member token, enrollment, and producing need a verified ID.
+without it. A paid membership that waits on your ID asks you to verify your ID before your node can produce
+blocks. The member token, enrollment, and producing need a verified ID.
 
 The member token is private by design. Your device makes a membership commitment, Citrate identity records
 the commitment on the network once it has checked that you are a verified, adult, single person, and your
@@ -49,7 +49,7 @@ network fee is paid for members.
 
 The first mint also creates your **member account** on the network. Its ML-DSA-65 key is made and sealed on
 this device, and your account key co-signs. On the current network, value is held by member accounts: Send
-and Receive use it, and the token is minted to it, never to the device wallet.
+and Receive use it, and the token is minted to it, never to the device's own account key.
 
 ## How to use it
 
@@ -70,7 +70,7 @@ Since 0.6.4 Core makes the member token for you (`src-tauri/src/lanes/l0/member_
 If the network has not caught up with your membership yet, Core says "Core could not confirm your
 membership on the network yet; it will try again." and retries a couple of minutes later (0.6.5). Nothing is
 sent until your membership checks out. If identity's relay is not available, the step asks for your
-approval instead, and the mint card on **Node › Wallet › Identity** sends the mint from your own member
+approval instead, and the mint card on the **Identity** tab of the account and staking tab on **Node** sends the mint from your own member
 account, with the same review.
 
 > **Screenshot pending.** New slots for the corner badge closed and open (`/core/setup-badge-066.png`,
