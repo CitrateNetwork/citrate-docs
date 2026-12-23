@@ -45,7 +45,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [viewerId, setViewerIdState] = useState(DEFAULT_VIEWER.id);
   const [oidcSession, setOidcSession] = useState<AuthSession>(ANON);
   const [loading, setLoading] = useState(AUTH_MODE === "oidc");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     // The persisted fixture viewer is honored ONLY in the dev switcher mode. In oidc mode the session

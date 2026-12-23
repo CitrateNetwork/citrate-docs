@@ -5,6 +5,12 @@ import React from "react";
  * currentColor. No emoji anywhere in the product (brand rule). Plus the Citrate C-mark (the ✦ motif).
  */
 const P: Record<string, React.ReactNode> = {
+  arrowUpRight: <path d="M5 19 19 5M6 5h13v13"/>,
+  minus: <path d="M5 12h14"/>,
+  fit: <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>,
+  map: <g><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></g>,
+  tree: <g><circle cx="5" cy="5" r="2"/><circle cx="19" cy="11" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v10q0 2 2 2h10M5 9q0 2 2 2h10"/></g>,
+  flow: <g><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 12h4V6h4m-4 6v6h4"/></g>,
   search: <g><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21"/></g>,
   spark: <path d="M12 3 C12 7 11 8 7 8 C11 8 12 9 12 13 C12 9 13 8 17 8 C13 8 12 7 12 3 Z M18 14 C18 16 17.5 16.5 15.5 16.5 C17.5 16.5 18 17 18 19 C18 17 18.5 16.5 20.5 16.5 C18.5 16.5 18 16 18 14 Z"/>,
   chevDown: <path d="M5 8.5 L12 15 L19 8.5"/>,

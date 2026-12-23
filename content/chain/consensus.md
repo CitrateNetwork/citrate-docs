@@ -9,6 +9,8 @@ surfaces: [CHAIN-consensus-ghostdag, CHAIN-consensus-ecvrf, CHAIN-consensus-fina
 audited_against_sha: e68af83
 status: Implemented
 created: 2026-06-17T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
@@ -32,7 +34,9 @@ The default parameters are network constants.
 | `pruning_window` | 100000 | how far back the DAG retains full detail |
 | `finality_depth` | 100 | the depth parameter for depth-based finality tracking (see [current status](#current-status)) |
 
-The testnet node configuration (`node/config/testnet.toml`) sets a one-second target, but the measured block interval on the active testnet is about two seconds; see [chain parameters and genesis](/chain/genesis) for the cadence of each. For where these blocks come from, see [the sequencer](/chain/sequencer); for the broader picture, see [the primer](/start/primer).
+The current testnet uses one-second slots. See [chain parameters and genesis](/chain/genesis)
+for each network's configuration, [the sequencer](/chain/sequencer) for block production, and
+[the primer](/start/primer) for a shorter explanation of ordering.
 
 ## How to use it
 
@@ -129,7 +133,7 @@ let finalized = tracker.update_finality(&tip_hash, tip_height).await?;
 
 A graph orders work better than a line under load. When two proposers produce blocks at nearly the same moment, a single-parent chain has to discard one; a BlockDAG keeps both as parents and lets GhostDAG decide their order later. That is why blocks may name up to ten parents and why the target time can sit near one second without the orphan waste a line would suffer.
 
-Two choices guard the ledger. Blue score is recomputed rather than trusted, so a block cannot lie its way to the front by claiming a large score. And finality is designed in layers: depth tracking over one hundred blocks for every block, and committee checkpoints designed to add a signed, deterministic guarantee every fifty blocks. The cost is a checkpoint committee that must be selected and must sign; the benefit, once it runs, is that a settled block is settled by both depth and signature. Today checkpoint finality is specified, not running (see [current status](#current-status)).
+Two choices guard the ledger. Blue score is recomputed rather than trusted, so a block cannot lie its way to the front by claiming a large score. And finality is designed in layers: depth tracking over one hundred blocks for every block, and committee checkpoints designed to add a signed, deterministic guarantee every fifty blocks. The cost is a checkpoint committee that must be selected and must sign; the benefit, once it runs, is that a settled block is settled by both depth and signature. On the current testnet the committee exchanges votes with enforcement off. See [current status](#current-status).
 
 ## Failure modes
 

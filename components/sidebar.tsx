@@ -25,7 +25,8 @@ export function Sidebar() {
     });
 
   return (
-    <nav className="flex h-full flex-col gap-1 overflow-y-auto px-3 py-4 text-sm">
+    <nav className="reader-sidebar flex h-full flex-col gap-1 overflow-y-auto px-3 py-4 text-sm">
+      <Link className="reader-side-map" href="/ecosystem"><Icon name="flow"/>Ecosystem map</Link>
       {nav.map((group) =>
         group.children?.length ? (
           <div key={group.id} className="mb-2">
@@ -74,6 +75,7 @@ function Leaf({
   return (
     <Link
       href={node.slug ?? "#"}
+      aria-current={active?"page":undefined} title={node.title}
       className={cn(
         "group flex items-center justify-between gap-2 rounded-md px-2 py-1.5",
         active ? "bg-[color-mix(in_oklab,var(--color-citrate)_14%,transparent)] text-[var(--color-fg)]" : "hover:bg-[var(--color-panel)]",

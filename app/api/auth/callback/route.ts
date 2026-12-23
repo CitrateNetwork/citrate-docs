@@ -1,6 +1,7 @@
 import {
   ACCESS_COOKIE, ID_COOKIE, PKCE_STATE_COOKIE, PKCE_VERIFIER_COOKIE, cookieValue,
 } from "@/lib/auth/cookies";
+import { TEAM_STATE_PREFIX } from "@/lib/auth/employee";
 
 /** OIDC redirect target: validate state, exchange code (PKCE) for tokens, set httpOnly session cookies. */
 export async function GET(req: Request) {
@@ -10,6 +11,12 @@ export async function GET(req: Request) {
   const verifier = cookieValue(req, PKCE_VERIFIER_COOKIE);
   const expectedState = cookieValue(req, PKCE_STATE_COOKIE);
 
+  if (process.env.ALMANAC_STORE_MODE === "private-blob" &&
+      process.env.OIDC_REDIRECT_URI !== url.origin + "/api/auth/callback") {
+    return new Response("Unexpected callback origin.", {
+      status: 400, headers: { "Cache-Control": "private, no-store" },
+    });
+  }
   if (!code || !state || !verifier || state !== expectedState) {
     return new Response("Invalid OIDC callback (state/PKCE mismatch).", { status: 400 });
   }
@@ -27,7 +34,7 @@ export async function GET(req: Request) {
   const res = await fetch(tokenEndpoint, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body,
+    body, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) return new Response("Token exchange failed.", { status: 502 });
   const tokens = (await res.json()) as { id_token?: string; access_token?: string };
@@ -37,7 +44,10 @@ export async function GET(req: Request) {
   const set = (n: string, v: string, maxAge: number) =>
     `${n}=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
   const clear = (n: string) => `${n}=; Path=/; HttpOnly; Max-Age=0`;
-  const h = new Headers({ Location: "/" });
+  const h = new Headers({
+    Location: state.startsWith(TEAM_STATE_PREFIX) ? "/ecosystem?view=team" : "/",
+    "Cache-Control": "private, no-store",
+  });
   h.append("Set-Cookie", set(ID_COOKIE, tokens.id_token, 3600));
   if (tokens.access_token) h.append("Set-Cookie", set(ACCESS_COOKIE, tokens.access_token, 3600));
   h.append("Set-Cookie", clear(PKCE_VERIFIER_COOKIE));

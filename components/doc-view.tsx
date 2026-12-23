@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { Doc, filterNav, mockApi } from "@/prototype/fixtures";
 import { CONTENT_DOCS } from "@/content/_generated/content";
@@ -115,28 +116,26 @@ export function DocView({ slug }: { slug: string }) {
   // kind === "doc"
   const doc = res.doc;
   const confidential = doc.tier === "confidential";
+  const section = nav.find(n=>n.children?.some(child=>child.slug===slug));
+  const chapters = doc.toc?.filter(t=>t.depth===2) ?? [];
+  const reading = doc.readingTimeMin ?? (doc.body ? Math.max(1,Math.ceil(doc.body.split(/\s+/).length / 220)) : null);
   return (
-    <Shell>
+    <div className="reader-grid">
+    <Shell className="reader-page">
       {showsTestnetResetNotice(slug) && <TestnetResetNotice />}
       {confidential && (
         <div className="mb-4 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--color-amber)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-amber)_8%,transparent)] px-3 py-2 text-xs text-[var(--color-amber)]">
           <Icon name="lock" size={13} /> Confidential · access-logged · acknowledged · served at request time (never in the build).
         </div>
       )}
-      <header className="mb-6">
-        <nav className="mb-2 text-xs text-[var(--color-muted)]">{slug}</nav>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-display text-2xl font-bold tracking-tight">{doc.title}</h1>
-          <TierChip tier={doc.tier} />
-          <FreshnessBadge slug={slug} />
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--color-muted)]">
-          {doc.readingTimeMin && <span>{doc.readingTimeMin} min read</span>}
-          {doc.sourceKind === "transcluded" && doc.syncedSha && (
-            <span title={doc.source}>↻ transcluded · last synced @ {doc.syncedSha}</span>
-          )}
-          {doc.sourceKind === "linked" && <span>🔗 linked · {doc.source}</span>}
-          <span className="opacity-70">source: {doc.source}</span>
+      <header className="reader-head">
+        <nav><Link href="/">Almanac</Link><Icon name="chevRight" size={14}/>{section?.title||"Documentation"}</nav>
+        <h1>{doc.title}</h1>
+        <div>
+          {doc.tier!=="public" && <TierChip tier={doc.tier}/>}
+          {reading && <span>{reading} min read</span>}
+          <FreshnessBadge slug={slug} revision={doc.syncedSha}/>
+          <details><summary>Sources</summary><p>{doc.source}</p></details>
           {doc.versions && doc.currentVersion && (
             <label className="flex items-center gap-1">
               version:
@@ -157,6 +156,12 @@ export function DocView({ slug }: { slug: string }) {
           ? <GatedBody doc={doc} viewerId={viewerId} />
           : <p className="text-sm text-[var(--color-muted)]">No body.</p>}
     </Shell>
+    {chapters.length>0&&<nav className="reader-index" aria-label="On this page">
+      <h2>On this page</h2>
+      {chapters.map(({text,anchor},index)=><a href={"#"+anchor} key={anchor+index}>{text.replace(/[*`]/g,"")}</a>)}
+      <Link href="/ecosystem"><Icon name="flow" size={16}/>Ecosystem map</Link>
+    </nav>}
+    </div>
   );
 }
 

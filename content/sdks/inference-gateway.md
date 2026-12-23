@@ -9,23 +9,26 @@ surfaces: [API-GW-rest, API-GW-x402]
 audited_against_sha: 603fe92
 status: Implemented
 created: 2026-06-17T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
 > **Network status.** Some contracts named on this page are not on the current network. The current network's book lists every contract that exists there ([contract addresses](/chain/addresses)); what this page says about any other contract describes the source code.
 
-The Citrate Inference Gateway is an OpenAI-compatible HTTP service in front of Citrate Market on the
-Citrate Network, chain id 40204. You point an existing OpenAI client at it, call the standard `/v1/*`
-routes, and the gateway selects a provider, meters the work, and settles payment per request. This page is
-for application developers and integrators who want to run inference against the marketplace without
-writing new client code.
+The Citrate Inference Gateway uses an OpenAI-compatible API. Start with `GET /v1/models` to list
+the models a gateway serves.
+
+> **Paid routes are not deployed.** The released gateway starts with the free read routes.
+> The paid request examples below describe the integration for a gateway configured with the
+> payment router. Check the [operator guide](/compute/gateway) before trying them.
 
 ## What it is
 
 The gateway speaks the OpenAI REST shape, so an existing client works by changing one setting, its base
 URL. Behind that familiar surface it resolves the requested model against on-chain registries, picks a
 provider, dispatches the call, counts tokens, and settles the cost. Settlement uses x402, an HTTP `402`
-payment handshake described below and shared with the [Marketplace SDK](/sdks/marketplace#x402).
+payment handshake described below and shared with the [Marketplace SDK](/sdks/marketplace#x402client).
 
 The service runs in one of two modes, selected at boot by `CITRATE_GATEWAY_MODE`.
 
@@ -47,7 +50,7 @@ There are two documented surfaces:
 - **`API-GW-rest`**, tier public, the OpenAI-compatible routes and their request and response shapes, what
   a developer needs to call it.
 - **`API-GW-x402`**, tier commercial, the x402 payment handshake that gates the paid routes, shared with
-  the [Marketplace SDK](/sdks/marketplace#x402).
+  the [Marketplace SDK](/sdks/marketplace#x402client).
 
 ## How to use it
 
@@ -55,10 +58,10 @@ There are two documented surfaces:
    used for payment on the paid routes; x402 settles those.
 2. List the available models with `GET /v1/models`. This route is free and needs no payment. The `id` it
    returns is what you pass back as the `model` field.
-3. For a chat completion, send `POST /v1/chat/completions` with the standard OpenAI body. The first attempt
+3. On a gateway with the payment router enabled, send `POST /v1/chat/completions` with the standard OpenAI body. The first attempt
    without a payment header returns an HTTP `402` with a payment challenge.
 4. Sign the challenge and resend. The plain OpenAI client does not produce a payment header, so use the
-   [Marketplace SDK `X402Client`](/sdks/marketplace#x402), which catches the `402`, signs, and retries for
+   [Marketplace SDK `X402Client`](/sdks/marketplace#x402client), which catches the `402`, signs, and retries for
    you.
 5. To see what you have spent, call `GET /v1/usage` with your API key as a bearer token.
 
@@ -144,7 +147,7 @@ implemented end to end; settlement is a real on-chain transaction, not a mock.
    settles `X402Facilitator.settlePayment` on chain, waits for the receipt, and runs the handler, returning
    the OpenAI-shaped response.
 
-This is the server side of the [Marketplace SDK x402 codec](/sdks/marketplace#x402). Use that client rather
+This is the server side of the [Marketplace SDK x402 codec](/sdks/marketplace#x402client). Use that client rather
 than re-implementing the codec.
 
 ### Configuration, environment variable names only
@@ -230,7 +233,7 @@ never documented; the repository source contains no hardcoded credentials at the
   payment middleware in `crates/x402-axum/src/` (`layer.rs`, `challenge.rs`, `client.rs`). Operator detail
   in `gateway/RUNBOOK.md`.
 - Audited against SHA: `603fe92`.
-- Status: Implemented (pre-audit). The REST routes, on-chain read queries, provider dispatch with failover,
-  and the full x402 settlement path exist and run; this slice has not had an external audit. Specified:
-  pool dispatch and durable usage accounting. Theoretical: on-chain per-request job posting and streaming
-  from a provider.
+- Checked router selection at `5cae215`, in `gateway/src/main.rs` and `gateway/src/lib.rs`.
+- Status: Implemented (pre-audit). The paid handlers exist in source. The default gateway
+  serves free reads. Pool dispatch and durable usage accounting are **Specified**. On-chain
+  per-request job posting and streaming from a provider remain **Theoretical**.

@@ -4,59 +4,53 @@ codex_slug: /start/primer
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-chain consensus + economics + keyring
+source: citrate-chain/core/consensus/src, citrate-chain/core/api/src/node_rpc.rs, Keyring reference
 surfaces: [START-primer]
-audited_against_sha: 9d5959e
+audited_against_sha: bcffc385
 status: Implemented
 created: 2026-06-17T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
-Five ideas make the rest of Almanac click. If your intuition comes from a single-chain world, these are the
-places it needs to bend. Read [what Citrate is](/start/what-is-citrate) first if you have not.
+How does a node pick a block when several arrive together? When can you rely on a transaction?
+These five ideas explain what you see as you [read the DAG](/chain/tutorials/read-the-dag).
 
-## What it is
+## What a node sees
 
-A short tour of the concepts the deeper pages assume. Each one ends with a pointer to where it is treated
-in full.
+### Blue score and height
 
-### Blue score, not height
+A block can name several parents. Two blocks can share a height, so height alone cannot tell
+you which came first. GhostDAG assigns each block a blue score by counting the ancestors it
+classifies as blue. That classification allows up to a configured amount of parallel work.
 
-On a single-parent chain, "block N" is unambiguous. On a BlockDAG, a block can name several parents, so
-height alone cannot order the ledger.
-
-- **Height** is roughly how many layers deep a block sits. It is useful, but it is not the ordering key.
-- **Blue score** is the ordering key GhostDAG uses: the cumulative count of a block's blue ancestors, the
-  honest-majority-consistent set picked out by the k-cluster rule (k = 18). The tip with the highest blue
-  score wins.
-
-Blue score is the DAG's clock. When you read `citrate_getDagStats`, the field that tells you the head is
-`maxBlueScore`, not `height`. Full detail under [Citrate Network](/chain/consensus).
+In `citrate_getDagStats`, look at `selectedTip.hash` to identify the block the node has applied.
+Its `blueScore` counts blue blocks in that tip's past. The separate `maxBlueScore` field gives the
+highest score across the tips the node has stored. See [consensus](/chain/consensus).
 
 ### Confirmation by depth
 
-Confirmation on the testnet is probabilistic: a block gains weight as later blocks build on it, so the
-deeper a block sits behind the selected tip, the more work a competing branch would need to displace it.
-There is no protocol finality point today. A finality depth of 100 (`finality_depth`) and a BFT
-checkpoint committee are specified in the code, but checkpoint finality is not running. The explorer's depth≥100 flag is a display heuristic, not a
-settlement guarantee. See [consensus, current status](/chain/consensus#current-status).
+A block gains weight as later blocks build on it. On the current testnet a block can still move out
+of the selected history after 100 confirmations. The explorer uses that depth as a display heuristic.
+Nodes exchange checkpoint votes in observed mode, with enforcement switched off.
+
+Check `citrate_getFinalityStatus` before relying on a confirmation policy. The
+[consensus status](/chain/consensus#current-status) explains why the `finalized` and `safe` tags
+currently point to block 0.
 
 ### Merge parents
 
-A block names one **selected parent**, the place on the chain it builds on, plus zero or more **merge
-parents**, other tips it folds into the order. Merging is how the DAG stays one ledger instead of forking:
-a block absorbs its sibling tips rather than orphaning them. Selected parent is where you stand; merge
-parents are the siblings you are folding in. The block's mergeset is then interleaved into the canonical
-order. See [Citrate Network](/chain/consensus).
+A block names one **selected parent** and can also point to other tips, called **merge parents**.
+Those links let GhostDAG place work from parallel branches into one order. See
+[how consensus orders blocks](/chain/consensus).
 
 ### Accounts without a seed phrase
 
-Citrate accounts live in **Citrate Keyring**. An account is a smart contract, and you sign in with a
-passkey (WebAuthn over P-256) or an existing key, so there is no seed phrase to lose. Transactions are sent
-as user operations through a bundler, and a sponsor contract can pay the fee, so you can transact with no
-SALT in hand. Recovery is by guardians, two to seven of a set you choose, and Citrate is never one of your
-guardians. The account is a contract, the key is a passkey, and someone else can cover the fee. See
-[Citrate Keyring](/aa/passkeys), [sponsorship](/aa/paymaster), and [guardians](/aa/guardians).
+In the **Citrate Keyring** design, a smart contract represents your account. A bundler submits
+your signed operation, a [sponsor](/aa/paymaster) can cover the fee, and [guardians](/aa/guardians)
+can help you recover access. Passkey-only accounts are still a [local development exercise](/aa/passkeys).
+For the current desktop sign-in flow, follow [getting started with Core](/core/getting-started).
 
 ### SALT, the unit you count in
 
@@ -64,30 +58,24 @@ SALT is used in experimental testnet interfaces. Launch tokenomics, including su
 
 ## How to use it
 
-Put the five together and a transaction's life reads cleanly. You sign a user operation with a passkey, a
-bundler submits it, the execution layer runs it (often alongside others, in parallel), and it lands in a
-block that names a selected parent and maybe some merge parents. GhostDAG assigns the block a blue score
-and places it in the total order. Once the block is 100 deep, it is final. The fee and any reward are
-denominated in SALT. If you can hold that sentence in your head, the rest of Almanac will read easily.
+Open a transaction in the [explorer](/apps/explorer) and find the block that includes it. Check
+the selected parent and any merge parents, then look at the block's depth. As new blocks arrive,
+compare the latest tip with the block that contains your transaction. The depth tells you how
+much history has accumulated since that block. Confirmation remains probabilistic.
 
 ## Reference
 
 | Idea | The key fact | Where it is treated in full |
 |---|---|---|
-| Blue score | ordering key; `maxBlueScore` is the head | [consensus](/chain/consensus) |
-| Finality | probabilistic confirmation; checkpoint finality is specified, not running | [consensus, current status](/chain/consensus#current-status) |
-| Merge parents | one selected parent, many merge parents | [consensus](/chain/consensus) |
-| Citrate Keyring | smart-contract account, passkey, sponsored fees | [Citrate Keyring](/aa/passkeys) |
+| Blue score | check `selectedTip.blueScore` for the applied tip | [consensus](/chain/consensus) |
+| Finality | probabilistic confirmation, checkpoint enforcement off | [consensus, current status](/chain/consensus#current-status) |
+| Merge parents | one selected parent and optional merge parents | [consensus](/chain/consensus) |
+| Citrate Keyring | smart-contract account, passkey-only flow for local testing | [Citrate Keyring](/aa/passkeys) |
 | SALT | Launch terms to be determined | [economics](/chain/economics) |
-
-## Access and canon
-
-Public. These are conceptual explainers only, with no secrets, keys, or private endpoints. The proofs
-behind GhostDAG and finality are academic-tier and live on the linked Citrate Network pages.
 
 ## Source and verification
 
-The numbers (k = 18, finality depth 100, chain id 40204) are verified against
-`citrate-chain` at `9d5959e`: `core/consensus/src/types.rs` and `core/api/src/economics_rpc.rs`, surfaced
-through the [consensus](/chain/consensus) and [economics](/chain/economics) pages. Status: Implemented
-(testnet).
+Checked against `citrate-chain` at `bcffc385`. See `core/api/src/node_rpc.rs` for the tip fields,
+`core/consensus/src/types.rs` for the default depth, and `core/consensus/src/checkpoint_gadget.rs`
+for checkpoint voting and enforcement. Status: **Implemented** for testnet ordering.
+The [Keyring reference](/aa/passkeys) describes the **Specified** passkey-only flow.
