@@ -4,44 +4,64 @@
 
 Use the current address book to match the hash of block 0 with your node before using a contract. Contracts, balances, and transaction history will not carry over after a reset.
 
-Confirmation is probabilistic. Enforced checkpoint finality is specified, not running. Nodes exchange votes in observed mode. Check citrate_getFinalityStatus before relying on a confirmation policy. The gateway's paid inference and x402 rails are not deployed. See the linked reference pages for deployment evidence and limitations.
+Confirmation is probabilistic. Enforced checkpoint finality is specified, not running. Nodes exchange votes in observed mode. Check citrate_getFinalityStatus before relying on a confirmation policy. The gateway's paid inference and x402 rails are not deployed.
 
 ## Start here
+
+- [All public guides in Markdown](https://docs.citrate.ai/markdown)
 - [Interactive map of public applications and infrastructure](https://docs.citrate.ai/ecosystem)
-- [Testnet reset guidance](https://docs.citrate.ai/start/testnet-reset)
-- [What Citrate is](https://docs.citrate.ai/start/what-is-citrate)
-- [Open source and access policy](https://docs.citrate.ai/start/open-source)
-- [Primer](https://docs.citrate.ai/start/primer)
+- [Testnet reset guidance](https://docs.citrate.ai/markdown/start/testnet-reset.md)
+- [What Citrate is](https://docs.citrate.ai/markdown/start/what-is-citrate.md)
+- [Open source and access policy](https://docs.citrate.ai/markdown/start/open-source.md)
+- [Primer](https://docs.citrate.ai/markdown/start/primer.md)
 
 ## Build
-- [JavaScript/TypeScript SDK](https://docs.citrate.ai/sdks/js)  (@citratelabs/sdk on npm)
-- [Python SDK](https://docs.citrate.ai/sdks/python)  (citrate-labs-sdk on PyPI)
-- [Marketplace SDK](https://docs.citrate.ai/sdks/marketplace)
-- [Account abstraction and identity](https://docs.citrate.ai/aa/identity)
-- [x402 payments](https://docs.citrate.ai/contracts/x402)
 
-## Citrate Core (the desktop app)
-- [What Citrate Core is](https://docs.citrate.ai/core/overview)
-- [Getting started, first run](https://docs.citrate.ai/core/getting-started)
-- [Screen-by-screen tour](https://docs.citrate.ai/core/tour)
-- [Run a node from the app](https://docs.citrate.ai/core/run-a-node)
-- [Keys and safe operation](https://docs.citrate.ai/core/safety)
-- [For agents and headless operators](https://docs.citrate.ai/core/for-agents)
+- [JavaScript/TypeScript SDK](https://docs.citrate.ai/markdown/sdks/js.md)  (@citratelabs/sdk on npm)
+- [Python SDK](https://docs.citrate.ai/markdown/sdks/python.md)  (citrate-labs-sdk on PyPI)
+- [Marketplace SDK](https://docs.citrate.ai/markdown/sdks/marketplace.md)
+- [Account abstraction and identity](https://docs.citrate.ai/markdown/aa/identity.md)
+- [x402 payments](https://docs.citrate.ai/markdown/contracts/x402.md)
+
+## Citrate Core 0.6.8 alpha
+
+- [What Citrate Core is](https://docs.citrate.ai/markdown/core/overview.md)
+- [First launch and sign-in](https://docs.citrate.ai/markdown/core/getting-started.md)
+- [Screen-by-screen tour](https://docs.citrate.ai/markdown/core/tour.md)
+- [Group chat, file sharing and training](https://docs.citrate.ai/markdown/core/groups.md)
+- [Link machines and check connectivity](https://docs.citrate.ai/markdown/core/fleet-wizard.md)
+- [Agents and chat](https://docs.citrate.ai/markdown/core/agents.md)
+- [Choose an agent control level](https://docs.citrate.ai/markdown/core/permissions.md)
+- [Find models on Hugging Face and GitHub](https://docs.citrate.ai/markdown/core/models.md)
+- [Settings and connections](https://docs.citrate.ai/markdown/core/settings.md)
+- [Run a node from the app](https://docs.citrate.ai/markdown/core/run-a-node.md)
+- [Keys and safe operation](https://docs.citrate.ai/markdown/core/safety.md)
+- [For agents and headless operators](https://docs.citrate.ai/markdown/core/for-agents.md)
+
+## Security and AI governance
+
+- [Post-quantum protection in Core](https://docs.citrate.ai/markdown/security/post-quantum.md)
+- [Test agent permissions](https://docs.citrate.ai/markdown/security/ai-governance.md)
+- [Government software evaluation](https://docs.citrate.ai/markdown/security/government-software.md)
+- [AI in education](https://docs.citrate.ai/markdown/security/education.md)
+- [Larry Klosowski’s guides and Newsweek opinion article](https://docs.citrate.ai/markdown/authors/larry-klosowski.md)
 
 ## Run
-- [Run a node](https://docs.citrate.ai/operators/run-a-node)
-- [Ordering and confirmation status](https://docs.citrate.ai/chain/consensus#current-status)
-- [Verify the chain ID and genesis hash](https://docs.citrate.ai/chain/genesis)
-- [Execution](https://docs.citrate.ai/chain/lvm)
-- [Precompiles](https://docs.citrate.ai/chain/precompiles)
-- [Inference gateway deployment status](https://docs.citrate.ai/compute/gateway)
-- [Contract addresses (canonical, generated from the address book)](https://docs.citrate.ai/chain/addresses)
+
+- [Run a node](https://docs.citrate.ai/markdown/operators/run-a-node.md)
+- [Ordering and confirmation status](https://docs.citrate.ai/markdown/chain/consensus.md#current-status)
+- [Verify the chain ID and genesis hash](https://docs.citrate.ai/markdown/chain/genesis.md)
+- [Execution](https://docs.citrate.ai/markdown/chain/lvm.md)
+- [Precompiles](https://docs.citrate.ai/markdown/chain/precompiles.md)
+- [Inference gateway deployment status](https://docs.citrate.ai/markdown/compute/gateway.md)
+- [Contract addresses (canonical, generated from the address book)](https://docs.citrate.ai/markdown/chain/addresses.md)
 
 ## Check a node
+
 - eth_chainId at https://rpc.citrate.ai returns 0x9d0c (40204).
 - [Explorer](https://explorer.citrate.ai)
 - [Canonical facts](https://citrate.ai/.well-known/citrate.json)
 
 ## Launch tokenomics status
 
-Launch tokenomics remain to be determined before launch. See the [current status notice](https://docs.citrate.ai/chain/economics) and send feedback to support@citrate.ai.
+Launch tokenomics remain to be determined before launch. See the [current status notice](https://docs.citrate.ai/markdown/chain/economics.md) and send feedback to support@citrate.ai.

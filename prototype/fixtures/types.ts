@@ -103,6 +103,8 @@ export interface TocItem {
 }
 
 export interface Doc {
+  byline?: string;
+  modified?: string;
   slug: string;
   title: string;
   tier: Tier;

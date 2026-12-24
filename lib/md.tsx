@@ -116,7 +116,10 @@ export function Markdown({ source }: { source: string }) {
           img: ({ src, alt }) => (
             <figure className="md-figure">
               <img src={typeof src === "string" ? src : ""} alt={alt || ""} loading="lazy" decoding="async" />
-              {alt ? <figcaption>{alt}</figcaption> : null}
+              {alt && <figcaption>{alt}
+                {typeof src === "string" && /^\/images\/core\/0\.6\.8\/[a-z0-9-]+\.webp$/.test(src) &&
+                  <a className="reader-full" href={src} target="_blank" rel="noreferrer" aria-label={"View full size in a new tab · " + alt}>View full size ↗</a>}
+              </figcaption>}
             </figure>
           ),
         }}

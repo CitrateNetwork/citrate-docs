@@ -22,7 +22,7 @@ const spaceGrotesk = localFont({
 
 const SITE_URL = "https://docs.citrate.ai";
 const DESCRIPTION =
-  "Citrate Almanac is the gated, agentic documentation for the Citrate Network: every surface in the federation, the chain, contracts, RPC, SDKs, CLIs, and apps, mapped, searchable, and live.";
+  "Run Citrate Core, choose an AI model, connect your machines and build with the SDKs. Explore security, AI governance and guides for schools and public agencies.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   publisher: "Citrate Network",
   keywords: [
     "Citrate", "Citrate Network", "Citrate Almanac", "documentation", "BlockDAG", "GhostDAG",
-    "AI compute", "substrate", "federated learning", "smart contracts", "SDK", "RPC", "SALT",
+    "AI governance", "post-quantum security", "Citrate Core", "federated learning", "smart contracts", "SDK", "RPC", "SALT",
   ],
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
@@ -82,14 +82,12 @@ const JSON_LD = {
       "@id": `${SITE_URL}/#org`,
       name: "Citrate Network",
       url: "https://citrate.ai",
-      sameAs: ["https://docs.citrate.ai", "https://explorer.citrate.ai"],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#site`,
       name: "Citrate Almanac",
-      description:
-        "Documentation for the Citrate Network: chain, contracts, SDKs, identity, the Citrate Core desktop app, and running a node.",
+      description: DESCRIPTION,
       url: SITE_URL,
       publisher: { "@id": `${SITE_URL}/#org` },
       inLanguage: "en",

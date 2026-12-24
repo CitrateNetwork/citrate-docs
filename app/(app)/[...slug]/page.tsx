@@ -1,35 +1,40 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { DocView } from "@/components/doc-view";
-import { CONTENT_DOCS } from "@/content/_generated/content";
 import { docDescription } from "@/lib/seo/doc-metadata";
+import { PROFILE, guideSchema, safeJson } from "@/lib/seo/guide";
 import { docRouteExists } from "@/lib/content/doc-route";
+import { published } from "@/lib/content/published";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const path = "/" + slug.join("/");
-  const doc = CONTENT_DOCS[path];
-  if (!doc) return { title: "Not found", robots: { index: false, follow: false } };
+type Props = { params: Promise<{ slug: string[] }> };
 
-  // DOC-B-008: gated tiers never emit body-derived prose in the server-rendered metadata.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const path = "/" + (await params).slug.join("/");
+  const doc = published(path);
+  if (!doc) return { title: { absolute: "Citrate Almanac" }, robots: { index: false, follow: false } };
   const description = docDescription(doc);
-  const isPublic = doc.tier === "public";
+  const title = doc.title + " · Citrate Almanac";
   return {
-    title: doc.title,
-    description,
-    alternates: { canonical: path },
-    // Only public docs are indexed; gated tiers are kept out of search.
-    robots: isPublic ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { title: `${doc.title} · Citrate Almanac`, description, url: path, type: "article" },
-    twitter: { card: "summary_large_image", title: `${doc.title} · Citrate Almanac`, description },
+    title: doc.title, description,
+    ...(doc.byline && { authors: [{ name: doc.byline, url: PROFILE }] }),
+    alternates: { canonical: path, types: { "text/markdown": "/markdown" + path + ".md" } },
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
+    openGraph: { title, description, url: path, siteName: "Citrate Almanac",
+      ...(path === PROFILE ? { type: "profile" as const, firstName: "Larry", lastName: "Klosowski" }
+        : { type: "article" as const, modifiedTime: doc.modified, authors: doc.byline ? [doc.byline] : undefined }) },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
-/** Tier-aware doc route. Fixture slugs are root-level (e.g. /chain/rpc), matched by this catch-all. */
-export default async function DocPage({ params }: { params: Promise<{ slug: string[] }> }) {
-  const { slug } = await params;
-  const path = "/" + slug.join("/");
-  // An unknown path is a real 404 (status included), not a 200 "Not found" card.
+export default async function DocPage({ params }: Props) {
+  const path = "/" + (await params).slug.join("/");
   if (!docRouteExists(path)) notFound();
-  return <DocView slug={path} />;
+  const doc = published(path);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  return <>
+    {doc && <script type="application/ld+json" nonce={nonce}
+      dangerouslySetInnerHTML={{ __html: safeJson(guideSchema(doc)) }} />}
+    <DocView slug={path} />
+  </>;
 }

@@ -9,66 +9,40 @@ surfaces: [SEC-posture]
 status: Implemented
 created: 2026-09-21T00:00:00Z
 author: Citrate team
+branch: codex/core-068-illustrated-guides
+updated: 2026-12-24T00:00:00Z
+nav_order: 1
 ---
 
-Citrate secures real value - a Layer-1, on-chain settlement, embedded-account key custody, and
-metered compute. This page is the public, standing summary of how we keep it safe: how we
-audit, how to report a vulnerability, and where to read the record of issues we've already
-fixed.
+Use the release instructions for your platform to verify an update. If you find a security problem, report it privately so the team can investigate before details become public.
 
 ## Report a vulnerability
 
-**Never open a public issue for a security problem.** Report privately:
+1. In the affected GitHub repository, open **Security › Report a vulnerability**. Use this private channel for sensitive details. For initial contact, you can also email [security@citrate.ai](mailto:security@citrate.ai).
+2. Include the product, version, operating system, what happened, and the impact. Remove personal data, passwords, recovery phrases, and private keys.
+3. Expect an acknowledgment within **72 hours**. We aim to triage reports within **five business days** and coordinate disclosure over **90 days**. See the [organization's reporting policy](https://github.com/CitrateNetwork/.github/blob/main/SECURITY.md).
 
-- **GitHub Private Vulnerability Reporting** - on the affected repository's **Security** tab → *Report a vulnerability* (encrypted, no key exchange).
-- **Email** [security@citrate.ai](mailto:security@citrate.ai). We do not publish a PGP key yet, so send sensitive details through private vulnerability reporting.
+Keep reports out of public issues. Check published advisories for the component you run, including [Core](https://github.com/CitrateNetwork/citrate-core/security/advisories) and [the node](https://github.com/CitrateNetwork/citrate-chain/security/advisories).
 
-Full policy: [`SECURITY.md`](https://github.com/CitrateNetwork/.github/blob/main/SECURITY.md). Bounty scope,
-safe-harbor rules and testing limits: coming soon.
-We acknowledge within **72 hours**, triage within **5 business days**, and follow a
-**90-day coordinated disclosure** window.
+## Verify a Core release
 
-## How we audit
+[Core 0.6.8](/core/releases) is a required alpha update. The [in-app updater](/core/updates) checks the downloaded package and verifies signatures bound to the release version and platform. The Windows installer has no Authenticode signature. For a manual install, [compare its SHA-256 checksum](/core/install#windows) before opening it. Stop if the value is missing or differs.
 
-Security is continuous, not a one-time gate. We run an internal **adversarial audit
-program** (the Agentile-Audit standard) across the federation on every meaningful change,
-with a per-repository **tier** that sets the bar a change must clear. This is the same table as the
-org [`SECURITY.md`](https://github.com/CitrateNetwork/.github/blob/main/SECURITY.md):
+## Plan a security review
 
-| Tier | Repositories | Audit policy | Vulnerability handling |
-|---|---|---|---|
-| **Tier 1**: consensus, value, keys, identity | `citrate-chain` (node, contracts, ZK), `citrate-core`, `citrate-identity`, `citrate-inference-gateway`, `citrate-compute-pool`, `citrate-coop`, `citrate-agent-runtime`, `citrate-sdk-js`, `citrate-sdk-python` | Full adversarial audit before every stable release | Coordinated disclosure; a GitHub Security Advisory (with a CVE request) for fixed High and Critical issues in released code |
-| **Tier 3**: docs and content | `citrate-docs`, `.github`, and other content-only repositories | Content review | Triage as documentation corrections, no CVE |
+- [Which parts of Core use post-quantum cryptography?](/security/post-quantum) Check update signatures, network connections, and local storage.
+- [How do I test an AI agent’s permissions?](/security/ai-governance) Try a file edit, deny a request, and remove access.
+- [What should a public buyer request before an AI pilot?](/security/government-software) Review suppliers, accessibility, and data rights.
+- [How can a school pilot AI without using student records?](/security/education) Test roles and data handling with an invented class.
 
-A repository's own `AUDIT_TIER.md` is authoritative for that repository. A public repository without an
-`AUDIT_TIER.md` is handled as Tier 1 for reports.
+## How we review software
 
-Supply-chain hardening is in progress: required review and CI checks on every public repository,
-third-party GitHub Actions pinned to commit SHAs, and signed releases with SBOMs. Current prereleases are
-unsigned.
+Each repository's `AUDIT_TIER.md` defines the review scope. We treat reports for a public repository without a tier record as Tier 1.
 
-> **Independent review.** We welcome external audits. No external-firm audit has been completed
-> yet; completed engagements (firm and scope) will be listed here.
+| Review scope | Repositories | Review |
+|---|---|---|
+| **Tier 1**: consensus, value, keys, identity | `citrate-chain` (node, contracts, ZK), `citrate-core`, `citrate-identity`, `citrate-inference-gateway`, `citrate-compute-pool`, `citrate-coop`, `citrate-agent-runtime`, `citrate-sdk-js`, `citrate-sdk-python` | Full adversarial review before every stable release. |
+| **Tier 1** access controls | [`citrate-docs`](https://github.com/CitrateNetwork/citrate-docs/blob/c97622fd/AUDIT_TIER.md) | Review sign-in, permissions, and content access. |
+| **Tier 3** content | `.github` and other content-only repositories | Review published material and triage corrections. |
 
-## Prior known issues
-
-Resolved, disclosable vulnerabilities will be published as **[GitHub Security Advisories](https://github.com/CitrateNetwork/citrate-chain/security/advisories)**
-on the affected repository (Security → Advisories), with affected and patched versions. None
-have been published yet; the first will follow the fixes from the 2026-09 pre-bounty audit.
-Subscribe to a repo's advisories to be notified.
-
-At a high level, the classes of issue we've found and fixed to date include node **sync
-robustness** (deep-sync and restart edge cases), **consensus liveness** under adversarial
-load, and hardening from our recurring RM-Q audit passes. **Always run the latest release**
-of node software - older binaries can diverge from the current chain.
-
-## What this page does not contain
-
-To keep the network safe, we don't publish: unfixed or embargoed vulnerabilities, exploit
-details ahead of coordinated disclosure, secrets or credentials, or operational details
-(host addresses, keys, internal topology). Our internal audit trail is kept private for that
-reason; this page and the advisories are its public, secret-free derivative.
-
----
-
-*Questions about our security program: [security@citrate.ai](mailto:security@citrate.ai).*
+For an assessment of a particular release, request the version, scope, reviewer, and date through the [security questionnaire process](/enterprise/questionnaires).

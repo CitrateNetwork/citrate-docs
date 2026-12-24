@@ -3,11 +3,11 @@ title: Get started with Hermes
 codex_slug: /core/hermes
 tier: public
 source_kind: authored
-source: citrate-core/src/agent, src-tauri/src/hermes.rs, src-tauri/src/searxng_setup.rs, src/surfaces/hermes/HermesControls.tsx; citrate-agent-runtime/agent-sidecar, agent-loop, src/surfaces/hermes/ControlsPanel.tsx, src-tauri/src/hermes_mcp.rs, release/components.json
+source: citrate-core/src/agent, src/components/AgentChat.tsx, src-tauri/src/hermes.rs, src-tauri/src/searxng_setup.rs, src/surfaces/hermes/HermesControls.tsx, citrate-agent-runtime/agent-sidecar, agent-loop, src/surfaces/hermes/ControlsPanel.tsx, src-tauri/src/hermes_mcp.rs, release/components.json
 surfaces: [CORE-agent]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 created: 2026-10-04T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Larry Klosowski + Claude Opus 5.5
@@ -21,9 +21,9 @@ Hermes is the assistant built into Citrate Core on macOS, Linux and Windows. It 
 1. Under **Agent › Agents**, choose **Hermes** for new chats. Check that a [chat model](/core/models) is ready.
 2. Open **Agent › Chat** and choose **New chat**.
 3. Ask “How many peers can my node see? Show me the source of the reading.”
-4. Compare the reply with **Node › Status**. If Hermes needs access to the node tools, [connect your node](/core/node-mcp#connect-hermes).
+4. Compare the reply with **Node › Status › This node › Direct peers**. If Hermes needs access to the node tools, [connect your node](/core/node-mcp#connect-hermes).
 
-Use **⋯ › Advanced** to inspect the steps behind a reply. When Hermes proposes a change, read the [approval card](/core/approvals) before choosing **Allow** or **Deny**.
+Open **⋯** and turn on **Advanced view** to inspect the steps and sources behind a reply. When Hermes proposes a change, read the [approval card](/core/approvals) before choosing **Allow** or **Deny**.
 
 ## Work on a project
 

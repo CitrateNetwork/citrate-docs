@@ -9,7 +9,7 @@ surfaces: [CORE-onboarding, CORE-setup]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 2
@@ -17,15 +17,21 @@ nav_order: 2
 
 Open [Citrate Core](/core/install) and choose **Join the network**. Have your browser ready for sign-in. You can finish setting up your node, model and membership after you open the workspace.
 
+![Citrate Core 0.6.8 alpha on Linux shows Join the network on the welcome screen.](/images/core/0.6.8/welcome.webp)
+
 ## Sign in
 
+If a friend sent you a [group invite](/core/groups#join-a-group), you can open it here before signing in.
+
 1. Under **Sign in with your Citrate identity**, choose **Continue in your browser**.
-2. At `auth.citrate.ai`, sign in or create a Citrate identity. Keep Core open so the browser can return you to the app.
+2. Check that the browser shows `auth.citrate.ai`. Sign in or create a Citrate identity. Keep Core open so the browser can return you to the app.
 3. Back in Core, choose **Continue**.
+
+![The sign-in screen shows Have an invite? above Continue in your browser, with the setup steps on the left.](/images/core/0.6.8/sign-in.webp)
 
 ## Choose your control level
 
-Your control level determines when your agent asks for permission. Select a level and choose **Confirm this level**.
+Your control level determines when your agent asks for permission. Select a level and choose **Review this level**. Read what the agent can do, then choose **Confirm this level** or **Back**.
 
 | Level | What happens |
 |---|---|

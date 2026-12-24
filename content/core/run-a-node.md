@@ -4,12 +4,12 @@ codex_slug: /core/run-a-node
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/shell/places.ts, src/surfaces/Node.tsx, src/surfaces/Cluster.tsx, src/net/FirewallCheck.tsx, src-tauri/src/node.rs, src-tauri/src/mining_gate.rs, src-tauri/src/net/firewall.rs, src/setup/cards/money/, src-tauri/src/lanes/l0/node_enroll.rs, src/onboarding/onboardingSteps.ts, docs/NETWORK_PORTS_AND_FIREWALL.md, docs/SOAK_RUNBOOK.md, docs/releases/v0.6.8.md
+source: citrate-core src/shell/places.ts, src/surfaces/Node.tsx, src/surfaces/node/nodeWords.ts, src/surfaces/NodeServices.tsx, src/surfaces/Cluster.tsx, src/net/FirewallCheck.tsx, src-tauri/src/node.rs, src-tauri/src/mining_gate.rs, src-tauri/src/net/firewall.rs, src/setup/cards/money/, src-tauri/src/lanes/l0/node_enroll.rs, src/onboarding/onboardingSteps.ts, docs/NETWORK_PORTS_AND_FIREWALL.md, docs/SOAK_RUNBOOK.md, docs/releases/v0.6.8.md
 surfaces: [CORE-node]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 4
@@ -19,11 +19,23 @@ Core runs a full Citrate node on your computer. It starts as a follower, which d
 
 ## Check sync
 
-1. Open **Node › Status**. Under **This node**, check that the node is running and its block height is advancing.
-2. Under **Network**, look for peers. Give the node a few minutes to connect after a restart. The first sync can take several hours and use extra memory.
+Open **Node › Status**. When Core says **Syncing**, the number of blocks behind is the difference between the network's latest height and your local height. The network keeps adding blocks as you catch up.
+
+![An enrolled node on macOS is 10,702 blocks behind and waiting to produce while it syncs.](/images/core/0.6.8/node-status.webp)
+
+1. Under **This node**, check **Height** and **Direct peers**. Give the node a few minutes to connect after a restart.
+2. Compare **Height** with **Network › Network head**. Look for the local height to increase over time. The first sync can take several hours and use extra memory.
 3. If the peer count stays at zero, open **Machines › Check the firewall**. Check outbound access to port `30303`, then choose **Check again**. Core reads your firewall settings without changing them.
 
 Keep Core running while it syncs. You can close the window and leave Core in the menu bar or tray if background operation is enabled in [Settings](/core/settings).
+
+## Check local services
+
+Turn on [High-control mode](/core/settings#advanced-controls), then open **Node › Services**. Find the service you want to check. **Alive** means the process is running. **Readiness** tells you whether Core has checked if it can respond. **Not assessed** means there is no readiness result.
+
+![Services shows separate readings for the node, memory, local chat and embedding services, with restart counts and log buttons.](/images/core/0.6.8/node-services.webp)
+
+If a service keeps restarting, check its **Restarts** count and choose **Open its logs on Node › Advanced**. For sync progress and public peers, return to **Status**.
 
 ## Enroll as a producer
 

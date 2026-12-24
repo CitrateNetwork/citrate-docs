@@ -9,13 +9,23 @@ surfaces: [CORE-agent]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 6
 ---
 
 For a quick check inside Core, use [Hermes](/core/hermes). For an external client on the same computer, connect through the [node MCP server](/core/node-mcp). Keep Core running while the client works.
+
+## Read the guides from an agent
+
+Open the [Markdown index](/markdown) and select the task you want to check. Each guide starts with a link to its browser version. Use that link when citing a source.
+
+```sh
+curl -fsS https://docs.citrate.ai/markdown/core/run-a-node.md
+```
+
+For a short list of starting points, use [llms.txt](/llms.txt). Reading a guide requires no connection to your node.
 
 ## Start with a read
 

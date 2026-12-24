@@ -7,7 +7,7 @@ source_kind: authored
 source: citrate-core/README.md, src/App.tsx, src/shell/places.ts, src/shell/PlaceView.tsx, src-tauri/tauri.conf.json, src/shell/Sidebar.tsx, docs/releases/v0.6.8.md
 surfaces: [CORE-shell, CORE-dashboard]
 audited_against_sha: 61de002a
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 branch: codex/ecosystem-almanac
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-09-07T00:00:00Z
@@ -25,11 +25,13 @@ Citrate Core puts group conversations, an AI assistant and a Citrate node on you
 |---|---|
 | Join a project or invite someone | [Groups › Chat](/core/groups) |
 | See what a training round needs | [Train together](/core/groups#train-together) |
+| Prepare local examples for training | [Datasets](/core/groups#prepare-local-examples) |
 | Connect another computer | [Machines](/core/fleet-wizard) |
 | Introduce myself or make a page to share | [My home](/core/tour#my-home) |
 | Ask a question or work on files | [Agent › Chat](/core/agents) |
 | Find a model for my computer | [Marketplace › Models](/core/models) |
 | Check sync and network connections | [Node › Status](/core/run-a-node) |
+| Add files or back up files and memory | [Node › Storage](/core/tour#storage) |
 | Check my balance or manage my account | [Node › `Wallet`](/core/wallet) |
 
 ## About this release

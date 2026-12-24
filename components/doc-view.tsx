@@ -6,6 +6,7 @@ import { Doc, filterNav, mockApi } from "@/prototype/fixtures";
 import { CONTENT_DOCS } from "@/content/_generated/content";
 import { MERGED_NAV } from "@/lib/codex-nav";
 import { useViewer } from "./providers";
+import { CoreWalkthrough } from "./core-walkthrough";
 import { Markdown } from "@/lib/md";
 import { TierChip } from "./tier-chip";
 import { GateCard } from "./gate-card";
@@ -119,6 +120,8 @@ export function DocView({ slug }: { slug: string }) {
         <div>
           {doc.tier !== "public" && <TierChip tier={doc.tier} />}
           {reading && <span>{reading} min read</span>}
+          {!gated && doc.byline && <Link className="reader-credit" href="/authors/larry-klosowski">{doc.byline}</Link>}
+          {!gated && index >= 0 && <a className="reader-source" href={"/markdown" + slug + ".md"} type="text/markdown">View Markdown</a>}
           {doc.currentVersion && <span>Version {doc.currentVersion}</span>}
           {chapters.length > 0 && (
             <details key={slug} className="basis-full min-[1161px]:hidden">
@@ -130,6 +133,7 @@ export function DocView({ slug }: { slug: string }) {
           )}
         </div>
       </header>
+      {!gated && slug.startsWith("/core/") && index >= 0 && <CoreWalkthrough key={slug} slug={slug} />}
       {doc.body != null
         ? <Markdown source={doc.body} />
         : <GatedBody key={JSON.stringify([doc.slug, viewerId])} doc={doc} viewerId={viewerId} />}
