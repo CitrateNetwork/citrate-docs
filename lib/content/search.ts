@@ -5,11 +5,12 @@ import type {Doc} from "@/prototype/fixtures/types";
 export function searchDocs(docs:Doc[],query:string) {
   const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean).slice(0,12);
   return docs.flatMap(doc=>{
-    if(doc.tier!=="public" || !doc.body || doc.orgId || doc.disclosureRequired || doc.embargoUntil) return [];
+    if(doc.tier!=="public" || !["authored","linked","transcluded"].includes(doc.sourceKind) ||
+      doc.orgId != null || doc.disclosureRequired || doc.disclosureId != null || doc.embargoUntil != null || !doc.body) return [];
     const title=doc.title.toLowerCase();
     const text=doc.body.replace(/!?\[([^\]]*)\]\([^)]+\)/g,"$1").replace(/[#*`>_|]+/g," ").replace(/\s+/g," ").trim();
     const haystack=text.toLowerCase();
-    const key=title+" "+doc.slug+" "+haystack;
+    const key=title+" "+doc.slug+" "+(doc.byline||"").toLowerCase()+" "+haystack;
     if(!words.every(w=>key.includes(w))) return [];
     const score=words.reduce((n,w)=>n+(title.includes(w)?5:0)+(doc.slug.includes(w)?2:0),0);
     const start=Math.max(0,haystack.indexOf(words[0]||"")-54);

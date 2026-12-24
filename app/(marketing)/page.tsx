@@ -56,9 +56,24 @@ export default function Home() {
           </Link>)}
         </div>
       </section>
+      <section className="atlas-review" aria-labelledby="review-title">
+        <div>
+          <h2 id="review-title">Before you run a pilot</h2>
+          <p>Check how Core handles data, where your agent needs permission and which evidence to collect.</p>
+          <Link href="/security/posture">Security overview <Icon name="arrowRight" size={16}/></Link>
+        </div>
+        <div>
+          {[
+            ["Which parts of Core use post-quantum cryptography?", "post-quantum"],
+            ["How do I test an agent’s permissions?", "ai-governance"],
+            ["What should a public agency ask a software vendor?", "government-software"],
+            ["Can a school try AI without sharing student records?", "education"],
+          ].map(([text,path]) => <Link key={path} href={"/security/" + path}>{text}<Icon name="arrowRight" size={16}/></Link>)}
+        </div>
+      </section>
       <section className="atlas-index">
         <h2>Quick reference</h2>
-        {[["JSON-RPC methods","/chain/rpc"],["Contract addresses","/chain/addresses"],["Identity & sign-in","/sdks/identity"],["Testnet reset","/start/testnet-reset"],["Interactive sandboxes","/sandboxes"]].map(([title,href])=><Link key={href} href={href}>{title}<Icon name="arrowRight"/></Link>)}
+        {[["Illustrated Core tour","/core/tour"],["Markdown for agents","/markdown"],["JSON-RPC methods","/chain/rpc"],["Contract addresses","/chain/addresses"],["Identity & sign-in","/sdks/identity"],["Testnet reset","/start/testnet-reset"],["Interactive sandboxes","/sandboxes"]].map(([title,href])=><Link key={href} href={href}>{title}<Icon name="arrowRight"/></Link>)}
       </section>
     </main>
     <Footer/>

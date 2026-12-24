@@ -4,12 +4,12 @@ codex_slug: /core/tour
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/shell/places.ts, src/shell/PlaceView.tsx, src/shell/routes/l1.tsx, src/shell/routes/l6.tsx, src/surfaces/, src/onboarding/SetupBadge.tsx, src/notify/InboxBell.tsx, src/shell/FullAutonomyBanner.tsx, release/flags.json, src/shell/Sidebar.tsx, src/surfaces/OrchardHome.tsx, src/surfaces/orchardHomeData.ts, src/components/OrchardPicture.tsx
+source: citrate-core src/shell/places.ts, src/shell/PlaceView.tsx, src/shell/routes/l1.tsx, src/shell/routes/l6.tsx, src/surfaces/, src/onboarding/SetupBadge.tsx, src/notify/InboxBell.tsx, src/shell/FullAutonomyBanner.tsx, release/flags.json, src/shell/Sidebar.tsx, src/surfaces/OrchardHome.tsx, src/surfaces/orchardHomeData.ts, src/components/OrchardPicture.tsx, src/shell/slices/storage.ts, src/shell/slices/cluster.ts, src-tauri/src/storage.rs, src-tauri/src/storage_backup.rs, src-tauri/src/lanes/l9/ipfs_seal.rs
 surfaces: [CORE-shell, CORE-dashboard, CORE-agent, CORE-groups, CORE-train, CORE-node, CORE-cluster, CORE-storage, CORE-files, CORE-wallet, CORE-models, CORE-commissary, CORE-journal, CORE-connections, CORE-settings, CORE-alf]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-23T00:00:00Z
+updated: 2026-12-24T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 3
@@ -65,7 +65,31 @@ Start a conversation in [Chat](/core/agents), follow tasks in **Work**, finish c
 
 ## Node
 
-Check [sync and peers](/core/run-a-node) in **Status** and connect [computers](/core/fleet-wizard) in **Machines**. **Storage** contains **Files**, **Memory**, **Pins** and **Backup**. Open [`Wallet`](/core/wallet) for your account, staking, activity and identity.
+Check [sync and peers](/core/run-a-node) in **Status** and [pair computers](/core/fleet-wizard) in **Machines**. Open [`Wallet`](/core/wallet) for your account, staking, activity and identity.
+
+### Storage
+
+Open **Node › Storage › Files**. Start with a file you can share publicly. Drag it into **Drop files here** or choose **Browse**. Core adds the file to the local IPFS store and gives the stored copy a content identifier (CID).
+
+![The Files tab on macOS shows the drop area, Browse button and IPFS privacy notice.](/images/core/0.6.8/storage-files.webp)
+
+IPFS is a public network. Anyone with the CID may be able to fetch the stored bytes. Core normally encrypts Files imports with a key on this device. [Sharing from disk in group chat](/core/groups#share-a-file) creates a readable copy for anyone with its link.
+
+- **Files** lists the CID and size. Choose **Retrieve** to save a copy. If the file store is unreachable, choose **Retry connection** or **Start file store**.
+- **Pins** shows which files your node keeps locally. A local pin uses space on this computer and carries no fee. Removing a pin leaves other people's copies in place.
+- **Memory** maps saved information. Enter a term under **Search the graph**, press Enter and select a result to inspect it.
+
+### Back up files and memory
+
+1. Open **Node › Storage › Backup**. Select **Files** for the objects pinned on this node, **Memory** for your memory graph, or both.
+2. Enter a passphrase of at least 12 characters twice. Keep it somewhere safe. Core cannot recover it.
+3. Choose **Export encrypted to a folder** and pick the destination. Check the export summary for skipped items.
+
+![Backup has separate Files and Memory checkboxes, two passphrase fields and restore options.](/images/core/0.6.8/storage-backup.webp)
+
+To check a backup, select **Choose an encrypted backup**, enter its passphrase and select **Open and check**. Review the file count and size before selecting the parts to restore. Restoring memory keeps the previous store alongside the restored one.
+
+Keep your [account and node keys](/core/safety) separately. Files encrypted for this computer still need its device key after a restore.
 
 ## Marketplace
 

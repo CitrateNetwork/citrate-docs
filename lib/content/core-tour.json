@@ -1,0 +1,236 @@
+[
+  {
+    "title": "Join the network",
+    "description": "Choose Join the network, then Continue in your browser. Keep Core open while you sign in at auth.citrate.ai.",
+    "guide": "/core/getting-started",
+    "clip": "01-join-the-network.mp4",
+    "stills": [
+      {
+        "src": "welcome",
+        "title": "Welcome to Citrate Core"
+      },
+      {
+        "src": "sign-in",
+        "title": "Sign in with your Citrate identity"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Hide and show setup steps",
+    "description": "Choose Hide steps for a wider sign-in view. Choose Show steps to see where you are in setup and what comes next.",
+    "guide": "/core/getting-started",
+    "clip": "02-hide-and-show-steps.mp4",
+    "stills": [
+      {
+        "src": "steps-hidden",
+        "title": "Sign-in view with the steps hidden"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Find the group invite field",
+    "description": "If you received a group link, choose “Have an invite?” and paste it into the field. Choose Open to check the group name before sending a request.",
+    "guide": "/core/groups",
+    "clip": "03-invitation-field.mp4",
+    "stills": [
+      {
+        "src": "group-invite",
+        "title": "Where to paste your invite link"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Permission review",
+    "description": "Compare the four control levels. Choose HIC-1 to review each action your agent proposes, then check the details before you confirm.",
+    "guide": "/core/permissions",
+    "clip": "02-permission-review.mp4",
+    "stills": [
+      {
+        "src": "control-levels",
+        "title": "Choose your control level"
+      },
+      {
+        "src": "ask-each-time",
+        "title": "Review HIC-1 before confirming"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Agent workspace",
+    "description": "Compare agents and portraits, review the setup checklist, then find the model picker and tools in Hermes chat.",
+    "guide": "/core/agents",
+    "clip": "02-agent-workspace.mp4",
+    "stills": [
+      {
+        "src": "available-agents",
+        "title": "Choose an agent for new chats"
+      },
+      {
+        "src": "agent-pictures",
+        "title": "Fruit portraits and custom pictures"
+      },
+      {
+        "src": "setup-checklist",
+        "title": "First-run checklist"
+      },
+      {
+        "src": "agent-work",
+        "title": "Work and approval records"
+      },
+      {
+        "src": "hermes-chat",
+        "title": "Hermes chat and suggestions"
+      },
+      {
+        "src": "model-picker",
+        "title": "Chat model picker"
+      },
+      {
+        "src": "chat-tools",
+        "title": "Chat tools and control level"
+      },
+      {
+        "src": "node-activity",
+        "title": "Node and network activity"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Connections",
+    "description": "Find GitHub, Google services and Notion under Accounts and services. Check each service’s sign-in status and tool availability, then explore social identity, MCP servers and webhooks.",
+    "guide": "/core/agents#connections",
+    "clip": "04-connections.mp4",
+    "stills": [
+      {
+        "src": "social-identity",
+        "title": "X, LinkedIn and Discord"
+      },
+      {
+        "src": "github-and-services",
+        "title": "GitHub, Google Drive, Notion, Sheets and Calendar"
+      },
+      {
+        "src": "remote-servers",
+        "title": "Remote MCP server availability"
+      },
+      {
+        "src": "providers-and-webhooks",
+        "title": "Model providers, Gmail and webhooks"
+      }
+    ],
+    "platform": "Linux ARM64"
+  },
+  {
+    "title": "Marketplace model search",
+    "description": "Search Hugging Face for Gemma, compare file sizes and inspect the license in Details. For GitHub, enter a repository as owner/repo.",
+    "guide": "/core/models",
+    "clip": "04-model-search.mp4",
+    "stills": [
+      {
+        "src": "models",
+        "title": "Local models and search options"
+      },
+      {
+        "src": "hugging-face",
+        "title": "Hugging Face results for Gemma"
+      },
+      {
+        "src": "model-files",
+        "title": "Compare model sizes and revisions"
+      },
+      {
+        "src": "model-details",
+        "title": "Repository files and license"
+      },
+      {
+        "src": "github-models",
+        "title": "Search GitHub by owner and repository on macOS"
+      },
+      {
+        "src": "apps",
+        "title": "App catalog status"
+      }
+    ],
+    "platform": "Linux ARM64 video · macOS still"
+  },
+  {
+    "title": "Machines",
+    "description": "Open Machines to check the private mesh and group connections. Choose Add a machine to compare network options or Join with a link on the second computer.",
+    "guide": "/core/fleet-wizard",
+    "clip": "08-machines.mp4",
+    "stills": [
+      {
+        "src": "machines",
+        "title": "Private mesh and group connections"
+      },
+      {
+        "src": "link-machine",
+        "title": "Network options for a second computer"
+      },
+      {
+        "src": "join-with-link",
+        "title": "Join with a pairing or group link"
+      }
+    ],
+    "platform": "macOS"
+  },
+  {
+    "title": "Node & storage",
+    "description": "See where files enter the local IPFS store. Review encrypted backup and restore options, then check the services running on this computer and follow the node’s sync progress.",
+    "guide": "/core/tour#node",
+    "clip": "08-node-storage.mp4",
+    "stills": [
+      {
+        "src": "storage-files",
+        "title": "Add a file to the local IPFS store"
+      },
+      {
+        "src": "storage-backup",
+        "title": "Encrypted backup and restore options"
+      },
+      {
+        "src": "node-services",
+        "title": "Node, memory and model services"
+      },
+      {
+        "src": "node-status",
+        "title": "Node sync progress"
+      }
+    ],
+    "platform": "macOS"
+  },
+  {
+    "title": "Train together",
+    "description": "Read local inputs, coordinator availability and node peers separately. Explore a round template, review who can join and see which checks an adapter needs before you load it.",
+    "guide": "/core/groups#train-together",
+    "clip": "08-train-together.mp4",
+    "stills": [
+      {
+        "src": "training-overview",
+        "title": "Local inputs, coordinator and node connections"
+      },
+      {
+        "src": "live-round",
+        "title": "Live round before joining"
+      },
+      {
+        "src": "open-round",
+        "title": "Choose a task and set the training requirements"
+      },
+      {
+        "src": "coordinator",
+        "title": "Choose who can join and who coordinates"
+      },
+      {
+        "src": "adapters",
+        "title": "Adapter files, scorecards and evaluation checks"
+      }
+    ],
+    "platform": "macOS"
+  }
+]

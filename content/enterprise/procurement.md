@@ -10,110 +10,35 @@ audited_against_sha: fea06db
 status: Specified
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: codex/ecosystem-almanac
+updated: 2026-12-24T00:00:00Z
 ---
 
-The non-sensitive shape of a Citrate procurement: a master agreement, order forms, and statements of work.
-This page is for contracted and identity-verified principals planning a purchase. Deal-specific economics,
-named parties, and rate cards are negotiated privately and are not published here. Nothing on this page is
-a binding offer.
+For an on-premises Citrate Ground purchase, use the master agreement to review legal terms, the order forms to identify what you are buying, and the statements of work to plan implementation. This public overview describes the procurement template. It is not a binding offer.
 
-## What it is
+## What does the template cover?
 
-Citrate is procured as software you run, not a hosted service. The software is delivered to infrastructure
-you control, and you operate it; there is no vendor-operated hosting environment. The standard commercial
-structure has three layers:
-
-1. A master license and implementation services agreement, the umbrella contract that governs the
-   relationship: definitions, IP ownership, confidentiality, warranties, indemnification, limitation of
-   liability, term and termination, and dispute resolution. Signed once.
-2. Order forms. Each transaction, a license procurement, an implementation engagement, or ongoing support,
-   is issued as an order form under the master agreement. An order form carries the commercial specifics for
-   that transaction and prevails over the master agreement for the deal it governs.
-3. Statements of work. Implementation is scoped phase by phase as statements of work, signed by a joint
-   steering committee, and billed on a time-and-materials basis against a rate card.
-
-Three commercial properties are fixed, not negotiable per deal:
-
-- On-premise, customer-controlled delivery. The software is delivered; you operate it. There is no
-  vendor-operated hosting environment.
-- No data services. The software operator does not host, store, transmit, process, or access customer data,
-  and is not a data processor, controller, business associate, or sub-processor under any regime. This keeps
-  the operator outside your authorization boundary. See [compliance posture](/enterprise/compliance).
-- A one-time perpetual license for the software, plus separately billed time-and-materials implementation.
-  There is no recurring subscription or usage fee for the license itself.
-
-## How to use it
-
-A typical deal proceeds in this order.
-
-1. Introduction and mutual non-disclosure, before any deal-specific material is shared.
-2. Discovery, the first implementation phase: an assessment of your environment, identity provider,
-   monitoring stack, and compliance posture.
-3. The master agreement and the first order form for the license, executed with the deal-specific economics
-   filled in by the commercial team and outside counsel.
-4. Statements of work per phase: discovery, then installation and configuration, then integration and
-   validation, then knowledge transfer and operator training, then acceptance testing.
-5. Acceptance and escrow. The acceptance certificate triggers the final license milestone, and the source
-   escrow is deposited.
-6. Optional ongoing support or a resale track, each via a separate order form.
-
-To receive the procurement template, the master agreement, and the rate card under agreement, contact the
-commercial team through your account channel. Per-deal materials are released after non-disclosure and
-identity verification. The K-12 district onboarding path has no public page yet.
-
-## Reference
-
-The procurement template, `citrate-commercial/CITRATE_PROCUREMENT_ORDER_FORM.md`, defines the following
-components at a structural level.
-
-| Component | What it covers, non-sensitive |
+| Document | What to review |
 |---|---|
-| Order form, license | Effective date, parties, a fee schedule keyed to milestones (execution, delivery, acceptance), location of use, and hosting marked not applicable because delivery is on-premise. |
-| Order form, implementation | A phased engagement scoped against a rate card, invoiced monthly in arrears, governed by a steering committee. |
-| License grant | Perpetual, non-exclusive, worldwide; rights to use, copy, modify, deploy, and white-label on customer-controlled infrastructure; restrictions on standalone resale and on open-sourcing. |
-| Deliverables at delivery | Source, reproducible-build binaries, smart-contract source and tests, a documentation set, TLA+ specifications, build and test scripts, and detached cryptographic signatures over every artifact. |
-| Acceptance testing | A defined window, 90 days by default, with an acceptance-certificate or rejection-notice path, and deemed acceptance if neither issues. |
-| No-data-services carve-out | The explicit, absolute statement that the operator never holds customer data, central to your compliance boundary. |
-| Master agreement terms | Confidentiality, IP ownership, fees and payment, warranties, indemnification, limitation of liability, term and termination, governing law, and arbitration. |
-| Source-code escrow | A deposit with a mutually agreed escrow agent, with defined release conditions: insolvency, cessation of operations, or an uncured warranty breach. |
-| Resale addendum | An optional, separately executed track if you later wish to resell the software. |
+| Master license and implementation services agreement | Intellectual property, confidentiality, warranties, indemnification, liability, term, termination, and dispute resolution. |
+| License order | Software, location of use, delivery milestones, fees, and acceptance. The template describes a perpetual, non-exclusive, worldwide license for customer-controlled infrastructure with restrictions on resale and open publication. |
+| Implementation order | Services billed separately on a time-and-materials basis against a rate card. Estimates and invoicing are separate from the license fee. |
+| Statements of work | Scope, staffing, deliverables, steering committee approval, knowledge transfer, and acceptance tests for each phase. |
+| Escrow and addenda | Source deposit, release conditions, and any separate arrangements for support or resale. |
 
-The supporting templates in `citrate-commercial/commercial/` cover the federal procurement path: a
-commercial-item determination, representations and certifications, a statement-of-work template, a mutual
-non-disclosure template, a source-code escrow agreement, and an acceptance test plan, among others. They are
-released to contracted principals, not authored in this docs tree.
+The on-premises template assigns operation to the customer and excludes vendor hosting and customer data services from that scope. Check support arrangements, integrations, and optional providers against the [data processing agreement](/enterprise/dpa) and the [deployment review](/enterprise/compliance) before signing. The executed agreements govern the parties' responsibilities.
 
-## Design rationale
+## Plan delivery and acceptance
 
-The structure exists to remove negotiation friction rather than create it. A perpetual license plus
-time-and-materials implementation separates what you own from what you pay people to do, so the two are
-priced and accepted independently. The no-data-services carve-out is the load-bearing term: because the
-operator never holds your data, your own assessment governs the regulated workload, and a contracting
-officer's questions have clean answers. The mandatory knowledge-transfer phase exists so your own operations
-team can run the deployment without us, which is the point of buying software you run.
+1. **Define the deployment.** Identify the infrastructure, identity provider, monitoring tools, locations, and regulatory requirements. For a public acquisition, start with the [buyer’s checklist](/security/government-software). Districts can review the [school pilot](/security/education).
+2. **Confirm the orders.** Have counsel review the license, services, order of precedence, and statements of work. Confirm which costs cover installation, integration, validation, and staff training.
+3. **Agree on deliverables.** Identify the source, binaries, build instructions, tests, documentation, formal specifications, and signatures required by the order. Select the target systems and name the reviewers who will test each delivery.
+4. **Set the acceptance deadline.** The template uses a 90-day window by default. It provides for deemed acceptance if the customer issues neither an acceptance certificate nor a rejection notice in time. Check the actual deadline, notice process, and escrow milestones in your signed documents.
 
-## Failure modes and honest gaps
+## Request procurement documents
 
-- The procurement template is a draft for legal review. Outside counsel reviews every clause against your
-  deal context, jurisdiction, and regulatory profile before execution.
-- The structure is final; the economics are not. Dollar values, dates, the customer entity, hosting
-  locations, and warranty scope are negotiated per deal and are not published here.
-- Implementation estimates are good-faith estimates only. Actual hours are invoiced against the rate card.
-- Acceptance has a deadline. If you issue neither an acceptance certificate nor a rejection notice within the
-  acceptance window, acceptance is deemed automatic.
+Ask your commercial contact through your account channel. Citrate shares the current templates, rate cards, and deal-specific materials privately with contracted, identity-verified principals under a non-disclosure agreement. For federal procurement materials, request the [federal review package](/enterprise/federal).
 
-## Access and canon
+## Source and scope
 
-This page is the commercial-tier structural summary, shared with contracted and identity-verified principals
-so a buyer's procurement team can plan. The terms and economics are gated to the private
-`citrate-commercial` repo. No dollar values, named customer or vendor entities, rate-card figures, patent
-schedule, signatory personal data, or hosting addresses are reproduced here; those are deal-specific and
-confidential. Per-company spaces are provisioned at runtime per contract and are not authored in this docs
-tree. For where the operator sits in your authorization boundary, see [compliance posture](/enterprise/compliance).
-
-## Source and verification
-
-Source: `citrate-commercial/CITRATE_PROCUREMENT_ORDER_FORM.md` and the templates under
-`citrate-commercial/commercial/` (private repo). Audited against `citrate-commercial` SHA `fea06db`. Status:
-Specified. The procurement structure is written down and current as of that SHA; it is a template for legal
-review, not an executed agreement, and the deal-specific terms it brackets are negotiated privately.
+This structure is specified in the draft order form and supporting templates in `citrate-commercial` at `fea06db`. Counsel reviews terms for each transaction. The signed documents control pricing, warranties, deliverables, and acceptance.

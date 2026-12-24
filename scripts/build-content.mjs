@@ -20,9 +20,9 @@ const SECTION_LABEL = {
   start: "Start here", core: "Citrate Core", chain: "Citrate Network", contracts: "Smart contracts", sdks: "SDKs & APIs",
   aa: "Citrate Keyring & identity", compute: "Citrate Market", apps: "Apps & dapps",
   operators: "Citrate Node", research: "Citrate Orchard", enterprise: "Enterprise & Citrate Ground",
-  methodology: "Methodology",
+  security: "Security & AI governance", methodology: "Methodology", authors: "Contributors",
 };
-const SECTION_ORDER = ["start", "core", "chain", "contracts", "sdks", "aa", "compute", "operators", "apps", "research", "enterprise", "methodology"];
+const SECTION_ORDER = ["start", "core", "chain", "contracts", "sdks", "aa", "compute", "operators", "apps", "research", "security", "enterprise", "methodology", "authors"];
 
 function walk(dir) {
   const out = [];
@@ -62,7 +62,8 @@ function normalizeTier(t) {
   if (s.includes("confidential")) return "confidential";
   if (s.includes("academic")) return "academic";
   if (s.includes("commercial")) return "commercial"; // also covers commercial.kyc
-  return "public";
+  if (s === "public") return "public";
+  throw new Error("Missing or unknown document tier");
 }
 
 function toc(body) {
@@ -115,7 +116,13 @@ for (const file of files) {
   const orgId = orgRaw && orgRaw !== "~" && orgRaw.toLowerCase() !== "none" ? orgRaw : null;
   const title = fm.title || (body.match(/^#\s+(.*)$/m)?.[1] ?? slug);
 
+  if (Object.hasOwn(docs, slug)) throw new Error("Duplicate guide slug " + slug);
+  const credit = tier === "public" && !orgId && fm.source_kind !== "gated";
+  const modified = fm.updated || fm.created;
   docs[slug] = {
+    ...(credit && /^Larry Klosowski(?:$| \+| \()/.test(fm.author || "") ? { byline: "Larry Klosowski" } : {}),
+    ...(credit && /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(modified) && Number.isFinite(Date.parse(modified)) ?
+      { modified: new Date(modified).toISOString() } : {}),
     slug, title, tier, orgId,
     sourceKind: fm.source_kind || "authored",
     source: fm.source || "codex",

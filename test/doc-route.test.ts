@@ -39,7 +39,7 @@ describe("internal links in content/ resolve", () => {
   // Slugs from the sources' own frontmatter, so a page added on this branch counts before the
   // generated index is rebuilt.
   const files = markdown("content");
-  const slugs = new Set<string>(["/", "/ecosystem", "/cookies", "/search", "/settings", "/sandboxes", "/admin"]);
+  const slugs = new Set<string>(["/", "/ecosystem", "/markdown", "/cookies", "/search", "/settings", "/sandboxes", "/admin"]);
   for (const f of files) {
     const m = /^codex_slug:\s*(\S+)/m.exec(readFileSync(f, "utf8"));
     if (m) slugs.add(m[1]);
