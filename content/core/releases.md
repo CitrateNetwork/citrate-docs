@@ -15,7 +15,7 @@ author: Larry Klosowski
 nav_order: 1.6
 ---
 
-## 0.6.8 · Orchard
+## Orchard 0.6.8
 
 **Required alpha update for all members.** [Update directly from 0.6.6](/core/updates) using your existing account and node configuration.
 

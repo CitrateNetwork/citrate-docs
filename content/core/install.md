@@ -61,7 +61,7 @@ sudo apt install ./Citrate-Core-linux-x86_64.deb
 
 The Windows installer is unsigned. **Verify the file before opening it.**
 
-1. Download `Citrate-Core-windows-x86_64-setup.exe`. Keep the [official download page](https://www.citrate.ai/download) open to the same release.
+1. Download `Citrate-Core-windows-x86_64-setup.exe`. Open the [Windows download page](https://www.citrate.ai/download/get?p=windows) and find the SHA-256 for your version.
 2. Open PowerShell in the folder containing the installer and run the command below.
 3. Compare the entire **Hash** value to the SHA-256 for that release's Windows installer. **Stop if the values differ or the matching checksum is unavailable.**
 

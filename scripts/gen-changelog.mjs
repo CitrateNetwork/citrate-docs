@@ -6,7 +6,7 @@
 //
 // Runs in prebuild, so each deploy regenerates it with current activity. It is
 // fail-soft: with no MEM_GATEWAY_URL / MEM_CONNECT_SECRET (e.g. a local build)
-// or an unreachable gateway, it writes a graceful placeholder rather than
+// or an unreachable gateway, it writes the release index rather than
 // failing the build. Protocol mirrors lib/ai/memory.ts.
 import { createHmac } from "node:crypto";
 import fs from "node:fs";
@@ -23,7 +23,7 @@ const SECRET = process.env.MEM_CONNECT_SECRET;
 const SUB = process.env.MEM_SERVICE_SUB || "svc:atlas";
 // PBA-L3c-037: recall ONLY repos the Ask chat treats as public, using the same tier policy
 // (lib/ai/repo-tiers.json + MEMORY_REPO_TIERS + MEM_DEFAULT_TIER, unlisted = confidential). With the
-// default config that is none, and the page is the placeholder; open a repo to the public (chat AND
+// default config that is none, and the page is the release index; open a repo to the public (chat AND
 // changelog together) by listing it as "public" in MEMORY_REPO_TIERS. CHANGELOG_REPOS narrows the
 // candidate set; it cannot widen the policy.
 const SAFE_REPOS = changelogRepos(process.env);
@@ -44,11 +44,13 @@ codex_slug: /start/changelog
 tier: public
 org_scope: ~
 source_kind: transcluded
-source: mem-gateway memory.recall over the federation memory graph
+source: content/core/releases.md, content/chain/networks.json, public repository activity
 surfaces: [START-changelog]
 audited_against_sha: live
 status: Implemented
 created: 2026-09-07T00:00:00Z
+updated: 2026-12-23T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 90
 ---
@@ -100,23 +102,29 @@ async function recall(repo, token) {
   }
 }
 
-function placeholder() {
+function releaseIndex() {
   return `${FRONTMATTER}
-The changelog draws recent activity from the Citrate memory graph, the same
-signed, code-anchored knowledge store that powers Ask Almanac. It is regenerated
-on every deploy from \`memory.recall\` across the federation repositories.
+## Citrate Core
 
-Live entries appear here once the docs build can reach the memory gateway. To
-see current activity in the meantime, ask Ask Almanac what changed recently in a
-given area, or browse the source repositories directly.
+[Read the desktop release notes](/core/releases) for changes to your workspace, node and wallet.
+To install a release, [check for updates in Core](/core/updates).
+
+## Testnet
+
+[Find a contract deployment](/chain/addresses) by genesis hash. When you move an app to a new deployment,
+[check the network](/chain/network) before you send a transaction.
+
+## Repositories
+
+[Explore the ecosystem](/ecosystem) to open a project's source, issues and recent commits.
 `;
 }
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   if (!MEM_URL || !SECRET) {
-    fs.writeFileSync(OUT, placeholder());
-    console.log("[gen-changelog] no MEM_GATEWAY_URL/MEM_CONNECT_SECRET; wrote placeholder changelog.");
+    fs.writeFileSync(OUT, releaseIndex());
+    console.log("[gen-changelog] no MEM_GATEWAY_URL/MEM_CONNECT_SECRET; wrote release index.");
     return;
   }
   const token = connectToken(SUB, SECRET);
@@ -132,17 +140,12 @@ async function main() {
   }
 
   if (!total) {
-    fs.writeFileSync(OUT, placeholder());
-    console.log("[gen-changelog] gateway returned no entries; wrote placeholder changelog.");
+    fs.writeFileSync(OUT, releaseIndex());
+    console.log("[gen-changelog] gateway returned no entries; wrote release index.");
     return;
   }
 
-  const body = `${FRONTMATTER}
-Recent activity across the Citrate federation, drawn from the memory graph (the
-signed, code-anchored knowledge store behind Ask Almanac) via \`memory.recall\`.
-This page is regenerated on every deploy. Each line is one recalled item with
-its kind and a short id.
-
+  const body = `${releaseIndex()}
 ${sections.join("\n")}`;
   fs.writeFileSync(OUT, body);
   console.log(`[gen-changelog] wrote ${path.relative(ROOT, OUT)} (${total} entries across ${sections.length} areas)`);

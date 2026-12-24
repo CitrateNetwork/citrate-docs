@@ -10,6 +10,13 @@ function readAsGuest(slug: string) {
 }
 
 describe("Almanac reader", () => {
+  it("links to the Windows checksum and the Orchard release section", () => {
+    expect(readAsGuest("/core/install")).toContain('href="https://www.citrate.ai/download/get?p=windows"');
+    const notes = readAsGuest("/core/releases");
+    expect(notes).toContain('href="#orchard-068"');
+    expect(notes).toContain('id="orchard-068"');
+  });
+
   it("gives hidden and unknown guides identical recovery links without echoing the path", () => {
     const missing = readAsGuest("/missing/opaque-path");
     expect(readAsGuest("/internal/audit")).toBe(missing);
