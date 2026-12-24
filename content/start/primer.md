@@ -54,7 +54,7 @@ For the current desktop sign-in flow, follow [getting started with Core](/core/g
 
 ### SALT, the unit you count in
 
-SALT is used in experimental testnet interfaces. Launch tokenomics, including supply and rewards, remain [to be determined before launch](/chain/economics). Testnet configurations are not launch terms.
+SALT is used in experimental testnet interfaces. Launch tokenomics, including supply and rewards, remain [to be determined before launch](/chain/economics).
 
 ## How to use it
 
@@ -72,10 +72,3 @@ much history has accumulated since that block. Confirmation remains probabilisti
 | Merge parents | one selected parent and optional merge parents | [consensus](/chain/consensus) |
 | Citrate Keyring | smart-contract account, passkey-only flow for local testing | [Citrate Keyring](/aa/passkeys) |
 | SALT | Launch terms to be determined | [economics](/chain/economics) |
-
-## Source and verification
-
-Checked against `citrate-chain` at `bcffc385`. See `core/api/src/node_rpc.rs` for the tip fields,
-`core/consensus/src/types.rs` for the default depth, and `core/consensus/src/checkpoint_gadget.rs`
-for checkpoint voting and enforcement. Status: **Implemented** for testnet ordering.
-The [Keyring reference](/aa/passkeys) describes the **Specified** passkey-only flow.

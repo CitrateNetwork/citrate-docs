@@ -506,11 +506,19 @@ describe("hand-written pages", () => {
     expect(lintSrc).toMatch(/RETIRED_PRECOMPILE_NOTE/);
   });
 
-  it("the contract reference no longer sends readers to an aaStack block or calls the package unpublished", () => {
+  it("the contract reference reads the canonical book and checks the deployment before use", () => {
     const raw = fs.readFileSync(path.join(ROOT, "content/contracts/reference.md"), "utf8");
     expect(raw).not.toMatch(/under `aaStack`/);
     expect(raw).not.toMatch(/not yet published to npm|is not published to npm yet/);
-    expect(raw).toMatch(/no release of it carries the current network's book/i);
+    // Point at the chain book directly. A release of the npm package can
+    // predate the current deployment even when the chain ID is unchanged.
+    expect(raw).not.toContain("@citratelabs/chain-config");
+    expect(raw).toContain("https://raw.githubusercontent.com/CitrateNetwork/citrate-chain/main/contracts/addresses/40204.json");
+    expect(raw).toContain(".contracts.FederatedRoundLedger");
+    expect(raw).toContain("cast chain-id");
+    expect(raw).toContain("cast block 0");
+    expect(raw).toContain(".genesisHash");
+    expect(raw).toContain('cast code "$LEDGER"');
   });
 });
 

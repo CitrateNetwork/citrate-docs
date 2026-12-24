@@ -1,19 +1,28 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { AtlasHeader } from "@/components/atlas-header";
 import { Icon } from "@/components/icons";
 import { Terrain } from "@/components/terrain";
-import { getChainStatus } from "@/lib/chain-status";
+import { getChainStatus, testnetChainId } from "@/lib/chain-status";
 
 const paths = [
-  ["monitor","Set up Core","Install the desktop app, create your account and start a node.","/core/getting-started"],
+  ["monitor","Set up Core","Install the desktop app, sign in and choose what your agent can do.","/core/getting-started"],
   ["cpu","Run a model","Choose a model for your machine and start a local chat.","/core/models"],
   ["code","Build an app","Connect a TypeScript or Python client to the network.","/sdks/overview"],
-  ["layers","Operate a node","Check sync, manage connections and troubleshoot a node.","/core/run-a-node"],
+  ["layers","Run a node","Start your node in Core and check its peers and sync progress.","/core/run-a-node"],
 ] as const;
 
-export default async function Home() {
+async function TestnetHeight() {
   const status = await getChainStatus();
+  return <>
+    <i aria-hidden="true" className={status.live ? "live" : ""} />
+    Testnet <span> / </span> Chain {status.chainId} <span> / </span>
+    {status.live ? "Block " + status.height.toLocaleString("en-US") : "Height unavailable"}
+  </>;
+}
+
+export default function Home() {
   return <>
     <AtlasHeader/>
     <main className="atlas-home">
@@ -30,7 +39,12 @@ export default async function Home() {
         <Terrain/>
       </section>
       <div className="atlas-strip">
-        <a href="https://explorer.citrate.ai" rel="noreferrer" target="_blank"><i className={status.live?"live":""}/>Testnet <span> / </span> Chain {status.chainId}<span> / </span>{status.live?"Block "+status.height.toLocaleString("en-US"):"Height unavailable"} <Icon name="arrowUpRight" size={13}/></a>
+        <a href="https://explorer.citrate.ai" rel="noreferrer" target="_blank">
+          <Suspense fallback={<>Testnet <span> / </span> Chain {testnetChainId}</>}>
+            <TestnetHeight/>
+          </Suspense>
+          <Icon name="arrowUpRight" size={13}/>
+        </a>
         <Link href="/search"><Icon name="search"/>Search the Almanac<kbd>⌘ K</kbd></Link>
       </div>
       <section className="atlas-paths">
@@ -44,7 +58,7 @@ export default async function Home() {
       </section>
       <section className="atlas-index">
         <h2>Quick reference</h2>
-        {[["JSON-RPC methods","/chain/rpc"],["Identity & sign-in","/sdks/identity"],["Testnet reset","/start/testnet-reset"],["Interactive sandboxes","/sandboxes"]].map(([title,href])=><Link key={href} href={href}>{title}<Icon name="arrowRight"/></Link>)}
+        {[["JSON-RPC methods","/chain/rpc"],["Contract addresses","/chain/addresses"],["Identity & sign-in","/sdks/identity"],["Testnet reset","/start/testnet-reset"],["Interactive sandboxes","/sandboxes"]].map(([title,href])=><Link key={href} href={href}>{title}<Icon name="arrowRight"/></Link>)}
       </section>
     </main>
     <Footer/>

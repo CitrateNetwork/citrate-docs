@@ -26,16 +26,10 @@ You can build on the public testnet today. Mainnet is a planning target for the 
 - **Plan for a reset.** Save your source and deployment scripts. A fresh genesis starts a new history.
   Contracts, balances, and transaction history will not carry over. Read the [reset notice](/start/testnet-reset).
 
-## Milestones
+## Network milestones
 
-| Phase | Status | What you can verify |
+| Phase | Status | Details |
 |---|---|---|
-| Testnet, chain ID 40204 | Implemented | Check [network status](/chain/consensus#current-status) and [contract deployments](/chain/addresses). |
-| School pilots | Specified | The original plan targeted summer 2026. This page has no confirmed deployment results or revised pilot dates. |
-| Mainnet | Specified | Q2 2027 is a target. Check the release configuration and address book again before deploying. |
-
-## Source and verification
-
-The testnet configuration is in `citrate-chain` at `bcffc385`, in `node/config/tok1b.toml`.
-The [address book](/chain/addresses) records the network and the latest code checks. The other
-milestones reflect program plans. Status: **Implemented** for testnet, **Specified** for the plans.
+| Testnet, chain ID 40204 | Live | Check [network status](/chain/consensus#current-status) and [contract deployments](/chain/addresses). |
+| School pilots | Proposed | Proposed pilots would give participating schools access to local models and shared compute. |
+| Mainnet | Planned | Q2 2027 is a target. Check the release configuration and address book again before deploying. |

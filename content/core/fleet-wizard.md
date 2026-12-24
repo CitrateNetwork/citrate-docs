@@ -1,88 +1,49 @@
 ---
-title: Connect your machines (fleet wizard)
+title: Connect your machines
 codex_slug: /core/fleet-wizard
 tier: public
 source_kind: authored
-source: citrate-core/src-tauri/src/fleet*.rs, src/fleet, docs/FLEET_WIZARD_RUNBOOK.md
+source: citrate-core/src-tauri/src/fleet*.rs, src/fleet, docs/FLEET_WIZARD_RUNBOOK.md, src/net/LinkMachineSheet.tsx, src/net/ConnectChoice.tsx, src/surfaces/Cluster.tsx, src/surfaces/AddMachineSheet.tsx, src/surfaces/clusterBoard.ts
 surfaces: [CORE-cluster]
-audited_against_sha: 3ec260d9
-status: Implemented (pre-audit), arrives with Citrate Core 0.5.0; two-machine run on member hardware pending
+audited_against_sha: 61de002a
+status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-10-04T00:00:00Z
-branch: docs/066-core-features
-updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
+updated: 2026-12-23T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 12
 ---
 
-The fleet wizard connects the machines you own that run Citrate Core, so they know about each other
-and can work as one fleet. This page is for members with a second laptop, a desktop or a home server.
-The technical runbook is
-[FLEET_WIZARD_RUNBOOK.md](https://github.com/CitrateNetwork/citrate-core/blob/main/docs/FLEET_WIZARD_RUNBOOK.md)
-in the core repo.
+Open **Machines** in the sidebar or **Node › Machines**. Pair two computers you own or select a group to see which machines are connected to its cluster.
 
-## What it is
+## Pair a second computer
 
-The wizard lives on **Node › Machines** (the cluster view moved there from Groups in 0.6.0). It checks this machine, can look for your other
-machines on the local network if you allow it, pairs two machines with a one-time link or QR code,
-and helps with Tailscale when the machines cannot reach each other. When both machines are linked to
-you, the pairing also carries each machine's link code, so each one knows the other is yours.
+[Install Citrate Core](/core/install) on both computers. Keep both apps open and use a private channel to transfer the pairing link.
 
-## How to use it
+1. On the first computer, choose **Add a machine** and select the network both computers can use.
+2. Choose **Continue**. If Core cannot reach the network, connect to it and choose **Check again**.
+3. Choose **Make a pairing link**. The link works once and expires after ten minutes.
+4. On the second computer, open **Machines › Join with a link**. Scan the code or paste the link. Check the machine details, then choose **Pair with this machine**.
+5. Compare the six-digit codes on the two screens. If they differ, remove the unexpected machine and create a new link.
 
-1. On the machine that already runs Citrate Core, open **Node › Machines** and start the wizard. It shows
-   this machine's tier (from the same local check as onboarding) and a suggested role. Rename the
-   machine if you like; that name is what your other machines see.
-2. Optional: tick **Find machines** to look for other Citrate Core machines on this network. It is
-   off by default and turns itself off when the wizard closes.
-3. Choose **Create pairing link**. The wizard shows a `citrate://pair` link and the same link as a
-   QR code. It works once and expires after 10 minutes.
-4. On the new machine, install Citrate Core if needed (the pair step shows the download link and a
-   QR code for it). Paste the pairing link, choose **Check link**, then **Pair with this machine**.
-   Opening the link from the system also works; nothing pairs until you press **Pair**.
-5. If the machines cannot reach each other, the wizard reads Tailscale's status and tells you what
-   to do next.
-6. **Your machines** lists this machine, the ones you paired and the ones seen on the network, each
-   with tier and role.
+### Choose a network
 
-## Reference
-
-| Property | Value |
+| Choice | When to use it |
 |---|---|
-| Pairing link lifetime | 10 minutes (a default pending owner sign-off) |
-| Uses per link | one; a second use is refused as "already used" |
-| Open links per machine | at most 8 |
-| What discovery shares | a random per-run id, the machine name you typed, tier and role; never an account address or the computer's name |
-| Roles | T0 light, T1 worker, T2 heavy (defaults pending owner sign-off) |
-| Tailscale | read only: the wizard runs `tailscale status` and never signs you in or changes its settings |
+| **Use your own Tailscale** | Both computers belong to your Tailscale network. They can be in different locations. |
+| **Cloudflare WARP** | Both computers belong to the same Cloudflare Zero Trust organization and it allows device-to-device traffic. |
+| **Same local network** | Both computers are on a home or office network that lets devices reach one another. Guest Wi-Fi often isolates devices. |
 
-## Design rationale
+**Check again** reads the network settings. Sign in to Tailscale or configure WARP in the corresponding app.
 
-A pairing link is signed with a key that exists only in memory while the app runs. It is never the
-key for your account and can sign nothing but pairing links, so pairing two machines cannot move
-value. A short lifetime and a single use mean a link that leaks in a chat or a screenshot is soon
-worthless. Discovery is opt-in and forgets your choice on restart, because announcing yourself on a
-shared network should be a decision you make each time.
+## Check a group cluster
 
-## Failure modes
+Choose a **Group** and select **Join cluster** to connect this computer. Find **This machine** in the device list, then select another machine to inspect its connection and reported capacity. An unknown reading means the machine has not supplied a value.
 
-- **macOS asks to accept incoming connections** when you create a link. Allow it, or pairing over
-  the local network cannot reach this machine.
-- **No other machines answered.** The other machine needs discovery on too, and some guest or office
-  networks block it. Pairing by link does not need discovery.
-- **The other machine could not be reached.** Check the firewall, or turn on Tailscale on both
-  machines with the same account and create a new link.
-- **"Already used" or "expired".** Create a new link on the first machine.
-- **A machine that belongs to someone else.** If the pairing carries another member's link code,
-  the machine is reported and not added as yours.
+Use **Leave cluster** to disconnect from that cluster. You can still open [group chat](/core/groups).
 
-## Access and canon
+## If the connection fails
 
-The roster of your machines is a file in the app data folder on each machine. Nothing about the
-fleet is published to the network by the wizard.
-
-## Source and verification
-
-Source: `citrate-core/src-tauri/src/fleet.rs`, `fleet_pairing.rs`, `fleet_mdns.rs`,
-`fleet_tailscale.rs`, and `src/fleet/`. Audited against core `81ef7a0`. Status: **Implemented**,
-pre-audit. Device links are **Verified** as a TLA+ model (`DeviceLink.tla` in `citrate-cluster`)
-checked with TLC at small bounds. A recorded two-machine run on member hardware is still pending.
+- Choose **Retry groups** if the group list could not load. Confirm that you joined the group with the account you are using.
+- Use **Check the firewall** to inspect local connectivity. Core leaves the firewall rules as they are.
+- For an expired or used link, make a fresh one on the first computer. Keep that computer awake until pairing finishes.

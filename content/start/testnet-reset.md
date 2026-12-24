@@ -1,5 +1,5 @@
 ---
-title: Notice for developers, the testnet will reset
+title: Testnet reset
 codex_slug: /start/testnet-reset
 tier: public
 org_scope: ~
@@ -9,7 +9,7 @@ surfaces: [START-testnet-reset]
 audited_against_sha: ~
 status: Implemented
 created: 2026-11-07T17:30:00Z
-updated: 2026-12-22T00:00:00Z
+updated: 2026-12-23T00:00:00Z
 branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 1
@@ -29,13 +29,11 @@ Older testnets also used 40204. A matching chain ID alone cannot tell you which 
 
 ## Test SALT
 
-[Citrate Core 0.6.6](/core/releases) reports that the faucet is off during the network soak.
-The earlier [faucet](https://faucet.citrate.ai) allowance of 10 test SALT per address every 24 hours
-applied while it was open. You can still [read the network](/chain/tutorials/call-citrate-rpc) without
-test SALT.
+The [faucet](https://faucet.citrate.ai) is closed during the network soak. Its
+10 test SALT daily allowance is paused. You can [read the network](/chain/tutorials/call-citrate-rpc)
+without a balance.
 
-## When it happens
+## Reset announcements
 
-We will post the reset date on this page and on https://x.com/citratenetwork before it
-happens. Questions or problems from your hands-on testing are welcome at
-https://github.com/CitrateNetwork.
+Follow [Citrate on X](https://x.com/citratenetwork) for the reset date.
+Report issues in the relevant [GitHub repository](https://github.com/CitrateNetwork).
