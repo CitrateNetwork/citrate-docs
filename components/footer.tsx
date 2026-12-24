@@ -14,6 +14,7 @@ const NETWORK = [
 ];
 
 const EXPLORE = [
+  { label: "Ecosystem map", href: "/ecosystem" },
   { label: "What Citrate is", href: "/start/what-is-citrate" },
   { label: "Roadmap", href: "/start/roadmap" },
   { label: "JSON-RPC reference", href: "/chain/rpc" },

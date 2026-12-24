@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { docRouteExists } from "@/lib/content/doc-route";
+import { CONTENT_DOCS } from "@/content/_generated/content";
 import { DOCS } from "@/prototype/fixtures";
 import { MERGED_NAV } from "@/lib/codex-nav";
 import { flattenNav } from "@/lib/nav-util";
@@ -38,13 +39,21 @@ describe("internal links in content/ resolve", () => {
   // Slugs from the sources' own frontmatter, so a page added on this branch counts before the
   // generated index is rebuilt.
   const files = markdown("content");
-  const slugs = new Set<string>(["/", "/cookies", "/search", "/settings", "/sandboxes", "/admin"]);
+  const slugs = new Set<string>(["/", "/ecosystem", "/cookies", "/search", "/settings", "/sandboxes", "/admin"]);
   for (const f of files) {
     const m = /^codex_slug:\s*(\S+)/m.exec(readFileSync(f, "utf8"));
     if (m) slugs.add(m[1]);
   }
   for (const k of Object.keys(DOCS)) slugs.add(k);
   for (const n of flattenNav(MERGED_NAV)) if (n.slug) slugs.add(n.slug);
+
+  it("ships the nested tutorials and keeps editorial screenshot requests out of guides", () => {
+    expect(CONTENT_DOCS["/core/getting-started"].body).toContain("After onboarding");
+    expect(Object.keys(CONTENT_DOCS).some(key => key.startsWith("/start/tutorials/"))).toBe(true);
+    for (const page of Object.values(CONTENT_DOCS)) {
+      expect(page.body ?? "", page.slug).not.toMatch(/Screenshot pending|SHOTS lane/);
+    }
+  });
 
   const resolves = (target: string) =>
     slugs.has(target) || target.startsWith("/sandboxes/") || target.startsWith("/admin/") || existsSync(join("public", target));

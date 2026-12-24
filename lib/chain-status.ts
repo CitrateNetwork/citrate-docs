@@ -1,30 +1,34 @@
 import "server-only";
 import { rpcCall } from "@/lib/sandbox/rpc";
-import { CHAIN_STATUS } from "@/prototype/fixtures";
-import type { ChainStatus } from "@/prototype/fixtures/types";
+import networks from "@/content/chain/networks.json";
 
-/**
- * Live chain status for chain 40204, read at request time from the same
- * read-only RPC the sandboxes use (`CITRATE_RPC_URL`). The static
- * `CHAIN_STATUS` fixture is the fail-closed fallback so a page always renders
- * even if the endpoint is slow or down. Callers set their own `revalidate` so
- * this is cached rather than hit on every request.
- *
- * `live` is true only when the height came from the chain; false means the
- * fixture was used (and `up` is set to false so callers can show a degraded
- * state).
- */
-export async function getChainStatus(): Promise<ChainStatus & { live: boolean }> {
+export const testnetChainId = networks.chainId;
+const genesis = networks.networks.find((network) => network.id === networks.current)?.genesisHash;
+const unavailable = { live: false, chainId: testnetChainId } as const;
+
+// The testnet keeps its chain ID across resets. Only show a height for the
+// deployment in the address book, even if the configured endpoint changes.
+export async function getChainStatus() {
+  if (!genesis) return unavailable;
   try {
-    const out = await rpcCall("eth_blockNumber", []);
-    if (out.ok && typeof out.result === "string") {
-      const height = parseInt(out.result, 16);
-      if (Number.isFinite(height) && height >= 0) {
-        return { ...CHAIN_STATUS, height, blueScore: height, up: true, live: true };
-      }
-    }
+    const [chain, first, head] = await Promise.all([
+      rpcCall("eth_chainId"),
+      rpcCall("eth_getBlockByNumber", ["0x0", false]),
+      rpcCall("eth_blockNumber"),
+    ]);
+    if (!chain.ok || !first.ok || !head.ok) return unavailable;
+    if (typeof chain.result !== "string" || chain.result.toLowerCase() !== "0x" + testnetChainId.toString(16))
+      return unavailable;
+    const block = first.result;
+    if (!block || typeof block !== "object" || !("hash" in block) ||
+        typeof block.hash !== "string" || block.hash.toLowerCase() !== genesis.toLowerCase())
+      return unavailable;
+    if (typeof head.result !== "string" || !/^0x(?:0|[1-9a-f][0-9a-f]*)$/i.test(head.result))
+      return unavailable;
+    const height = Number(head.result);
+    if (!Number.isSafeInteger(height)) return unavailable;
+    return { live: true, chainId: testnetChainId, height } as const;
   } catch {
-    /* fall through to the fixture */
+    return unavailable;
   }
-  return { ...CHAIN_STATUS, up: false, live: false };
 }

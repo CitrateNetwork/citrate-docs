@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
+    "@vercel/blob": "3.0.1",
     "ai": "^6.0.193",
     "citrate-book-r1006": "npm:@citratelabs/chain-config@0.2.0",
     "citrate-book-r1007": "npm:@citratelabs/chain-config@0.3.0",

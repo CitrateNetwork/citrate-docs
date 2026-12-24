@@ -17,7 +17,11 @@ function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
     <button
-      onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1200); }}
+      aria-label={done ? "Copied" : "Copy code"}
+      onClick={async () => {
+        try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1200); }
+        catch { setDone(false); }
+      }}
       title="Copy"
       style={{
         position: "absolute", top: 6, right: 6, padding: 4, borderRadius: 6,
@@ -89,6 +93,10 @@ export function Markdown({ source }: { source: string }) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeSlug]}
         components={{
+          // Markdown wraps a standalone image in a paragraph. A nested
+          // figure would make the browser close that paragraph before hydration.
+          p: ({node,children}) => node?.children.some(c=>c.type==="element" && c.tagName==="img")
+            ? <div>{children}</div> : <p>{children}</p>,
           pre: ({ children }) => <>{children}</>,
           code({ className, children }) {
             const m = /language-(\w+)/.exec(className || "");

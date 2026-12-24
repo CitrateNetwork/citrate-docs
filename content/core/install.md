@@ -4,134 +4,75 @@ codex_slug: /core/install
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core docs/releases/v0.6.2.md to v0.6.6.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json; the signed update feed (downloads/updater/latest.json, 0.6.6); citrate-landing src/lib/download.ts
+source: citrate-core docs/releases/v0.6.8.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json
 surfaces: [CORE-install]
-audited_against_sha: 3ec260d9
-status: Implemented (pre-audit). Citrate Core 0.6.6 is the current release (published 2026-12-22)
+audited_against_sha: 61de002a
+status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-18T00:00:00Z
-branch: docs/066-core-features
-updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
+updated: 2026-12-23T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.2
 ---
 
-This page installs Citrate Core 0.6.6 on your computer. It is for anyone setting up the app for the
-first time, on a Mac, a Linux desktop, or a Windows PC. If you already have Citrate Core, you do not
-need this page: the app updates itself, see [updates](/core/updates).
+Get Citrate Core from the [official download page](https://www.citrate.ai/download). If you have a personal invitation, open the download link in your email. For an existing installation, follow [Update Citrate Core](/core/updates).
 
 ## What you need
 
-Citrate Core is one desktop app that runs a full Citrate Network node, a local model, and your agent on
-your own hardware. It is alpha software on the testnet, chain id 40204, where on-chain data can be reset
-before mainnet.
-
-| Platform | Build | Notes |
+| Computer | Download | Requirements |
 |---|---|---|
-| macOS | Apple Silicon (M1 or later), `.dmg` | No Intel build in this release |
-| Linux x86-64 | AppImage or `.deb` | Built on Ubuntu 22.04 (glibc 2.35); needs glibc 2.35 or later |
-| Linux ARM64 | AppImage or `.deb` | Needs glibc 2.39 or later (Ubuntu 24.04 or later, Debian 13 or later), for example a DGX Spark |
-| Windows | x64 installer, `.exe` | Windows 11, or Windows 10 version 1803 or later. Not for Windows 10 on ARM; Windows 11 on ARM is untested |
+| Mac | `.dmg` | Apple Silicon (M1 or later) |
+| Linux x86-64 | AppImage or `.deb` | glibc 2.35 or later, such as Ubuntu 22.04 |
+| Linux ARM64 | AppImage or `.deb` | glibc 2.39 or later, such as Ubuntu 24.04 |
+| Windows x64 | `.exe` | Windows 11 or Windows 10 version 1803 or later |
 
-The installer is a download of roughly 540 to 880 MB depending on the platform (measured on 0.6.2: Windows
-about 540 MB, macOS about 790 MB, Linux 820 to 880 MB). On first run the app
-fetches a local model of about 4.6 GB from Citrate's own mirror, so plan for a few gigabytes more of
-free disk, and more as the ledger grows. A first sync of the node takes several hours.
-
-Downloads come from [citrate.ai/download](https://www.citrate.ai/download). Access is by invitation
-during the cohort: an invited member receives a personal download link by email.
+Leave room for the node's growing ledger. If you choose the local model during setup, allow about 4.6 GB more. Your first sync can take several hours.
 
 ## macOS
 
-1. Download `Citrate-Core-macos-arm64.dmg`.
-2. Open the disk image and drag **Citrate Core** to **Applications**.
-3. Eject the disk image, then open Citrate Core from **Applications**. Do not run the app from inside
-   the mounted disk image; an update cannot replace an app that runs from there.
-
-The macOS app is signed with Citrate's Developer ID and notarized by Apple, with the notarization ticket
-stapled to the app and the disk image, so Gatekeeper opens it without a warning.
-
-> **Screenshot pending.** Slot for the macOS first launch (`/core/install-macos-first-launch.png`). The
-> SHOTS lane lists finished images in its report; this slot stays text until one is ready.
+1. Open `Citrate-Core-macos-arm64.dmg`.
+2. Drag **Citrate Core** to **Applications** and wait for the copy to finish.
+3. Eject the disk image. Open **Citrate Core** from **Applications** so the updater can replace it when needed.
 
 ## Linux
 
-Pick the build for your processor. Run `uname -m` in a terminal: `x86_64` means the x86-64 build,
-`aarch64` means the ARM64 build. A browser often reports x86-64 even on an ARM64 machine, so check
-before you download.
+Run `uname -m` to check the processor. Choose `x86_64` for x86-64 or `aarch64` for ARM64. Run `ldd --version` to check glibc. Core uses your desktop's Secret Service keyring, such as GNOME Keyring or KWallet. Make sure the keyring is running and unlocked.
 
-**AppImage** (any distribution with a recent enough glibc):
+In a terminal, open the folder that contains the download. The examples below use `x86_64`. On ARM64, substitute `aarch64`.
 
-1. Download `Citrate-Core-linux-x86_64.AppImage` or the ARM64 AppImage.
-2. Allow it to run: right-click it, **Properties**, **Allow executing file as program**, or run
-   `chmod +x` on the file.
-3. Open it.
+### AppImage
 
-**.deb** (Debian, Ubuntu, and DGX OS):
+Give the file permission to run, then open it.
 
-1. Download the `.deb` for your processor.
-2. Install it with your package manager, for example `sudo apt install ./<file>.deb`. The package
-   depends on `libayatana-appindicator3-1` for the tray icon; apt installs it for you.
-3. Open **Citrate Core** from your applications menu.
+```sh
+chmod +x ./Citrate-Core-linux-x86_64.AppImage
+./Citrate-Core-linux-x86_64.AppImage
+```
 
-Citrate Core keeps its keys in your desktop keyring. Your desktop needs a running Secret Service keyring,
-such as GNOME Keyring or KWallet. Without one the app cannot seal your keys.
+### Debian or Ubuntu package
 
-Since 0.6.2, Codex starts in the AppImage. In 0.6.1 it crashed at start in the AppImage; the `.deb` and
-macOS builds were not affected.
+Install the package and its dependencies, then open **Citrate Core** from the applications menu.
+
+```sh
+sudo apt install ./Citrate-Core-linux-x86_64.deb
+```
 
 ## Windows
 
-1. Download `Citrate-Core-windows-x86_64-setup.exe`. If your browser says it is not commonly
-   downloaded, choose **Keep**.
-2. Open it. Windows shows **Windows protected your PC** because this early build is not code signed
-   yet. Choose **More info**, check that the file name is `Citrate-Core-windows-x86_64-setup.exe`,
-   then **Run anyway**.
-3. The installer installs for your account only and asks for no administrator password. If WebView2 is
-   missing it downloads it, so stay online.
-4. On first open, Windows Defender Firewall may ask twice: for `citrate.exe` (the node) and `ipfs.exe`
-   (file sharing). Allow them on private networks. If you cannot, choose **Cancel**: the app still
-   connects out and syncs.
+The Windows installer is unsigned. **Verify the file before opening it.**
 
-The program lives in `%LOCALAPPDATA%\Citrate Core` and your data in `%APPDATA%\ai.citrate.core`.
-Uninstalling keeps your data.
+1. Download `Citrate-Core-windows-x86_64-setup.exe`. Open the [official SHA-256 checksum for Citrate Core 0.6.8 on Windows x64](https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt).
+2. Open PowerShell in the folder containing the installer and run the command below.
+3. Compare the entire **Hash** value to the SHA-256 for that release's Windows installer. **Stop if the values differ or the matching checksum is unavailable.**
 
-What the Windows build does not have in this release:
+```powershell
+Get-FileHash -Algorithm SHA256 .\Citrate-Core-windows-x86_64-setup.exe
+```
 
-- The coding agents, Codex and goose, are not in the Windows build. Hermes is.
-- The installer is not code signed, as above.
-- Setup does not grant the `Citrate Workspace` folder by itself, so Auto for safe actions needs a folder
-  granted for writing first (Settings › Agent › 2 · Details › Terminal & folders).
-- Web search needs your own SearXNG for now; Core sets it up by itself only on macOS and Linux.
+After the checksum matches, open the installer. It installs for your Windows account. Stay online so it can download WebView2 if needed.
 
-What works on Windows since 0.6.3 and 0.6.4: local AI models load and answer (the 0.6.2 local model server
-closed while loading), Core no longer opens console windows, and updating while a local model is loaded no
-longer stalls the installer.
-
-The update feed lists a Windows entry since 0.6.1, so the app offers updates on Windows. citrate-core's
-continuous integration has a Windows update-in-place job (#1894, #1933); a member's installed update from
-one version to the next is not recorded here as proven. If an update does not complete, download the current
-installer and run it; your data folder is kept.
+Windows Firewall may ask about `citrate.exe` for the node and `ipfs.exe` for file sharing. Allow incoming connections only on private networks you trust. If you decline, the node can still make outgoing connections and sync.
 
 ## After you install
 
-Open the app and follow [getting started](/core/getting-started). It signs you in, creates your keys on
-the device, and starts your node. Back up your recovery phrase when the app offers it; no one can restore
-it for you.
-
-## Failure modes
-
-- **The wrong Linux build.** An x86-64 build will not start on ARM64, and the reverse. Check
-  `uname -m` and download again.
-- **An ARM64 Linux system with an older glibc.** The ARM64 build needs glibc 2.39. On Ubuntu 22.04 it
-  will not start; use Ubuntu 24.04 or later.
-- **No keyring on Linux.** Without a Secret Service keyring the app refuses to store keys rather than
-  writing them in the clear. Start GNOME Keyring or KWallet, then open the app again.
-- **A blank window on Linux.** See [troubleshooting](/core/troubleshooting).
-
-## Source and verification
-
-Platform list: the 0.6.6 signed update feed carries `darwin-aarch64`, `linux-x86_64`,
-`linux-x86_64-deb`, `linux-aarch64`, `linux-aarch64-deb`, and `windows-x86_64`. Linux glibc floors:
-citrate-core `docs/RELEASE_LINUX.md`. Windows install steps: the owner-approved text on the download
-page. Checked against citrate-core `3ec260d9` (0.6.6). Status: **Implemented**, pre-audit. The Windows update
-path is implemented and covered by a CI job, not recorded as proven on a member's installed machine.
+Open Core and [sign in with your Citrate identity](/core/getting-started). You can choose an agent and join a group while the node syncs.

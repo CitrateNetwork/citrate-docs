@@ -10,52 +10,31 @@ audited_against_sha: ~
 status: Implemented
 created: 2026-07-28T00:00:00Z
 author: Citrate team
+branch: codex/ecosystem-almanac
+updated: 2026-12-22T00:00:00Z
 ---
 
-Citrate is open-core, and the code is public today at
-[github.com/CitrateNetwork](https://github.com/CitrateNetwork). The chain and its application layer are
-already open - you can read the source, build against it, and reproduce the results now, ahead of the Q2
-2027 mainnet. There is no waiting list and no gate on reading the code.
+Use the [ecosystem map](/ecosystem) to find public applications, SDKs and infrastructure.
+Open a project to follow its connections, read a guide or inspect the source on
+[GitHub](https://github.com/CitrateNetwork). The map checks visibility when you load or refresh it.
 
-## How the licensing works
+## Before you build
 
-The repositories ship under a two-tier open-core model, with **Citrate Inc.** as the licensor:
-
-- **Infrastructure is Apache-2.0** - permissively licensed, use it however you like. This is the chain, the
-  federated-types crate, the node agent, the bundler, NAT, the cooperative contracts, the agent runtime,
-  the JavaScript / Python / marketplace SDKs, the docs, and the explorer.
-- **The application layer is BUSL-1.1** - source-available today (you can read, build, and self-host it for
-  non-production use), and it converts to Apache-2.0 on its Change Date. This is the inference gateway, the
-  compute pool, the cluster, Citrate Core, Comms, Quorum, Identity, Memories, Citrate Native, the
-  air-gapped agent, and Studio.
-
-Publishing the source in the open is the stronger position - for the network and for the people who build
-on it - than holding it back. The design is public, the audits land against public code, and the
-BUSL Change Date puts the whole application layer on a path to fully permissive licensing.
+Check the license in the specific repository and revision you plan to use. Citrate projects
+use different licenses, including Apache-2.0 and BUSL-1.1. Public visibility alone does not
+tell you which uses the license permits.
 
 ## What is public
 
-Everything that ships is public at [github.com/CitrateNetwork](https://github.com/CitrateNetwork). A few
-starting points:
-
-- **NAT** is the model architecture. Memory-safe Rust, formally specified, Apache-2.0. Read the source and
-  reproduce the results.
-- **American Learning Federation (ALF)** is the cooperative that trains NAT through federated learning.
-- **agentile-skills** is the engineering methodology, installable by anyone.
-- **The chain, SDKs, and explorer** are Apache-2.0; **Core, the gateway, and the rest of the app layer**
-  are BUSL-1.1 and source-available.
+- [Citrate Core](https://github.com/CitrateNetwork/citrate-core) is the desktop application.
+- [Citrate Chain](https://github.com/CitrateNetwork/citrate-chain) contains the node and contracts.
+- [NAT](https://github.com/CitrateNetwork/nat) contains model and training code.
+- [The SDK guides](/sdks/overview) explain how to connect a client.
 
 ## What stays private
 
-A small set of repositories are deliberately closed, and none of them are the network itself:
+Internal planning, customer work and security reviews have separate access controls.
+The team workspace requires a verified organization email. Access to source repositories
+and project boards is still controlled by GitHub.
 
-- **Client and enterprise repositories** - per-customer and on-premise (Citrate Ground / Homestead) work,
-  closed for the customers' sake, not ours.
-- **Security and internal repositories** - the security program's private tracker (its history carries
-  material that must not be public) and internal federation tooling.
-
-If you are building on Citrate, start with the public repositories - you do not need to request access to
-read or build the code.
-
-- Contact: [citrate.ai/contact](https://citrate.ai/contact), or email `hello@citrate.ai`.
-- Already building: the chain, SDKs, NAT, and ALF are public now. Start there.
+For help, [contact Citrate](https://citrate.ai/contact).

@@ -4,117 +4,75 @@ codex_slug: /chain/genesis
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-chain/node/config/, citrate-chain/node/src/genesis.rs
+source: citrate-chain/node/config/, citrate-chain/node/src/genesis.rs, citrate-chain/core/consensus/src/tok1b_cut.rs
 surfaces: [CHAIN-genesis]
-audited_against_sha: e68af83
+audited_against_sha: bcffc385
 status: Implemented
 created: 2026-06-17T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
-These are the chain identity and genesis parameters you need to point an account or a node at the Citrate
-Network and to reason about how the network agrees on its first block. It is for builders connecting to the
-network and operators bringing up a node.
+Before you use a contract address, check two things about your node. The chain ID tells you
+which configuration family it uses. The hash of the first block, called the genesis block,
+identifies the particular network. Several Citrate testnets have shared chain ID 40204.
 
-## What it is
+## Check your connection
 
-The Citrate Network ships several configurations that share one chain id and one set of consensus constants
-but differ in block cadence and committee sizing. The active public network is the testnet, on chain id
-40204. A mainnet configuration exists in the tree on chain id 1, but it is pre-launch and not yet live; its
-bootstrap-node list is still a placeholder to be filled before launch. Use 40204 today.
+You need `curl` and `jq`. Start with the public RPC endpoint or set `RPC` to your local node.
 
-The chain id is permanent. It is the number an account and a node check to confirm they are talking to
-Citrate and not some other network, and we do not plan to change it. Over JSON-RPC, `eth_chainId` returns
-`0x9d0c` on testnet, which is 40204 in hex.
+```bash
+RPC=https://rpc.citrate.ai
+curl -fsS "$RPC" -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' | jq -er '.result'
+curl -fsS "$RPC" -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"eth_getBlockByNumber","params":["0x0",false]}' | jq -er '.result.hash'
+```
 
-Genesis is deterministic. The same configuration produces the same state root and the same first-block hash
-on every node, which is what lets independently started nodes agree on block 0 without coordinating. That
-property is built from a single shared path (`core/economics/src/genesis.rs`, called by
-`node/src/genesis.rs`) rather than reconstructed separately in each binary.
+1. For the public testnet, the first result should be `0x9d0c`, which is 40204 in hexadecimal.
+2. Compare the second result with block 0 in the [current address book](/chain/addresses).
+   If there is no answer or the hash differs, stop before using an address. Check the endpoint,
+   the node's network profile, and the [reset notice](/start/testnet-reset).
+3. For the current network, check that the contract has code at the address you plan to use.
+   The address book includes a read-only command to repeat that check.
 
-## How to use it
+## Network configurations
 
-1. **Connect an account.** Point it at the testnet using chain id 40204 and the currency SALT at 18
-   decimals. Fetch the current public endpoint from the testnet docs rather than copying an address out of a
-   config file, since operational endpoints change.
-2. **Confirm you reached Citrate.** Ask the node for its chain id; a correct testnet node answers `0x9d0c`.
+The files below live in `citrate-chain/node/config/`. The time column gives the configured
+`block_time` in seconds. For measured cadence and confirmation behavior, see
+[consensus status](/chain/consensus#current-status).
 
-   ```bash
-   curl -s http://127.0.0.1:8545 -H 'content-type: application/json' \
-     -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
-   # {"jsonrpc":"2.0","id":1,"result":"0x9d0c"}   # 0x9d0c is 40204
-   ```
+| Configuration | Chain ID | Time | Purpose |
+|---|---|---|---|
+| `tok1b.toml` | 40204 | 1 s | Current testnet template with the tok1b genesis hash |
+| `testnet.toml` | 40204 | 1 s | Legacy helper with an empty genesis hash |
+| `team-testnet.toml` | 40204 | 2 s | Team test network |
+| `devnet.toml` | 1337 | 2 s | Local development |
+| `mainnet.toml` | 40204 | 5 s | Pre-launch template with no bootstrap nodes |
 
-3. **Bring up a node on a network.** Select the matching configuration. The testnet config carries chain id
-   40204, one-second blocks, and strict VRF.
+For a desktop node, follow [run a node in Core](/core/run-a-node). If you operate a node directly,
+start from the configuration for your specific network. Review the data directory, listening
+addresses, and peer settings before starting it. Keep each network's data in its own directory.
 
-   ```bash
-   citrate-node --config node/config/testnet.toml
-   ```
+## What genesis fixes
 
-## Reference
+Nodes using the same genesis inputs must agree on the state and hash of block 0. A
+[testnet reset](/start/testnet-reset) changes those inputs and starts a new history. The tok1b
+profile uses its own ceremony timestamp. The default January 1 timestamp in the generic
+genesis builder belongs to a different configuration.
 
-Chain id by configuration, verified in `node/config/*.toml`:
-
-| Network | Chain id | Status |
+| tok1b block 0 | Value | Source |
 |---|---|---|
-| Testnet (`node/config/testnet.toml`) | 40204 | active public network |
-| Team testnet (`node/config/team-testnet.toml`) | 40204 | internal |
-| Devnet (`node/config/devnet.toml`) | 40204 | local development |
-| Mainnet (`node/config/mainnet.toml`) | 1 | pre-launch, not yet live |
+| Timestamp | 2026-12-11T16:42:17Z | `core/consensus/src/tok1b_cut.rs` |
+| Initial base fee per gas | 1 Gwei | `core/economics/src/genesis.rs` |
+| Gas limit | 30,000,000 | `core/economics/src/genesis.rs` |
 
-Block cadence by configuration, verified in the same files. Consensus constants such as GhostDAG `k = 18`
-are shared across networks; see [Citrate Network consensus](/chain/consensus).
-
-| Network | `block_time` |
-|---|---|
-| Testnet | 1 s configured (about 2 s measured) |
-| Team testnet | 2 s |
-| Devnet | 2 s |
-| Mainnet (pre-launch) | 5 s |
-
-Genesis block, built deterministically from the shared genesis path
-(`core/economics/src/genesis.rs`):
-
-| Field | Value | Source |
-|---|---|---|
-| Canonical timestamp | 2026-01-01T00:00:00Z | `node/src/genesis.rs` (`CANONICAL_GENESIS_TIMESTAMP`) |
-| Base fee per gas | 1 Gwei (1e9 wei) | `core/economics/src/genesis.rs` (`base_fee_per_gas`) |
-| Gas limit | 30,000,000 | `core/economics/src/genesis.rs` (`gas_limit`) |
-
-Genesis allocations and launch supply remain [to be determined before launch](/chain/economics). No private keys or mnemonics appear in any
-configuration in the repository, and we do not enumerate specific genesis account addresses in public docs.
-
-## Design rationale
-
-A permanent chain id and a single shared genesis path exist for the same reason: agreement should not depend
-on operators coordinating by hand. If every node derives block 0 from the same code and the same config, two
-nodes started a continent apart still land on the same first-block hash, and a misconfigured node fails
-visibly rather than quietly forking. The cost is that genesis is rigid; changing it is a deliberate,
-network-wide event, not a per-node setting. For a network meant to outlast any single operator, that
-rigidity is the point.
-
-## Failure modes
-
-The deterministic-genesis property is the load-bearing invariant: a node that computes a different state
-root from a different config will not agree on block 0, which surfaces the misconfiguration immediately
-rather than letting it linger as a silent fork. The mainnet configuration is pre-launch; its bootstrap list
-is an empty placeholder, so a node pointed at mainnet today has nothing to connect to. Stay on 40204 until
-mainnet is announced on the [roadmap](/start/roadmap).
-
-## Access and canon
-
-Public. Chain id, block cadence, consensus constants, and genesis block parameters are exactly what a
-builder or operator needs to connect and reason about the network. No genesis private keys or mnemonics
-exist in the repository; the code carries only public addresses, and we do not enumerate genesis account
-addresses or paste live bootstrap addresses here, fetch operational endpoints from the testnet docs.
+[Launch terms](/chain/economics) remain open. Testnet configuration values may change.
 
 ## Source and verification
 
-- Source: `citrate-chain/node/config/*.toml`, `citrate-chain/node/src/genesis.rs`,
-  `citrate-chain/core/economics/src/genesis.rs`.
-- Chain id 40204 confirmed in `node/config/testnet.toml`; mainnet chain id 1 in `node/config/mainnet.toml`;
-  `eth_chainId` returns `0x9d0c` (`core/api/src/eth_rpc.rs`, `cli/src/commands/advanced.rs`).
-- Audited against SHA: `9d5959e`.
-- Status: Implemented, testnet 40204 is the active public network; mainnet is Specified but pre-launch (the
-  config exists, the network is not yet live). The path to mainnet is on the [roadmap](/start/roadmap).
+Checked against `citrate-chain` at `bcffc385`. The profile selection lives in `node/src/genesis.rs`.
+The shared builder is `create_canonical_genesis_block` in `core/economics/src/genesis.rs`.
+The [address book](/chain/addresses) records the pinned network hash and contract checks.
+Status: **Implemented** for testnet. Mainnet is **Specified** on the [roadmap](/start/roadmap).

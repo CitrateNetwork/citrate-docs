@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { Doc, filterNav, mockApi } from "@/prototype/fixtures";
 import { CONTENT_DOCS } from "@/content/_generated/content";
@@ -10,7 +11,6 @@ import { TierChip } from "./tier-chip";
 import { GateCard } from "./gate-card";
 import { DisclosureModal } from "./disclosure-modal";
 import { Icon } from "./icons";
-import { findNavBySlug } from "@/lib/nav-util";
 import { cn } from "@/lib/cn";
 import { FreshnessBadge } from "./freshness-badge";
 import { TestnetResetNotice } from "./testnet-reset-notice";
@@ -44,7 +44,7 @@ export function DocView({ slug }: { slug: string }) {
           <div className="mb-2 text-[var(--color-muted)]"><Icon name="clock" size={24} /></div>
           <h1 className="font-display mb-1 text-xl font-semibold">{res.title}</h1>
           <p className="text-sm text-[var(--color-muted)]">
-            Held until <strong>{fmt(res.until)}</strong>. Embargoed content is withheld until its release date.
+            Available on <strong>{fmt(res.until)}</strong>.
           </p>
         </Card>
       </Shell>
@@ -58,7 +58,7 @@ export function DocView({ slug }: { slug: string }) {
         <Card>
           <div className="mb-2 text-[var(--color-amber)]"><Icon name="lock" size={24} /></div>
           <h1 className="font-display mb-1 text-xl font-semibold">{res.doc.title}</h1>
-          <p className="text-sm text-[var(--color-muted)]">A disclosure must be acknowledged before this document renders.</p>
+          <p className="text-sm text-[var(--color-muted)]">Review and acknowledge the disclosure to open this document.</p>
         </Card>
         {disclosure && (
           <DisclosureModal
@@ -74,89 +74,117 @@ export function DocView({ slug }: { slug: string }) {
     );
   }
 
-  if (res.kind === "not_found") {
-    const node = findNavBySlug(nav, slug);
-    if (node) {
-      // Visible in the nav but not yet authored — honest prototype stub (real content lands in S6).
-      return (
-        <Shell>
-          <header className="mb-6 flex items-center gap-2">
-            <h1 className="font-display text-2xl font-bold">{node.title}</h1>
-            <TierChip tier={node.tier} />
-          </header>
-          <div className="rounded-2xl border border-dashed bg-[var(--color-panel)] p-6 text-sm text-[var(--color-muted)]">
-            <p className="mb-2">
-              <strong>Section overview & tutorial — authored in S6.</strong>
-            </p>
-            <p>
-              This node is wired into the IA and resolves through the access chokepoint; its{" "}
-              <code>authored</code>/<code>transcluded</code> body is filled during DOCS-CODEX-S6
-              (see <code>PLANSET/05_SPRINTS_AND_WPS.md</code>). The prototype renders it as a labeled stub
-              rather than a fake page (Rule 1).
-            </p>
-          </div>
-        </Shell>
-      );
-    }
-    return (
-      <Shell>
-        <Card>
-          <div className="mb-2 text-2xl">404</div>
-          <h1 className="font-display mb-1 text-xl font-semibold">Not found</h1>
-          <p className="text-sm text-[var(--color-muted)]">
-            No document at <code>{slug}</code> for your access. (Confidential content returns 404 to the
-            unentitled — existence is never revealed.)
-          </p>
-        </Card>
-      </Shell>
-    );
-  }
+  // Give unknown and hidden pages the same recovery paths, without echoing the request.
+  if (res.kind === "not_found") return <MissingGuide />;
 
   // kind === "doc"
   const doc = res.doc;
   const confidential = doc.tier === "confidential";
+  const gated = doc.sourceKind === "gated" || doc.tier !== "public";
+  if (!gated && !doc.body?.trim()) return <MissingGuide />;
+  const section = nav.find((group) => group.children?.some((child) => child.slug === slug));
+  // Only suggest complete public guides, in the same order as the visible sidebar.
+  // A locked link can appear in the sidebar without being readable.
+  const guides = (section?.children ?? []).flatMap(({ slug: path }) => {
+    const page = path && CONTENT_DOCS[path];
+    return page && page.tier === "public" && page.body && !page.orgId &&
+      !page.disclosureRequired && !page.embargoUntil && page.sourceKind !== "gated" ? [page] : [];
+  });
+  const index = guides.findIndex((page) => page.slug === slug);
+  const previous = index > 0 ? guides[index - 1] : undefined;
+  const next = index >= 0 ? guides[index + 1] : undefined;
+  const chapters = doc.toc?.filter((item) => item.depth === 2) ?? [];
+  const reading = doc.readingTimeMin ?? (doc.body ? Math.max(1, Math.ceil(doc.body.split(/\s+/).length / 220)) : null);
+  const chapterLinks = chapters.map(({ text, anchor }, i) => (
+    <a href={"#" + anchor} key={anchor + i}>{text.replace(/[*`]/g, "")}</a>
+  ));
   return (
-    <Shell>
+    <div className="reader-grid">
+    <Shell className="reader-page">
       {showsTestnetResetNotice(slug) && <TestnetResetNotice />}
       {confidential && (
         <div className="mb-4 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--color-amber)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-amber)_8%,transparent)] px-3 py-2 text-xs text-[var(--color-amber)]">
-          <Icon name="lock" size={13} /> Confidential · access-logged · acknowledged · served at request time (never in the build).
+          <Icon name="lock" size={13} /> Access to this confidential document is logged.
         </div>
       )}
-      <header className="mb-6">
-        <nav className="mb-2 text-xs text-[var(--color-muted)]">{slug}</nav>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-display text-2xl font-bold tracking-tight">{doc.title}</h1>
-          <TierChip tier={doc.tier} />
-          <FreshnessBadge slug={slug} />
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--color-muted)]">
-          {doc.readingTimeMin && <span>{doc.readingTimeMin} min read</span>}
-          {doc.sourceKind === "transcluded" && doc.syncedSha && (
-            <span title={doc.source}>↻ transcluded · last synced @ {doc.syncedSha}</span>
-          )}
-          {doc.sourceKind === "linked" && <span>🔗 linked · {doc.source}</span>}
-          <span className="opacity-70">source: {doc.source}</span>
-          {doc.versions && doc.currentVersion && (
-            <label className="flex items-center gap-1">
-              version:
-              <select defaultValue={doc.currentVersion} className="rounded-md border bg-[var(--color-panel)] px-1 py-0.5">
-                {doc.versions.map((v) => (
-                  <option key={v} value={v}>{v}</option>
-                ))}
-              </select>
-            </label>
+      <header className="reader-head">
+        <nav aria-label="Breadcrumb">
+          <Link href="/">Almanac</Link>
+          {section && <>
+            <Icon name="chevRight" size={14} />
+            {index > 0 ? <Link href={guides[0].slug}>{section.title}</Link> : <span>{section.title}</span>}
+          </>}
+        </nav>
+        <h1>{doc.title}</h1>
+        <div>
+          {doc.tier !== "public" && <TierChip tier={doc.tier} />}
+          {reading && <span>{reading} min read</span>}
+          {doc.currentVersion && <span>Version {doc.currentVersion}</span>}
+          {chapters.length > 0 && (
+            <details key={slug} className="basis-full min-[1161px]:hidden">
+              <summary className="font-medium text-[var(--accent-text)]">On this page</summary>
+              <nav aria-label="On this page" className="mt-2 grid text-sm [&_a]:py-2 [&_a:hover]:underline">
+                {chapterLinks}
+              </nav>
+            </details>
           )}
         </div>
       </header>
       {doc.body != null
         ? <Markdown source={doc.body} />
-        : doc.sourceKind === "gated" || doc.tier !== "public"
-          // Body absent client-side by design (DOC-B-001): every gated body is served at request time
-          // from the /api/content gateway after the server re-verifies the session — never bundled.
-          ? <GatedBody doc={doc} viewerId={viewerId} />
-          : <p className="text-sm text-[var(--color-muted)]">No body.</p>}
+        : <GatedBody key={JSON.stringify([doc.slug, viewerId])} doc={doc} viewerId={viewerId} />}
+      <footer className="mt-12 border-t border-[var(--border-1)] pt-5">
+        {(previous || next) && (
+          <nav aria-label="More in this section" className="grid gap-4 sm:grid-cols-2">
+            {previous && <GuideLink guide={previous} direction="Previous" />}
+            {next && <GuideLink guide={next} direction="Next" />}
+          </nav>
+        )}
+        {doc.source && doc.source !== "codex" && (
+          <details key={slug} className="mt-4 text-sm text-[var(--fg-2)] [overflow-wrap:anywhere]">
+            <summary className="w-fit cursor-pointer py-2 hover:underline">Sources</summary>
+            <p className="mb-2 leading-relaxed">{doc.source}</p>
+            <FreshnessBadge slug={slug} revision={doc.syncedSha} />
+          </details>
+        )}
+      </footer>
     </Shell>
+    {chapters.length>0&&<nav className="reader-index" aria-label="On this page">
+      <h2>On this page</h2>
+      {chapterLinks}
+      <Link href="/ecosystem"><Icon name="flow" size={16}/>Ecosystem map</Link>
+    </nav>}
+    </div>
+  );
+}
+
+function MissingGuide() {
+  return (
+    <Shell>
+      <Card>
+        <p className="mb-2 font-mono text-sm text-[var(--fg-2)]">404</p>
+        <h1 className="font-display text-2xl font-semibold">Page not found</h1>
+        <nav aria-label="Find a guide" className="mt-5 flex flex-wrap justify-center gap-5 text-sm font-medium text-[var(--accent-text)]">
+          <Link href="/search" className="flex items-center gap-2 py-2 hover:underline"><Icon name="search" size={16} />Search the Almanac</Link>
+          <Link href="/" className="flex items-center gap-2 py-2 hover:underline"><Icon name="book" size={16} />Almanac home</Link>
+        </nav>
+      </Card>
+    </Shell>
+  );
+}
+
+function GuideLink({ guide, direction }: { guide: Doc; direction: "Previous" | "Next" }) {
+  const next = direction === "Next";
+  return (
+    <Link href={guide.slug} className={cn(
+      "group flex min-w-0 flex-col gap-1 py-2 [overflow-wrap:anywhere]",
+      next && "items-end text-right sm:col-start-2"
+    )}>
+      <span className="flex items-center gap-1 text-xs text-[var(--fg-2)]">
+        {!next && <Icon name="arrowLeft" size={14} />}{direction}{next && <Icon name="arrowRight" size={14} />}
+      </span>
+      <span className="font-medium text-[var(--accent-text)] group-hover:underline">{guide.title}</span>
+    </Link>
   );
 }
 
@@ -178,8 +206,8 @@ function GatedBody({ doc, viewerId }: { doc: Doc; viewerId: string }) {
     return () => { live = false; };
   }, [doc.slug, doc.disclosureRequired, doc.disclosureId, viewerId]);
 
-  if (state.status === "loading") return <p className="text-sm text-[var(--color-muted)]">Fetching confidential document…</p>;
-  if (state.status === "denied") return <p className="text-sm text-[var(--color-danger)]">Access denied by the gateway.</p>;
+  if (state.status === "loading") return <p role="status" className="text-sm text-[var(--color-muted)]">Loading document…</p>;
+  if (state.status === "denied") return <p role="alert" className="text-sm text-[var(--color-danger)]">Unable to open this document. <Link className="underline" href="/search">Search the Almanac</Link></p>;
   return <Markdown source={state.body ?? ""} />;
 }
 

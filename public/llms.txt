@@ -1,38 +1,47 @@
-# Citrate Atlas — documentation for the Citrate Network
+# Citrate Almanac
 
-> The docs for an AI-native Layer-1 BlockDAG: chain, contracts, SDKs, identity, agents, and compute. Testnet live on chain 40204 (0x9d0c). Canonical machine-readable facts: https://citrate.ai/.well-known/citrate.json
+> Guides and references for the Citrate Network, its desktop app, developer tools, and compute services. The public testnet uses chain ID 40204 (0x9d0c).
 
-The docs state maturity honestly, module by module: what is implemented (pre-audit), what is specified but not built, and what is a research direction. Current testnet throughput is about 750 TPS for simple transfers, derived from the 30M block gas limit and the measured ~2 s block time (not yet benchmarked), and 5,000–10,000 TPS is a mainnet target via proposed protocol upgrades, not yet reproduced on-chain. Confirmation is probabilistic; checkpoint finality is specified, not running, and the testnet runs a single block producer. 57 of the 76 contracts in the address book have code on chain; the paid inference and x402 rails are not deployed yet. Identity is verified in-house (VERI), server-side, sealed at rest; the whole chain and application layer are open-core and public today at github.com/CitrateNetwork (Apache-2.0 infrastructure + BUSL-1.1 app layer). Mainnet target is Q2 2027.
+Use the current address book to match the hash of block 0 with your node before using a contract. Contracts, balances, and transaction history will not carry over after a reset.
+
+Confirmation is probabilistic. Enforced checkpoint finality is specified, not running. Nodes exchange votes in observed mode. Check citrate_getFinalityStatus before relying on a confirmation policy. The gateway's paid inference and x402 rails are not deployed. See the linked reference pages for deployment evidence and limitations.
 
 ## Start here
-- What Citrate is: https://docs.citrate.ai/start/what-is-citrate
-- Open source and access policy: https://docs.citrate.ai/start/open-source
-- Primer: https://docs.citrate.ai/start/primer
+- [Interactive map of public applications and infrastructure](https://docs.citrate.ai/ecosystem)
+- [Testnet reset guidance](https://docs.citrate.ai/start/testnet-reset)
+- [What Citrate is](https://docs.citrate.ai/start/what-is-citrate)
+- [Open source and access policy](https://docs.citrate.ai/start/open-source)
+- [Primer](https://docs.citrate.ai/start/primer)
 
 ## Build
-- JavaScript/TypeScript SDK: https://docs.citrate.ai/sdks/js  (@citratelabs/sdk on npm)
-- Python SDK: https://docs.citrate.ai/sdks/python  (citrate-labs-sdk on PyPI)
-- Marketplace SDK: https://docs.citrate.ai/sdks/marketplace
-- Account abstraction and identity: https://docs.citrate.ai/aa/identity
-- x402 payments: https://docs.citrate.ai/contracts/x402
+- [JavaScript/TypeScript SDK](https://docs.citrate.ai/sdks/js)  (@citratelabs/sdk on npm)
+- [Python SDK](https://docs.citrate.ai/sdks/python)  (citrate-labs-sdk on PyPI)
+- [Marketplace SDK](https://docs.citrate.ai/sdks/marketplace)
+- [Account abstraction and identity](https://docs.citrate.ai/aa/identity)
+- [x402 payments](https://docs.citrate.ai/contracts/x402)
 
 ## Citrate Core (the desktop app)
-- What Citrate Core is: https://docs.citrate.ai/core/overview
-- Getting started, first run: https://docs.citrate.ai/core/getting-started
-- Screen-by-screen tour: https://docs.citrate.ai/core/tour
-- Run a node from the app: https://docs.citrate.ai/core/run-a-node
-- Keys and safe operation: https://docs.citrate.ai/core/safety
-- For agents and headless operators: https://docs.citrate.ai/core/for-agents
+- [What Citrate Core is](https://docs.citrate.ai/core/overview)
+- [Getting started, first run](https://docs.citrate.ai/core/getting-started)
+- [Screen-by-screen tour](https://docs.citrate.ai/core/tour)
+- [Run a node from the app](https://docs.citrate.ai/core/run-a-node)
+- [Keys and safe operation](https://docs.citrate.ai/core/safety)
+- [For agents and headless operators](https://docs.citrate.ai/core/for-agents)
 
 ## Run
-- Run a node: https://docs.citrate.ai/operators/run-a-node
-- Chain internals (consensus, LVM, precompiles): https://docs.citrate.ai/chain
-- Contract addresses (canonical, generated from the address book): https://docs.citrate.ai/chain/addresses
+- [Run a node](https://docs.citrate.ai/operators/run-a-node)
+- [Ordering and confirmation status](https://docs.citrate.ai/chain/consensus#current-status)
+- [Verify the chain ID and genesis hash](https://docs.citrate.ai/chain/genesis)
+- [Execution](https://docs.citrate.ai/chain/lvm)
+- [Precompiles](https://docs.citrate.ai/chain/precompiles)
+- [Inference gateway deployment status](https://docs.citrate.ai/compute/gateway)
+- [Contract addresses (canonical, generated from the address book)](https://docs.citrate.ai/chain/addresses)
 
-## Confirm it is live
+## Check a node
 - eth_chainId at https://rpc.citrate.ai returns 0x9d0c (40204).
-- Explorer: https://explorer.citrate.ai
-- Canonical facts: https://citrate.ai/.well-known/citrate.json
+- [Explorer](https://explorer.citrate.ai)
+- [Canonical facts](https://citrate.ai/.well-known/citrate.json)
 
 ## Launch tokenomics status
-Launch tokenomics remain to be determined before launch. Earlier exploratory figures and testnet configurations are not finalized launch terms. Current notice and upcoming announcements: https://docs.citrate.ai/chain/economics . Feedback: support@citrate.ai.
+
+Launch tokenomics remain to be determined before launch. See the [current status notice](https://docs.citrate.ai/chain/economics) and send feedback to support@citrate.ai.

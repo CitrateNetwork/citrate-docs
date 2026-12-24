@@ -3,83 +3,38 @@ title: Hermes personas and tracks
 codex_slug: /core/personas
 tier: public
 source_kind: authored
-source: citrate-agent-runtime/agent-loop/personas/personas.toml, agent-loop/tracks, agent-loop/PERSONAS.md; citrate-core/src/components/PersonaPicker.tsx
+source: citrate-core src/components/PersonaPicker.tsx, src/agent/trackWorkflows.ts, release/components.json, citrate-agent-runtime at db1a0634 agent-loop/personas/personas.toml
 surfaces: [CORE-agent, CORE-settings]
-audited_against_sha: 3ec260d9
-status: Implemented (pre-audit), arrives with Citrate Core 0.5.0
+audited_against_sha: 61de002a
+status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-10-04T00:00:00Z
-branch: docs/066-core-features
-updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
+updated: 2026-12-23T00:00:00Z
 author: Larry Klosowski + Claude Opus 5.5
 nav_order: 11
 ---
 
-A persona is a voice for Hermes: how it writes, which skills it reaches for, and where it starts. A
-track is a goal, such as a full project or a contract audit. This page is for members choosing a
-persona or a track. The technical reference is
-[PERSONAS.md](https://github.com/CitrateNetwork/citrate-agent-runtime/blob/main/agent-loop/PERSONAS.md)
-in the runtime repo.
+A persona changes how [Hermes](/core/hermes) writes and which skills it offers. A track organizes a project into workflows. Changing a persona leaves your [permissions](/core/permissions) in place.
 
-## What it is
+## Pick a voice
 
-Each persona bundles a voice and tone, a few writing rules, a default track and workflow, up to four
-tools it keeps in view, and a list of the skills it may load. Any persona can run any track. A persona
-changes tone and the skills on offer. It never grants a tool, changes an approval, or touches the
-signing ceremony.
+Choose **Choose your agent's voice** in **Agent › Setup**, or open **Settings › Agent › 2 · Details › Personas & voice**. Select **Hermes (default voice)** for the standard style, or try one of these personas.
 
-## How to use it
+| Persona | Best for | Starting workflow |
+|---|---|---|
+| Graft | Building a project in code | `hello-mint` |
+| Pith | Reviewing a smart contract | `audit-a-contract` |
+| Zest | Exploring a creative brief | `creative-project` |
+| Trellis | Planning a project | `project-plan` |
+| Sprout | Learning how to launch a project | `launch-checklist` |
+| Crew | Reporting on operations | `status-note` |
 
-1. Choose a persona on the **Choose your agent's voice** setup card, or later in **Settings › Agent ›
-   2 · Details › Personas & voice**.
-   The default is Hermes's own voice, which changes nothing.
-2. Start a piece of work. Hermes opens with the persona's default track unless you pick another.
-3. Run a track workflow from the chat with `/run <workflow>`, for example `/run status-note`.
-4. To make your own persona, use the custom form in the same section: a name, a voice, a tone
-   and one to twelve writing rules. It is checked before it is saved, and it stays on your machine.
-5. Turn on **Read replies aloud** if you want Hermes to speak. It is off by default and uses your
-   system's voice.
+## Try a workflow
 
-## Reference
+Start your [local model](/core/models) and open **Agent › Chat**. Enter `/run status-note` to start a status update. Follow the prompts and check the results of each step. If Core asks you to enable the Hermes loop, turn it on under **Settings › App** and send the command again.
 
-The six shipped personas. The names were chosen by the owner on 2026-10-01; the role is the stable
-part, and a rename never loses your saved choice.
+## Create your own persona
 
-| Name | Role | Voice | Starts with |
-|---|---|---|---|
-| Graft | Builder: ships code and dApps | Direct and terse; shows the diff or the command | full project, hello mint |
-| Pith | Auditor: a skeptical reviewer | Calm and evidence-first; says "not ready" plainly | smart contract, audit a contract |
-| Zest | Maker: creative work | Playful and visual; offers options | creative, creative project |
-| Trellis | Steward: plans and tracks | Organized and brief; checklists | project management, project plan |
-| Sprout | Guide: onboarding and teaching | Warm and patient; explains why | full project, launch checklist |
-| Crew | Operator: nodes, fleet and learning together | Precise and numbers-first | project management, status note |
+Choose **Create a custom persona** under **Personas & voice**. Enter a name, one-line summary, voice and tone. Write one style rule per line, pick a default track and choose **Check and save**.
 
-The five tracks are **full project**, **smart contract**, **code**, **creative** and **project
-management**. Each owns a short interview and a family of workflows. A workflow is a list of steps,
-and only its checks (tests, scans, required answers) say a step is done.
-
-Guide and Operator have no track of their own yet; they start on the nearest one. That choice, and
-the unset speaking voice, are shipped defaults pending owner sign-off.
-
-## Design rationale
-
-Keeping voice and capability apart is what makes personas safe to customize. A custom persona can
-change how Hermes talks, but there is nothing in a persona that could widen what Hermes is allowed to
-do. Narrowing the skill list per persona also keeps each request small, which matters on a local
-model.
-
-## Failure modes
-
-- **A persona names a skill that is not installed.** It is skipped and reported, never invented.
-- **A custom persona is malformed.** The check refuses it with a reason; nothing is saved.
-- **A custom persona tries to add a heading or instructions.** Each field is collapsed to one line,
-  so it cannot open a new section of the prompt.
-
-## Access and canon
-
-Your persona choice and any custom persona are stored with your local settings.
-
-## Source and verification
-
-Source: `citrate-agent-runtime/agent-loop/personas/personas.toml` (the one data file for shipped
-personas), `agent-loop/tracks/`, and `citrate-core/src/components/PersonaPicker.tsx`. Audited against
-core `81ef7a0`. Status: **Implemented**, pre-audit.
+For spoken responses, turn on **Read replies aloud** and choose a voice available on your computer.

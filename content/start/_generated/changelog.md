@@ -4,19 +4,27 @@ codex_slug: /start/changelog
 tier: public
 org_scope: ~
 source_kind: transcluded
-source: mem-gateway memory.recall over the federation memory graph
+source: content/core/releases.md, content/chain/networks.json, public repository activity
 surfaces: [START-changelog]
 audited_against_sha: live
 status: Implemented
 created: 2026-09-07T00:00:00Z
+updated: 2026-12-23T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 nav_order: 90
 ---
 
-The changelog draws recent activity from the Citrate memory graph, the same
-signed, code-anchored knowledge store that powers Ask Almanac. It is regenerated
-on every deploy from `memory.recall` across the federation repositories.
+## Citrate Core
 
-Live entries appear here once the docs build can reach the memory gateway. To
-see current activity in the meantime, ask Ask Almanac what changed recently in a
-given area, or browse the source repositories directly.
+[Read the desktop release notes](/core/releases) for changes to your workspace, node and wallet.
+To install a release, [check for updates in Core](/core/updates).
+
+## Testnet
+
+[Find a contract deployment](/chain/addresses) by genesis hash. When you move an app to a new deployment,
+[check the network](/chain/network) before you send a transaction.
+
+## Repositories
+
+[Explore the ecosystem](/ecosystem) to open a project's source, issues and recent commits.

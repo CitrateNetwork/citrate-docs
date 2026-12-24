@@ -9,3 +9,9 @@ sbom.cyclonedx.json
 .DS_Store
 # large content sources not needed by the app build (transcluded/linked, not imported)
 citrate-agentile-archive
+# The tutorial tree contains standalone sample projects and third-party vendors.
+/Tutorials/CrossChainDataBridge/
+audits
+.agentile
+.github
+.env*

@@ -104,7 +104,10 @@ const sections = {}; // section -> { leaves: [], tutorials: [] }
 
 for (const file of files) {
   const raw = fs.readFileSync(file, "utf8");
-  const { fm, body } = parseFrontmatter(raw);
+  const { fm, body: sourceBody } = parseFrontmatter(raw);
+  // Preserve the capture checklist in the Markdown sources for editors. Readers
+  // should only see illustrations once there is an actual image to show.
+  const body = sourceBody.replace(/^> \*\*Screenshot pending\.\*\*[^\n]*(?:\n>[^\n]*)*\n?/gm, "");
   const rel = "/" + path.relative(CONTENT_DIR, file).replace(/\.md$/, "");
   const slug = (fm.codex_slug || rel).trim();
   const tier = normalizeTier(fm.tier);

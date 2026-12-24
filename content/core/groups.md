@@ -4,95 +4,67 @@ codex_slug: /core/groups
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/shell/places.ts, src/surfaces/groups/GroupChat.tsx, src/surfaces/groups/GroupMembers.tsx, src/surfaces/groups/GroupSheets.tsx, src/surfaces/groups/groupPins.ts, src/surfaces/groups/memberRoles.ts, src/surfaces/groups/groupAlerts.ts, src-tauri/src/invites.rs, src-tauri/src/lanes/l4/groups_history.rs, src/fl/RoundsRoute.tsx, src/fl/Matches.tsx, src/fl/joinAvailability.ts, src/fl/WorkSettings.tsx
+source: citrate-core src/shell/places.ts, src/surfaces/groups/GroupChat.tsx, src/surfaces/groups/GroupMembers.tsx, src/surfaces/groups/GroupSheets.tsx, src/surfaces/groups/groupPins.ts, src/surfaces/groups/memberRoles.ts, src/surfaces/groups/groupAlerts.ts, src-tauri/src/invites.rs, src-tauri/src/lanes/l4/groups_history.rs, src/fl/RoundsRoute.tsx, src/fl/Matches.tsx, src/fl/joinAvailability.ts, src/fl/WorkSettings.tsx, src/fl/TrainingFlow.tsx, src/surfaces/Cluster.tsx, src/shell/Sidebar.tsx
 surfaces: [CORE-groups, CORE-train]
-audited_against_sha: 3ec260d9
-status: Implemented (pre-audit), Citrate Core 0.6.6. Group chat, members, and invites are wired; joining or opening a training round from the app is not available in 0.6.6
+audited_against_sha: 61de002a
+status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-22T00:00:00Z
-branch: docs/066-core-features
+updated: 2026-12-23T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.5
 ---
 
-The **Groups** place is where you talk with other members, manage who is in a group, and see training rounds
-on the network. This page is for members who run or join a group, and for anyone wondering what **Train
-together** does in Citrate Core 0.6.6.
+Open **Groups › Chat** to join a conversation. Group membership lets you chat. Joining the group's cluster connects your machine for file sharing. Each training round has its own participation controls.
 
-## What it is
+## Join a group
 
-Groups has four tabs: **Chat** (with **Groups** and **Alerts**), **Members**, **Train together**, and **ALF**
-(shown to members of ALF only). A group's history is sealed on this device, and a group can share files
-through its cluster of member nodes.
+1. Choose **Join with an invite** and paste the `citrate://invite` link you received.
+2. Choose **Check invite**, confirm the group name and send your request.
+3. The person who invited you approves the request. Open the group in **Chat** once you have access.
 
-![Groups › Chat: your groups, the conversation, and the group's side panel.](/core/app-groups.png)
+An invite works once and expires after 14 days. If it has expired or someone already used it, ask the owner or an admin for a new one.
 
-## How to use it
+## Run a conversation
 
-**Chat.**
+Choose **Create a group** to start one. Owners and admins can invite people and pin up to three messages. When all three slots are full, choose which pin to replace.
 
-1. Choose **Create a group**, **Join with an invite**, or **Search groups**. A group is Working, Circle, or
-   Direct.
-2. Write in the composer. Mention @Hermes to ask your agent in the group.
-3. To share a file, choose **File**. The group's cluster co-pins it, so you join the group's cluster first
-   (**Join the cluster**). You can pick a file from disk or one of your node's files.
-4. Owners and admins can pin up to 3 messages. When all three are used, Core asks which pin to replace.
-5. The side panel shows your role, the members, the group's cluster, and rounds.
+- Mention **@Hermes** to ask your agent a question in the conversation.
+- Open **Chat › Alerts** for invite requests, replies from Hermes and round drafts awaiting review. Select an alert to open the place where you can act.
+- Open **Members** to see roles. Read-only members can follow the conversation but cannot post or share files. Only the owner can change an admin's role. Check the selected person before choosing **Offboard**. This action is permanent.
 
-**Alerts** lists what needs you: round drafts waiting for review, Hermes answers to your messages, and invite
-requests. Alerts never carry an approve button; each points to the screen where you act.
+## Share a file
 
-![Groups › Chat › Alerts: what needs you; alerts never carry an approve button.](/core/app-comms.png)
+**Anyone with the file link can read it.** Check the contents before you select a file. Selecting it from disk starts sharing immediately.
 
-**Members.**
+1. Open the conversation and choose **File**.
+2. If prompted, choose **Join the cluster**. The group's machines keep copies of shared files available while at least one machine holding a copy is online.
+3. Choose **Pick a file from disk** and select the file.
 
-- Roles are owner, admin, member, and read-only. Read-only members cannot post or share files.
-- Owners and admins can **Make admin**, **Make member**, set **Read-only**, or **Offboard**. Only the owner
-  changes an admin. Offboarding cannot be undone.
-- Owners and admins create invites. An invite is single use, joins as a member, and expires after 14 days.
-  Joining sends a request the inviter approves.
+If members cannot open a file you added through **Node › Storage › Files**, that copy is sealed to your device. To share a readable copy, select the original from disk in the conversation.
 
 ## Train together
 
-**Train together** lists the training rounds on this network, the public Citrate round first, with **Read
-again**. Below it, **Matches** shows rounds that fit your terms.
+A training round gives several computers a shared task. Each computer works on local examples, and the coordinator tracks the work. Open **Train together** in the sidebar or **Groups › Train together**. Reading the overview sends no training data and leaves participation unchanged.
 
-- **Joining a round from the app is not available in 0.6.6.** On the current network the card button reads
-  **Available in the next update**, and opening a round from the app is not available either: the build does
-  not yet send round joins from your member account. On a network without the `WorkMarket` contract, Matches
-  says rounds open after it is deployed, and offers **Check an adapter file**, **Ask Hermes**, and
-  **Advanced**.
-- With **High-control mode** on, more round sub-tabs appear: the live round, opening a round, datasets,
-  adapters, and round settlement.
-- **Settings › Work** holds your terms for training work (hours, mains power only, weekdays only, and which
-  data classes a round may read), per-round consent with **Withdraw**, an optional HIC-2 envelope (off by
-  default) that limits joins per week and machine hours per round, and **This computer**, which sets up this
-  computer for training. Terms are sealed on this device. Raising authority always shows a confirm card;
-  lowering it applies at once.
+### Check the three signals
 
-![Groups › Train together: rounds on this network and matches.](/core/app-train.png)
+| Signal | What to look for |
+|---|---|
+| **Local inputs** | Counts of training sets and session files on this computer, plus the recording setting. |
+| **Coordinator** | The signed list of rounds. **No rounds listed** means the coordinator returned an empty list. |
+| **Node network** | The node's public peer count and block height. Use **Group connections** to see the machines in your group. |
 
-## Design rationale
+Choose **Read again** if a reading is stale. **Unknown** means Core could not get a reading. **Unreachable** means the coordinator did not reply. **Untrusted list** means the list failed its signature check. Wait for a verified list before relying on it.
 
-Groups keep their history on members' devices rather than on a server, so leaving or signing out removes it.
-Alerts carry no approve button so that nothing in a group can be approved from a glance. Training stays
-listed but not joinable from the app until the member account path for joining is in the build, so the
-screen never offers a join that cannot complete.
+### Follow a round
 
-## Failure modes
+Choose a **Round** and check **Requested data**. The coordinator reports how many tasks it assigned, how many came back and how many it verified or rejected. **Ledger** shows the network record and block separately. Work can appear in the coordinator's report before the network records it.
 
-- **"You're not in this group's cluster yet."** Join the cluster before sharing a file.
-- **"Only owners and admins can invite."** Ask an owner or admin for an invite.
-- **An invite does not work.** It is single use and expires after 14 days; ask for a new one.
-- **Join is greyed out on a round.** Expected in 0.6.6.
-- **Signing out.** Core removes every group's history and key from this device. If removal fails, it finishes
-  at the next start.
+Use **Node status** to [check your node](/core/run-a-node) or **Group connections** to [inspect the cluster](/core/fleet-wizard). A healthy node can have public peers even when no other group machine is connected.
 
-## Source and verification
+### Set your terms
 
-Tabs: citrate-core `src/shell/places.ts`. Chat, pins, alerts: `src/surfaces/groups/`. Roles and invites:
-`memberRoles.ts`, `GroupMembers.tsx`, `src-tauri/src/invites.rs` (14-day expiry). History:
-`src-tauri/src/lanes/l4/groups_history.rs` (sealed, up to 5000 messages per group, removed at sign-out).
-Train together: `src/fl/RoundsRoute.tsx`, `src/fl/Matches.tsx`, `src/fl/joinAvailability.ts`
-(`PQ_FL_SEND_IN_BUILD` false). Work settings: `src/fl/WorkSettings.tsx`. Checked against `3ec260d9` (0.6.6).
-Status: **Implemented**, pre-audit; training rounds are not joinable from the app.
+Under **Settings › Work**, choose the hours, power conditions and kinds of data you allow. Review consent for each round there and choose **Withdraw** to revoke it. **Matches** lists rounds that fit your terms.
+
+Core 0.6.8 supports browsing rounds on the testnet. Joining or opening a round from the app is unavailable. **High-control mode** adds detail about rounds, datasets, adapters and payouts without changing participation.

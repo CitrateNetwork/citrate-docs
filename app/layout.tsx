@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./almanac.css";
 import { Providers } from "@/components/providers";
 import { CookieConsent } from "@/components/cookie-consent";
 import { LanguageBoot } from "@/components/language-boot";
@@ -101,7 +102,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // which a nonce'd CSP requires (prerendered HTML would carry no nonce on Next's inline scripts).
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en" data-theme="dark" className={spaceGrotesk.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={spaceGrotesk.variable} suppressHydrationWarning>
       <body>
         <script
           nonce={nonce}

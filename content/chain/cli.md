@@ -6,154 +6,82 @@ org_scope: ~
 source_kind: authored
 source: citrate-chain/cli/src/{main.rs,config.rs,commands/}
 surfaces: [CHAIN-cli-citrate, CHAIN-cli-advanced]
-audited_against_sha: e68af83
+audited_against_sha: bcffc385
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: codex/ecosystem-almanac
 ---
 
-The `citrate-cli` command-line tool that ships with `citrate-chain`. It manages accounts, deploys and calls
-models and contracts, queries the network, and submits governance changes, all against a Citrate Node over
-JSON-RPC. This page is for developers and node operators. If you want to read the chain directly instead,
-see the [JSON-RPC reference](/chain/rpc).
+Use `citrate-cli` to inspect a node, read contracts, manage local test accounts and sign transactions. Reading public chain state requires no account.
 
-## What it is
+## Install from source
 
-One binary, `citrate-cli`, with a handful of subcommands. Every subcommand talks to a Citrate Node through the
-same JSON-RPC interface documented under [chain RPC](/chain/rpc), so the tool is a convenience over the
-network, not a separate authority. Defaults come from `cli/src/config.rs`: the RPC endpoint is
-`http://localhost:8545`, the chain id is 40204, and the keystore lives under `~/.citrate/keystore`. A global
-`--rpc <URL>` flag (or `-r`) overrides the endpoint on any command, and `--config <PATH>` points at a
-different config file.
-
-The subcommands, each verified against `cli/src/main.rs`:
-
-| Subcommand | What it does |
-|---|---|
-| `init` | Writes a starter config file. |
-| `account` | Creates, lists, imports, and exports Citrate Keyring accounts; reads balances. |
-| `model` | Deploys and inspects on-chain models, and runs inference against them. |
-| `contract` | Deploys contracts, calls and reads methods, and submits source for verification. |
-| `network` | Read-only chain and network queries: status, blocks, transactions, gas price, peers. |
-| `governance` | Queues and executes governance parameter changes through the governance precompile. |
-| `advanced` | Network monitoring, benchmarking, stress tests, and DAG and mempool introspection. |
-| `wizard` | Interactive, terminal-guided setup and deployment flows. |
-| `devx` | Developer tools: prints the federation contract table and predicts an embedded Keyring address for a user. |
-
-The testnet faucet is a separate service, not a subcommand. `citrate-faucet` is an HTTP server, configured
-by environment variables, that drips test SALT to an address; you run it or call its endpoint, you do not
-reach it through `citrate-cli`.
-
-## How to use it
-
-Build the tool from the workspace root, then confirm it points where you expect:
+From the [Citrate Chain checkout](https://github.com/CitrateNetwork/citrate-chain) with the repository's Rust toolchain installed, build the CLI and add its directory to your current shell.
 
 ```bash
-cargo build --release -p citrate-cli   # produces target/release/citrate-cli
-citrate-cli init                        # writes a starter config
-citrate-cli network status              # net_version, eth_blockNumber, eth_syncing
+cargo build --locked --release -p citrate-cli
+export PATH="$PWD/target/release:$PATH"
+citrate-cli --help
 ```
 
-A typical first session creates an account, checks its balance, and reads a block:
+## Choose a node
+
+```bash
+export CITRATE_RPC=https://rpc.citrate.ai
+citrate-cli network status
+citrate-cli network block latest
+citrate-cli network dag-stats
+```
+
+Use `--rpc URL` for a single command. To inspect a local node, run `citrate-cli --rpc http://127.0.0.1:8545 network status`.
+
+The CLI reads `~/.citrate/config.json` by default. Select another file with `--config PATH` or `CITRATE_CONFIG`. On a new installation, `citrate-cli init` creates the configuration and keystore directory. Its default endpoint is `http://localhost:8545`.
+
+## Read network state
+
+| Command after `citrate-cli` | What to check |
+|---|---|
+| `network status` | Network ID, height, sync and network identity |
+| `network block latest` | Latest block hash and parents |
+| `network dag-stats` | Tip set and DAG statistics |
+| `network sync` | Sync progress |
+| `network peers` | Peer count |
+| `network gas-price` | Gas price |
+| `network transaction HASH` | Transaction details and receipt when available |
+
+For the fields behind these commands, see the [JSON-RPC reference](/chain/rpc).
+
+## Work with accounts
 
 ```bash
 citrate-cli account create
-citrate-cli account balance 0x00000000000000000000000000000000000000a1
-citrate-cli network block latest
+citrate-cli account list
+read -r -p "Public account address: " ACCOUNT
+citrate-cli account balance "$ACCOUNT"
 ```
 
-To point at a node other than the local default, pass `--rpc` on any command:
+Choose a password at the prompt and keep a backup of the encrypted keystore. The default directory is `~/.citrate/keystore`. To import an existing account, use the hidden prompt in `citrate-cli account import`. Keep secrets out of shell arguments and command history.
 
-```bash
-citrate-cli --rpc https://rpc.example.invalid network status
-```
+## Work with contracts
 
-To deploy a contract end to end, follow
-[deploy a contract with the CLI](/chain/tutorials/deploy-a-contract-with-the-cli), which walks through
-`contract deploy`, `contract call`, and `contract read` against a live node.
-
-## Reference
-
-Representative subcommands, verified against the files in `cli/src/commands/`. A flag not listed here does
-not exist in the binary at this SHA.
-
-### account (`cli/src/commands/account.rs`)
-
-| Subcommand | Purpose |
+| Command after `citrate-cli contract` | Effect |
 |---|---|
-| `account create` | Generates a new account, prompting for a password. |
-| `account list` | Lists keystore files. |
-| `account balance <ADDRESS>` | Reads a balance via `eth_getBalance`. |
-| `account import` | Imports a key from `--key-stdin`, `--key-file`, or the loud `--insecure-key-from-arg`. |
-| `account export <ADDRESS>` | Exports a key to a `0600` file with `--out`, or to stdout only with `--confirm-stdout`. |
+| `code ADDRESS` | Retrieve runtime bytecode |
+| `read ADDRESS 'method()'` | Simulate a call with `eth_call` |
+| `deploy FILE --account ADDRESS` | Sign and submit contract creation |
+| `call CONTRACT 'method(uint256)' --args '[1]' --account ADDRESS` | Sign and submit a contract call |
 
-### model (`cli/src/commands/model.rs`)
+For `read` and `call`, pass arguments as a JSON array in signature order. The encoder accepts addresses, booleans, `bytes32` and unsigned integers in eight-bit increments up to `uint256`. For deployment, append ABI-encoded constructor arguments to the creation bytecode before submitting the file.
 
-| Subcommand | Purpose |
-|---|---|
-| `model deploy <MODEL>` | Registers a model on-chain (`citrate_deployModel`). |
-| `model inference` | Runs inference against a model id (`citrate_runInference`). |
-| `model list` | Enumerates registered models (`citrate_listModels`). |
-| `model info <MODEL_ID>` | Reads model detail (`citrate_getModel`). |
+## Review a transaction
 
-### contract (`cli/src/commands/contract.rs`)
+Use `--account` to select a local signing account. If you also have `PRIVATE_KEY` set, both must identify the same key. Without `--account`, the CLI checks `PRIVATE_KEY` before the configured default account.
 
-| Subcommand | Purpose |
-|---|---|
-| `contract deploy <CONTRACT>` | Deploys a contract (`eth_sendTransaction`). |
-| `contract call <ADDRESS> <METHOD>` | Sends a state-changing call. |
-| `contract read <ADDRESS> <METHOD>` | Reads a method with no transaction (`eth_call`). |
-| `contract verify <ADDRESS> <SOURCE>` | Submits source for runtime-bytecode verification. |
+On chain 40204 the signer checks the genesis hash against its bundled [address book](/chain/addresses). It estimates gas unless you supply `--gas-limit`. Check the sender, network, amount and maximum fee before confirming. The CLI signs locally and sends the signed bytes with `eth_sendRawTransaction`.
 
-The built-in ABI encoder supports `address`, `bool`, `bytes32`, and `uint{8..256}` only; dynamic `string`
-and `bytes` are not yet encoded.
-
-### network (`cli/src/commands/network.rs`)
-
-| Subcommand | Underlying call |
-|---|---|
-| `network status` | `net_version`, `eth_blockNumber`, `eth_syncing` |
-| `network block [BLOCK]` | `eth_getBlockByNumber` |
-| `network transaction <TX_HASH>` | `eth_getTransactionByHash` and receipt |
-| `network gas-price` | `eth_gasPrice` |
-| `network dag-stats` | `citrate_getDagStats` |
-
-### governance (`cli/src/commands/governance.rs`)
-
-Encodes ABI calls to the governance precompile at `0x0000000000000000000000000000000000001003`:
-`set-admin`, `queue-param`, `execute-param`, and the read-only `get-param`.
-
-### advanced (`cli/src/commands/advanced.rs`)
-
-Monitoring and introspection: `advanced monitor` polls height, peers, and gas price (with `--dag` and
-`--mempool` it adds DAG and mempool detail); `advanced benchmark` and `advanced stress-test` drive load;
-`advanced topology` maps peers; `advanced tx-debug <TX_HASH>` traces a transaction; `advanced model-stats`
-reads model usage.
-
-## Failure modes
-
-The tool fails closed at the points that touch keys and the network:
-
-- Key input never defaults to the argument vector. The old `--key` flag was removed; `account import --key`
-  no longer parses. Use `--key-stdin`, `--key-file`, or the explicit `--insecure-key-from-arg`, which warns.
-- `account export` refuses to print a secret to the terminal unless you pass `--out <PATH>` or
-  `--confirm-stdout`; the file it writes is mode `0600` on Unix.
-- A call against an unreachable node surfaces a connection error rather than a partial result. Confirm the
-  endpoint with `citrate-cli network status` or override it with `--rpc`.
-- The underlying RPC errors are standard JSON-RPC: `-32601` method not found, `-32602` invalid params,
-  `-32600` invalid request.
-
-## Access and canon
-
-Public. This is the open command surface a developer needs. The tool generates or prompts for keys; nothing
-sensitive is embedded, and no credentials appear on this page. Deeper interpretation of the `advanced`
-introspection output is gated to the academic tier, since it exposes consensus and mempool internals; the
-flag list above is public, the internals analysis is not.
+If the wait ends without a receipt, look up the printed hash with `network transaction HASH` before submitting another transaction. See [deploy a contract](/chain/tutorials/deploy-a-contract-with-the-cli) for a complete example.
 
 ## Source and verification
 
-Verified against `citrate-chain` at `9d5959e`. The subcommand set is read from `cli/src/main.rs`
-(`enum Commands`); defaults from `cli/src/config.rs` (RPC `http://localhost:8545`, chain id 40204); each
-subcommand group from `cli/src/commands/{account,model,contract,network,governance,advanced,wizard}.rs`. The
-faucet is a separate HTTP service in `faucet/`, not a `citrate-cli` subcommand. Status: Implemented (testnet,
-pre-audit). The ABI encoder is intentionally a static-types-only subset.
+[CLI commands](https://github.com/CitrateNetwork/citrate-chain/tree/bcffc385/cli/src/commands) and [local signer](https://github.com/CitrateNetwork/citrate-chain/blob/bcffc385/cli/src/commands/signer.rs) at `bcffc385`.

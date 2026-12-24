@@ -9,6 +9,8 @@ surfaces: [SDK-identity, SDK-wallet, SDK-gateway]
 audited_against_sha: 9664fa8
 status: Implemented
 created: 2026-07-25T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
@@ -121,7 +123,7 @@ rejects `alg:none`, algorithm confusion, a wrong audience or issuer, an expired 
 tampered payload, and a token whose `kid` matches no key. It also requires numeric `exp` and `iat` claims
 (an `iat` more than the clock tolerance in the future is refused) and a `typ` of `JWT` or none.
 
-### The embedded account
+### Embedded account methods
 
 | Name | What it does |
 |---|---|

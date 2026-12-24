@@ -1,6 +1,6 @@
 /**
  * Server-side session verification — the server half of the Codex auth seam (S2), adapted from
- * citrate-explorer/src/lib/auth/session.ts. `verifySession(req)` is the ONLY identity check; it returns
+ * citrate-explorer/src/lib/auth/session.ts. `verifySession(req)` is the docs identity check; it returns
  * a normalized AuthSession (the SAME shape the fixtures use) regardless of issuer, and attaches the
  * resolved entitlement (tier/org/role/expiry) via resolveEntitlement().
  *
@@ -9,7 +9,7 @@
  *  - mock  — dev only: unsigned token / dev header; disabled in production unless ALLOW_MOCK_AUTH=1.
  * Unset/unknown mode → oidc (rejects until a JWKS is configured — never fail open).
  */
-import { createRemoteJWKSet, jwtVerify } from "jose";
+import { createRemoteJWKSet, jwtVerify, type JWTVerifyOptions } from "jose";
 import type { AuthSession } from "@/prototype/fixtures";
 import { ID_COOKIE, cookieValue } from "./cookies";
 import { resolveEntitlement } from "./entitlement";
@@ -35,29 +35,37 @@ function normKyc(v: unknown): AuthSession["kycStatus"] {
 }
 
 let jwks: ReturnType<typeof createRemoteJWKSet> | null = null;
-function jwkSet() {
-  const url = process.env.OIDC_JWKS_URL;
-  if (!url) throw new Error("OIDC_JWKS_URL is not set");
-  if (!jwks) jwks = createRemoteJWKSet(new URL(url));
-  return jwks;
-}
-
+let jwksUrl: string | undefined;
 let warnedOidc = false;
 
-async function verifyOidc(req: Request): Promise<AuthSession> {
-  const token = tokenFromRequest(req);
-  if (!token) return { required: true, authenticated: false, kycStatus: "none" };
+/** Shared ID-token verifier. The Almanac needs the original verified profile claims,
+ * which are deliberately absent from the entitlement resolution interface. */
+export async function verifyOidcIdToken(
+  token: string,
+  options?: Pick<JWTVerifyOptions, "algorithms" | "requiredClaims" | "maxTokenAge">,
+) {
   const issuer = process.env.OIDC_ISSUER;
   const audience = process.env.OIDC_AUDIENCE;
-  if (!issuer || !audience || !process.env.OIDC_JWKS_URL) {
+  const url = process.env.OIDC_JWKS_URL;
+  if (!issuer || !audience || !url) {
     if (!warnedOidc) {
       warnedOidc = true;
       console.error("[auth] oidc mode needs OIDC_ISSUER + OIDC_AUDIENCE + OIDC_JWKS_URL; refusing all tokens until set (fail closed).");
     }
-    return { required: true, authenticated: false, kycStatus: "none" };
+    throw new Error("OIDC not configured");
   }
+  if (!jwks || jwksUrl !== url) {
+    jwks = createRemoteJWKSet(new URL(url));
+    jwksUrl = url;
+  }
+  return (await jwtVerify(token, jwks, { ...options, issuer, audience })).payload;
+}
+
+async function verifyOidc(req: Request): Promise<AuthSession> {
+  const token = tokenFromRequest(req);
+  if (!token) return { required: true, authenticated: false, kycStatus: "none" };
   try {
-    const { payload } = await jwtVerify(token, jwkSet(), { issuer, audience });
+    const payload = await verifyOidcIdToken(token);
     const sub = payload.sub as string | undefined;
     const walletAddress = (payload.wallet_address as string | undefined)?.toLowerCase();
     const email = payload.email as string | undefined;

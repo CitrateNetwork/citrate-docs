@@ -8,6 +8,8 @@ source: citrate-inference-gateway/gateway/src/, citrate-inference-gateway/crates
 audited_against_sha: 603fe92
 status: Implemented
 created: 2026-06-17T00:00:00Z
+updated: 2026-12-22T00:00:00Z
+branch: codex/ecosystem-almanac
 author: Citrate team
 ---
 
@@ -165,7 +167,7 @@ a paid request moves through these steps.
    returns the OpenAI-shaped response. The provider-retry count and the signed-result check are separate from
    the single settlement transaction in step 3.
 
-The client codec for this handshake lives in the [Marketplace SDK](/sdks/marketplace#x402); an operator does
+The client codec for this handshake lives in the [Marketplace SDK](/sdks/marketplace#x402client); an operator does
 not reimplement it.
 
 ### Pieces that are designed but not complete at this SHA
