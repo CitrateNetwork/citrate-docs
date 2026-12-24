@@ -24,7 +24,7 @@ Citrate Core 0.6.8 uses post-quantum signatures to verify app updates and hybrid
 | Connections from Core's Rust HTTPS clients | The clients offer TLS 1.3 with X25519 and ML-KEM-768 together as their first choice. | A server can select a classical fallback. Check what each endpoint negotiated. |
 | [Group chat history](/core/groups) on this device | Core uses ML-KEM-768 and X25519 together to protect the keys for new history files. | Anyone with the link can read a file [shared directly from disk in chat](/core/groups#share-a-file). |
 
-[NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) defines ML-DSA for digital signatures. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) defines ML-KEM for establishing shared keys. If your deployment requires FIPS 140-3 validation, match the exact module, version, and operating environment to a [validation certificate](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules).
+[NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) defines ML-DSA for digital signatures. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) defines ML-KEM for establishing shared keys. If your deployment requires FIPS 140-3 validation, match the exact module, version, and operating environment to a [validation certificate](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules). A listing on NIST’s [modules in process](https://csrc.nist.gov/projects/cryptographic-module-validation-program/modules-in-process) page means review is still in progress.
 
 ## How do I plan a migration?
 

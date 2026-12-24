@@ -35,7 +35,7 @@ For each flow, list the sender, recipient, purpose, retention period, and person
 | HIPAA | Identify where protected health information would flow and have counsel assess each party's role and any required agreements. |
 | Federal and defense acquisitions | Confirm the controls, assessment level, and evidence named in the solicitation. Ask for applicable NIST control mappings and CMMC records, including their scope and dates. See the [federal review package](/enterprise/federal). |
 | FedRAMP | Identify each cloud service and how the agency will use it. Check the [FedRAMP scope criteria](https://www.fedramp.gov/2026/scope/) for that use. |
-| FIPS 140-3 | Check the exact module version and operating environment against the [NIST validation registry](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules). See [post-quantum protection in Core](/security/post-quantum) for the algorithms in use. |
+| FIPS 140-3 | Check the exact module version and operating environment against the [NIST validation registry](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules). If validation is still in progress, mark the evidence as pending. See [post-quantum protection in Core](/security/post-quantum) for the algorithms in use. |
 | ITAR and EAR | Review data classification, approved locations, access, and support arrangements with export counsel before handling controlled material. |
 | FERPA, COPPA, and CIPA | Use the [district pilot checklist](/security/education) to review student records, consent, and the services covered by E-Rate. |
 
