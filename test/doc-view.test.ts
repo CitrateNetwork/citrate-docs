@@ -11,7 +11,9 @@ function readAsGuest(slug: string) {
 
 describe("Almanac reader", () => {
   it("links to the Windows checksum and the Orchard release section", () => {
-    expect(readAsGuest("/core/install")).toContain('href="https://www.citrate.ai/download/get?p=windows"');
+    const install = readAsGuest("/core/install");
+    expect(install).toContain('href="https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt"');
+    expect(install).not.toContain('href="https://www.citrate.ai/download/get?p=windows"');
     const notes = readAsGuest("/core/releases");
     expect(notes).toContain('href="#orchard-068"');
     expect(notes).toContain('id="orchard-068"');
