@@ -4,13 +4,14 @@ codex_slug: /security/posture
 tier: public
 org_scope: ~
 source_kind: authored
-source: internal security control plane; GitHub Security Advisories
+source: internal security control plane; GitHub Security Advisories; citrate-core docs/releases/v0.6.9.md, src-tauri/src/update_policy.rs
+audited_against_sha: a3639360
 surfaces: [SEC-posture]
 status: Implemented
 created: 2026-09-21T00:00:00Z
 author: Citrate team
-branch: codex/core-068-illustrated-guides
-updated: 2026-12-24T00:00:00Z
+branch: codex/core-069-guides
+updated: 2026-12-25T00:00:00Z
 nav_order: 1
 ---
 
@@ -26,7 +27,7 @@ Keep reports out of public issues. Check published advisories for the component 
 
 ## Verify a Core release
 
-[Core 0.6.8](/core/releases) is a required alpha update. The [in-app updater](/core/updates) checks the downloaded package and verifies signatures bound to the release version and platform. The Windows installer has no Authenticode signature. For a manual install, [compare its SHA-256 checksum](/core/install#windows) before opening it. Stop if the value is missing or differs.
+[Core 0.6.9](/core/releases#orchard-069) is a required alpha update. The [in-app updater](/core/updates) checks the downloaded package and verifies signatures bound to the release version and platform. The Windows installer has no Authenticode signature. For a manual install, [compare its SHA-256 checksum](/core/install#windows) before opening it. Stop if the value is missing or differs.
 
 ## Plan a security review
 

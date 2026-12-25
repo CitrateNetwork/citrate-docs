@@ -4,13 +4,13 @@ codex_slug: /core/getting-started
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/onboarding/Onboarding.tsx, src/onboarding/SetupBadge.tsx, src/setup/cards/autoSafe.tsx, src/fl/trainTogetherCard.ts, src/setup/firstRun/firstRun.ts, src/setup/firstRun/HicStep.tsx, src/setup/registry.ts, src/setup/cards/ (index.ts, controlLevel.tsx, money/), src/App.tsx, src/shell/Sidebar.tsx, docs/releases/v0.6.8.md
+source: citrate-core src/onboarding/Onboarding.tsx, src/onboarding/SetupBadge.tsx, src/setup/cards/autoSafe.tsx, src/fl/trainTogetherCard.ts, src/setup/firstRun/firstRun.ts, src/setup/firstRun/HicStep.tsx, src/setup/registry.ts, src/setup/cards/ (index.ts, controlLevel.tsx, money/), src/App.tsx, src/shell/Sidebar.tsx, docs/releases/v0.6.9.md
 surfaces: [CORE-onboarding, CORE-setup]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-25T00:00:00Z
+branch: codex/core-069-guides
 author: Citrate team
 nav_order: 2
 ---
@@ -38,7 +38,7 @@ Your control level determines when your agent asks for permission. Select a leve
 | HIC-0 | The agent can observe and read. It cannot make changes. |
 | HIC-1 | You review each action before it runs. |
 | HIC-2, Auto for safe actions | The agent can read, edit and use local Git in a folder you grant. Sending data out, spending and publishing require your approval. |
-| HIC-3 | Requires an enforced [sandbox](/core/agent-sandbox). In 0.6.8, bundled agent sessions fall back to HIC-1 and ask each time. |
+| HIC-3 | Requires an enforced [sandbox](/core/agent-sandbox). Bundled agent sessions fall back to HIC-1 and ask each time. |
 
 Core preselects **Auto for safe actions**. On macOS and Linux, confirming it grants access to `Citrate Workspace`. On Windows, choose **Not now**, then grant a folder for writing in **Settings › Agent › 2 · Details › Terminal & folders** before choosing Auto.
 
@@ -53,4 +53,4 @@ Open **Agent › Setup** and choose a task. The checklist shows what is ready an
 - **Get a local model** to run your agent on this computer. Allow about 4.6 GB for the download. Then choose **Check your agent's setup** and try a prompt in [Agent › Chat](/core/agents).
 - **Link a machine** to [connect a second computer](/core/fleet-wizard).
 
-The badge in the lower-right corner tracks seven [membership steps](/core/membership), from signing in to producing blocks. You can use the workspace without enrolling as a block producer.
+The badge in the lower-right corner tracks seven [membership steps](/core/membership), from signing in to seeing a block from your node. Open **Membership** to review a pending step. You can use the workspace without enrolling as a block producer.

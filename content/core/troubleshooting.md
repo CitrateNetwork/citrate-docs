@@ -4,13 +4,13 @@ codex_slug: /core/troubleshooting
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src-tauri/src/node.rs, src/shell/UpdateBanner.tsx, src/wallet/pqCall.ts, src/identity/StarkMembershipCard.tsx, docs/RELEASE_LINUX.md, docs/NETWORK_PORTS_AND_FIREWALL.md, docs/releases/v0.6.8.md, src-tauri/src/lanes/l0/member_token_auto.rs, src-tauri/src/lanes/l0/node_enroll.rs, src/fl/TrainingFlow.tsx
+source: citrate-core src-tauri/src/node.rs, src/shell/UpdateBanner.tsx, src/wallet/pqCall.ts, src/identity/StarkMembershipCard.tsx, docs/RELEASE_LINUX.md, docs/NETWORK_PORTS_AND_FIREWALL.md, docs/releases/v0.6.9.md, src-tauri/src/lanes/l0/member_token_auto.rs, src-tauri/src/lanes/l0/node_enroll.rs, src/fl/TrainingFlow.tsx
 surfaces: [CORE-node, CORE-settings, CORE-agent, CORE-identity]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-23T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-25T00:00:00Z
+branch: codex/core-069-guides
 author: Citrate team
 nav_order: 7
 ---
@@ -35,14 +35,16 @@ If **Update required** covers the workspace, let the download finish and choose 
 
 - **The browser finished but Core is waiting.** Keep the desktop app open during [sign-in](/core/getting-started#sign-in). Return to Core and choose **Continue**.
 - **Sign-out could not clear saved information.** Treat the device as still holding local information. When the service is reachable, sign in and sign out again. Check for any [exported profile files](/core/tour#share-a-page) separately.
-- **The member token is pending.** Open the **Membership** badge to check payment and ID verification. Core retries network confirmation. Follow the [message beside the waiting step](/core/membership#if-setup-pauses).
+- **The member token is pending.** Open **Membership** and choose **Check pending mint**. Wait for the result before trying again. Follow the [message beside the waiting step](/core/membership#if-setup-pauses).
 - **Send or Receive is unavailable.** Wait for your [member account](/core/wallet) to appear on the network. If an earlier transfer is pending, choose **Check again** before attempting another.
 
 ## Node and training
 
-- **No peers.** Wait a few minutes after a restart, then use **Machines › Check the firewall**. Check outbound access to `30303`.
+- **No height after a restart.** Opening the stored chain can take several minutes. Leave Core running and check **Dashboard** for a height.
+- **No peers.** A dash means the count is unavailable. If the count stays at zero for a few minutes, use **Machines › Check the firewall**. Check outbound access to `30303`.
 - **High memory use.** Check whether block height is advancing in **Node › Status**. First sync can take hours. If memory keeps growing after sync, record the time, height and peer count for support.
-- **Production paused.** Check **Node › Status › Validator** and the [production requirements](/core/run-a-node#when-production-pauses). The first retry comes after ten minutes. Leave the node running.
+- **Enrolled but no recent block.** Open [Node › Status › This node](/core/run-a-node#check-production). Check **Production mode**, then look at the range in **Recent blocks**. A follower can sync without proposing blocks.
+- **Production paused.** Read **Last production check** in **Node › Status** and check the [production requirements](/core/run-a-node#when-production-pauses). The first retry comes after ten minutes. Leave the node running.
 - **The coordinator is unreachable.** Choose **Read again** in [Train together](/core/groups#train-together). Check **Group connections** and **Node status** separately. A working node does not establish that a coordinator replied.
 
 ## Agents
