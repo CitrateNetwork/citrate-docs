@@ -4,13 +4,13 @@ codex_slug: /core/groups
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/shell/places.ts, src/onboarding/Onboarding.tsx, src/surfaces/HaveAnInvite.tsx, src/surfaces/groups/GroupChat.tsx, src/surfaces/groups/GroupMembers.tsx, src/surfaces/groups/GroupSheets.tsx, src/surfaces/groups/groupPins.ts, src/surfaces/groups/memberRoles.ts, src/surfaces/groups/groupAlerts.ts, src-tauri/src/invites.rs, src-tauri/src/lanes/l4/groups_history.rs, src/fl/RoundsRoute.tsx, src/fl/Matches.tsx, src/fl/joinAvailability.ts, src/fl/WorkSettings.tsx, src/fl/TrainingFlow.tsx, src/fl/LiveRound.tsx, src/fl/Datasets.tsx, src/fl/TrajectoryConsent.tsx, src/fl/OpenRound.tsx, src/fl/roundDraft.ts, src/fl/Adapters.tsx, src/models/AdapterEvalRunner.tsx, src/surfaces/Cluster.tsx, src/shell/Sidebar.tsx, src-tauri/network/profiles.json
+source: citrate-core src/shell/places.ts, src/onboarding/Onboarding.tsx, src/surfaces/HaveAnInvite.tsx, src/surfaces/InvitePanel.tsx, src/shell/groupLabels.ts, src/components/OrchardGroupMenu.tsx, src/surfaces/groups/GroupChat.tsx, src/surfaces/groups/GroupMembers.tsx, src/surfaces/groups/GroupSheets.tsx, src/surfaces/groups/groupPins.ts, src/surfaces/groups/memberRoles.ts, src/surfaces/groups/groupAlerts.ts, src-tauri/src/invites.rs, src-tauri/src/lanes/l4/groups_history.rs, src/fl/RoundsRoute.tsx, src/fl/Matches.tsx, src/fl/joinAvailability.ts, src/fl/WorkSettings.tsx, src/fl/TrainingFlow.tsx, src/fl/LiveRound.tsx, src/fl/Datasets.tsx, src/fl/TrajectoryConsent.tsx, src/fl/OpenRound.tsx, src/fl/roundDraft.ts, src/fl/Adapters.tsx, src/models/AdapterEvalRunner.tsx, src/surfaces/Cluster.tsx, src/shell/Sidebar.tsx, src-tauri/network/profiles.json
 surfaces: [CORE-groups, CORE-train]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-25T00:00:00Z
+branch: codex/core-069-guides
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.5
 ---
@@ -22,7 +22,7 @@ Open **Groups › Chat** to join a conversation. Group membership lets you chat.
 Open the `citrate://invite` link you received in Core.
 
 - During [sign-in](/core/getting-started#sign-in), choose **Have an invite?**, paste the link and choose **Open**. Core keeps the invite while you finish setup.
-- From **Groups › Chat**, choose **Join with an invite**, paste the link and choose **Check invite**.
+- From **Groups › Chat**, expand **Your groups**, choose **Join with an invite**, paste the link and choose **Check invite**.
 
 ![The empty invite field and Open button above the Citrate sign-in form.](/images/core/0.6.8/group-invite.webp)
 
@@ -32,11 +32,23 @@ An invite works once and expires after 14 days. If it has expired or someone alr
 
 ## Run a conversation
 
-Choose **Create a group** to start one. Owners and admins can invite people and pin up to three messages. When all three slots are full, choose which pin to replace.
+In **Groups › Chat**, expand **Your groups**. Type a name in **Search groups** and select a conversation. Opening a mention takes you to the conversation it came from. Collapse **Group details** for more room.
 
-- Mention **@Hermes** to ask your agent a question in the conversation.
+- **Invite someone.** Choose **Create a group** to start your first group. Core opens **Members**. Owners and admins can send a single-use link. Share it privately with the intended recipient. If they still use 0.6.8, choose **Copy for 0.6.8** when available.
+- **Name a group.** In **Members**, enter a name in **Group label on this device** and choose **Save label**. Only your account sees the name on this device. Clear the field and save again to remove it.
+- **Pin a message.** Owners and admins can pin up to three messages. When all three slots are full, choose which pin to replace.
 - Open **Chat › Alerts** for invite requests, replies from Hermes and round drafts awaiting review. Select an alert to open the place where you can act.
 - Open **Members** to see roles. Read-only members can follow the conversation but cannot post or share files. Only the owner can change an admin's role. Check the selected person before choosing **Offboard**. This action is permanent.
+
+## Ask Hermes in a group
+
+**Everyone in the group can read your question.** To review an answer privately, turn on **Keep Hermes replies private while I’m in this group** below the message box before sending your question.
+
+1. Mention **@Hermes** in your message and choose **Send**.
+2. Read the answer. Choose **Dismiss** to leave it out of the chat, or **Review to share** to check the text and recipients before posting.
+3. Share or dismiss the answer before asking again. Your next question to Hermes replaces the private reply.
+
+Changing groups or membership resets the preference. Training proposals and answers flagged for review open a review card.
 
 ## Share a file
 
@@ -52,7 +64,7 @@ If members cannot open a file you added through [Node › Storage › Files](/co
 
 A training round gives several computers a shared task. Each computer works on local examples, and the coordinator tracks the work. Open **Train together** in the sidebar or **Groups › Train together**. Reading the overview sends no training data and leaves participation unchanged.
 
-On the Citrate testnet, Core 0.6.8 lets you browse rounds, prepare local datasets and save a round draft. Joining or launching a round from the app is unavailable.
+On the Citrate testnet, you can browse rounds, prepare local datasets and save a round draft. Joining or launching a round from the app is unavailable.
 
 ### Check the three signals
 

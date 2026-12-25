@@ -23,18 +23,22 @@ Confirmation is probabilistic. Enforced checkpoint finality is specified, not ru
 - [Account abstraction and identity](https://docs.citrate.ai/markdown/aa/identity.md)
 - [x402 payments](https://docs.citrate.ai/markdown/contracts/x402.md)
 
-## Citrate Core 0.6.8 alpha
+## Citrate Core 0.6.9 alpha
 
 - [What Citrate Core is](https://docs.citrate.ai/markdown/core/overview.md)
+- [Orchard release notes](https://docs.citrate.ai/markdown/core/releases.md)
+- [Update Citrate Core](https://docs.citrate.ai/markdown/core/updates.md)
+- [Install Core and verify the Windows checksum](https://docs.citrate.ai/markdown/core/install.md)
+- [Membership setup and pending mints](https://docs.citrate.ai/markdown/core/membership.md)
 - [First launch and sign-in](https://docs.citrate.ai/markdown/core/getting-started.md)
 - [Screen-by-screen tour](https://docs.citrate.ai/markdown/core/tour.md)
-- [Group chat, file sharing and training](https://docs.citrate.ai/markdown/core/groups.md)
+- [Group chat, private Hermes replies, and training](https://docs.citrate.ai/markdown/core/groups.md)
 - [Link machines and check connectivity](https://docs.citrate.ai/markdown/core/fleet-wizard.md)
 - [Agents and chat](https://docs.citrate.ai/markdown/core/agents.md)
 - [Choose an agent control level](https://docs.citrate.ai/markdown/core/permissions.md)
 - [Find models on Hugging Face and GitHub](https://docs.citrate.ai/markdown/core/models.md)
 - [Settings and connections](https://docs.citrate.ai/markdown/core/settings.md)
-- [Run a node from the app](https://docs.citrate.ai/markdown/core/run-a-node.md)
+- [Check node sync, production mode, and recent blocks](https://docs.citrate.ai/markdown/core/run-a-node.md)
 - [Keys and safe operation](https://docs.citrate.ai/markdown/core/safety.md)
 - [For agents and headless operators](https://docs.citrate.ai/markdown/core/for-agents.md)
 

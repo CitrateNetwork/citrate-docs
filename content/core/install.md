@@ -4,13 +4,13 @@ codex_slug: /core/install
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core docs/releases/v0.6.8.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json
+source: citrate-core docs/releases/v0.6.9.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json
 surfaces: [CORE-install]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/ecosystem-almanac
-updated: 2026-12-23T00:00:00Z
+branch: codex/core-069-guides
+updated: 2026-12-25T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.2
 ---
@@ -61,7 +61,7 @@ sudo apt install ./Citrate-Core-linux-x86_64.deb
 
 The Windows installer is unsigned. **Verify the file before opening it.**
 
-1. Download `Citrate-Core-windows-x86_64-setup.exe`. Open the [official SHA-256 checksum for Citrate Core 0.6.8 on Windows x64](https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt).
+1. Download `Citrate-Core-windows-x86_64-setup.exe`. Open the [official SHA-256 checksum for Citrate Core 0.6.9 on Windows x64](https://www.citrate.ai/checksums/citrate-core-0.6.9-windows-x64.txt).
 2. Open PowerShell in the folder containing the installer and run the command below.
 3. Compare the entire **Hash** value to the SHA-256 for that release's Windows installer. **Stop if the values differ or the matching checksum is unavailable.**
 

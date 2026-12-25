@@ -6,16 +6,16 @@ org_scope: ~
 source_kind: authored
 source: citrate-core src/shell/places.ts, src/shell/PlaceView.tsx, src/shell/routes/l1.tsx, src/shell/routes/l6.tsx, src/surfaces/, src/onboarding/SetupBadge.tsx, src/notify/InboxBell.tsx, src/shell/FullAutonomyBanner.tsx, release/flags.json, src/shell/Sidebar.tsx, src/surfaces/OrchardHome.tsx, src/surfaces/orchardHomeData.ts, src/components/OrchardPicture.tsx, src/shell/slices/storage.ts, src/shell/slices/cluster.ts, src-tauri/src/storage.rs, src-tauri/src/storage_backup.rs, src-tauri/src/lanes/l9/ipfs_seal.rs
 surfaces: [CORE-shell, CORE-dashboard, CORE-agent, CORE-groups, CORE-train, CORE-node, CORE-cluster, CORE-storage, CORE-files, CORE-wallet, CORE-models, CORE-commissary, CORE-journal, CORE-connections, CORE-settings, CORE-alf]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-25T00:00:00Z
+branch: codex/core-069-guides
 author: Citrate team
 nav_order: 3
 ---
 
-The sidebar opens **My home**, **Groups**, **Agent**, **Node** and **Marketplace**. Use the shortcuts for **Train together**, **Machines** and **Connections** to go straight to those tabs. The gear opens [Settings](/core/settings).
+The sidebar opens **Dashboard**, **My home**, **Groups**, **Agent**, **Node**, and **Marketplace**. Use [Dashboard](/core/run-a-node#check-sync) to check block height, sync progress, and direct peers. Use the shortcuts for **Train together**, **Machines** and **Connections** to go straight to those tabs. The gear opens [Settings](/core/settings).
 
 Choose **Collapse the sidebar** to make room for your work. Use **Expand the sidebar** to bring it back.
 
@@ -57,7 +57,7 @@ The download creates a file on your computer. It leaves out your Top 8 and accou
 
 ## Groups
 
-Open [Groups › Chat](/core/groups) for conversations and alerts, **Members** for people and roles, or [Train together](/core/groups#train-together) for training inputs and round progress. ALF members also have an **ALF** tab.
+Open [Groups › Chat](/core/groups#run-a-conversation) and expand **Your groups** to search or switch conversations. Choose **Members** for people, roles, and local group labels, or [Train together](/core/groups#train-together) for training inputs and round progress. ALF members also have an **ALF** tab.
 
 ## Agent
 

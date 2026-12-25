@@ -12,11 +12,46 @@ function readAsGuest(slug: string) {
 describe("Almanac reader", () => {
   it("links to the Windows checksum and the Orchard release section", () => {
     const install = readAsGuest("/core/install");
-    expect(install).toContain('href="https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt"');
+    expect(install).toContain('href="https://www.citrate.ai/checksums/citrate-core-0.6.9-windows-x64.txt"');
     expect(install).not.toContain('href="https://www.citrate.ai/download/get?p=windows"');
     const notes = readAsGuest("/core/releases");
+    expect(install).not.toContain("citrate-core-0.6.8-windows-x64.txt");
+    expect(notes).toContain('href="#orchard-069"');
+    expect(notes).toContain('id="orchard-069"');
+    expect(notes.indexOf('id="orchard-069"')).toBeLessThan(notes.indexOf('id="orchard-068"'));
     expect(notes).toContain('href="#orchard-068"');
     expect(notes).toContain('id="orchard-068"');
+    expect(notes.slice(notes.indexOf('id="orchard-068"'))).toContain(
+      'href="https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt"',
+    );
+  });
+
+  it("links each 0.6.9 task to a public guide with a matching heading", () => {
+    const notes = readAsGuest("/core/releases");
+    for (const [slug, id] of [
+      ["/core/groups", "run-a-conversation"],
+      ["/core/groups", "ask-hermes-in-a-group"],
+      ["/core/membership", "get-your-member-token"],
+      ["/core/run-a-node", "check-production"],
+      ["/core/install", "windows"],
+    ]) {
+      expect(notes).toContain(`href="${slug}#${id}"`);
+      expect(readAsGuest(slug)).toContain(`id="${id}"`);
+    }
+    for (const page of ["/core/overview", "/core/updates", "/security/posture"]) {
+      expect(readAsGuest(page)).toContain('href="/core/releases#orchard-069"');
+    }
+  });
+
+  it("distinguishes a public question from a private reply and enrollment from production", () => {
+    const groups = readAsGuest("/core/groups");
+    expect(groups).toContain("Everyone in the group can read your question");
+    expect(groups).toContain("Review to share");
+    const node = readAsGuest("/core/run-a-node");
+    for (const label of ["Enrollment", "Production mode", "Recent blocks", "Last production check"]) {
+      expect(node).toContain(label);
+    }
+    expect(readAsGuest("/core/membership")).toContain("Check pending mint");
   });
 
   it("gives hidden and unknown guides identical recovery links without echoing the path", () => {

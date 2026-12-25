@@ -4,12 +4,13 @@ codex_slug: /security/government-software
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core docs/releases/v0.6.8.md, src-tauri/src/chat_route.rs, src-tauri/src/update_policy.rs, OMB M-25-22 and M-26-05, FedRAMP, Section508.gov
+source: citrate-core docs/releases/v0.6.9.md, src-tauri/src/chat_route.rs, src-tauri/src/update_policy.rs, OMB M-25-22 and M-26-05, FedRAMP, Section508.gov
 surfaces: [SEC-posture, ENT-federal, ENT-procurement]
-audited_against_sha: 61de002a
+audited_against_sha: a3639360
 status: Specified
 created: 2026-12-24T00:00:00Z
-branch: codex/core-068-illustrated-guides
+updated: 2026-12-25T00:00:00Z
+branch: codex/core-069-guides
 author: Citrate team
 nav_order: 4
 ---
@@ -29,7 +30,7 @@ Ask an agent to summarize a published meeting agenda. Have a second person compa
 
 ## What would a Core trial look like?
 
-1. Install the [approved Core build](/core/install) on a test device. [Core 0.6.8](https://github.com/CitrateNetwork/citrate-core/blob/61de002a77287f1637209adb7f3186442e3adebc/docs/releases/v0.6.8.md) is a required alpha update. Confirm how your team will handle [downloads and restarts](/core/updates).
+1. Install the [approved Core build](/core/install) on a test device. [Core 0.6.9](/core/releases#orchard-069) is a required alpha update. Confirm how your team will handle [downloads and restarts](/core/updates).
 2. Choose **Local only** for chat and run the [agent permissions test](/security/ai-governance). Check network activity separately for updates, identity, and any connected services.
 3. Give the reviewer the original agenda and summary. Record errors, unexpected connections, and tasks that required assistance. Assign an owner to each issue before expanding access.
 

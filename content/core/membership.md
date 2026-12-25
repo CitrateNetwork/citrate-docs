@@ -4,13 +4,13 @@ codex_slug: /core/membership
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core src/onboarding/SetupBadge.tsx, src/onboarding/onboardingSteps.ts, src-tauri/src/lanes/l0/member_token_auto.rs, src/identity/memberTokenAuto.ts, src/identity/StarkMembershipCard.tsx, src/identity/starkRegister.ts, src/identity/pqMint.ts, src/wallet/pqCall.ts, src/surfaces/Wallet.tsx, src/setup/cards/money/account.ts, src-tauri/src/lanes/l0/membership_stark_register.rs, membership_standing.rs
+source: citrate-core src/onboarding/SetupBadge.tsx, src/onboarding/onboardingSteps.ts, src-tauri/src/lanes/l0/member_token_auto.rs, src/identity/memberTokenAuto.ts, src/identity/StarkMembershipCard.tsx, src/identity/starkRegister.ts, src/identity/pqMint.ts, src/identity/mintRecovery.ts, src/wallet/pqCall.ts, src/surfaces/Wallet.tsx, src/setup/cards/money/account.ts, src-tauri/src/lanes/l0/membership_stark_register.rs, membership_standing.rs
 surfaces: [CORE-identity, CORE-wallet, CORE-setup]
-audited_against_sha: 61de002a
-status: Implemented, Citrate Core 0.6.8 alpha
+audited_against_sha: a3639360
+status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/ecosystem-almanac
-updated: 2026-12-23T00:00:00Z
+branch: codex/core-069-guides
+updated: 2026-12-25T00:00:00Z
 author: Larry Klosowski
 nav_order: 2.5
 ---
@@ -24,21 +24,23 @@ Open **Membership** in the lower-right corner of Core to see your progress. The 
 3. **ID verified** confirms that your identity check is complete. You can run a follower node without this step. A member token and block production require it.
 4. For **Member token**, review the request to link your member account to your identity. Check the account and approve it if the details are correct.
 
-Core registers a commitment with Citrate Identity and proves membership on your device. A relay submits the proof and the network sponsors the fee. If the relay cannot submit it, review the request in **Node › `Wallet` › Identity**.
+If **Check pending mint** appears, use it to check the earlier request. Wait for a result before starting another mint.
+
+If Core asks you to complete the mint, choose **Review mint below**, then **Prove membership and prepare mint**. Your device prepares a proof of membership. At **Approve this mint?**, check the account and network. Choose **Approve and send** if the details are correct, or **Cancel** to stop. A relay submits the proof and the network sponsors the fee.
 
 The first token creates your [member account](/core/wallet). Its signing key lives in this device's keychain. Read [keys and safety](/core/safety) before changing devices.
 
 ## Finish node setup
 
-The last three steps show what the network has recorded.
+Core checks enrollment, the bond, and block history separately.
 
 | Step | When it completes |
 |---|---|
 | **Node enrolled** | The network has registered your node as a producer. |
 | **Node bond** | The network has recorded the bond for your node. |
-| **Producing blocks** | A recent block came from your node's producer key. |
+| **Block production** | The step changes to **Block observed** when the node is enrolled, caught up, and enabled, and a sampled block matches its key. |
 
-Follow [Enroll as a producer](/core/run-a-node#enroll-as-a-producer) to complete these steps. During the soak, the faucet is off. The network sponsors the member token, node bond and enrollment.
+Follow [Enroll as a producer](/core/run-a-node#enroll-as-a-producer) to complete these steps. To see whether production is enabled now, [check Production mode](/core/run-a-node#check-production). During the soak, the faucet is off. The network sponsors the member token, node bond and enrollment.
 
 ## If setup pauses
 
