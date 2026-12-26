@@ -9,8 +9,8 @@ surfaces: [CORE-agent, CORE-settings]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/ecosystem-almanac
-updated: 2026-12-24T00:00:00Z
+branch: codex/almanac-canonical-dec26
+updated: 2026-12-26T00:00:00Z
 author: Larry Klosowski
 nav_order: 7.7
 ---
@@ -30,6 +30,8 @@ Your control level determines which actions an agent can take on its own. Check 
 During [first setup](/core/getting-started#choose-your-control-level), Core suggests HIC-2. Choose **Review this level** to check what will change. Until you confirm a choice, Core uses HIC-1. **High-control mode** only reveals more tabs in the interface.
 
 ![The four control levels during setup, with HIC-2 selected and the Not now and Review this level buttons below.](/images/core/0.6.8/control-levels.webp)
+
+*Core 0.6.8.*
 
 ## Grant a project folder
 

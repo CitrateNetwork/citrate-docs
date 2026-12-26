@@ -9,8 +9,8 @@ surfaces: [CORE-agent, CORE-connections]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/ecosystem-almanac
-updated: 2026-12-24T00:00:00Z
+branch: codex/almanac-canonical-dec26
+updated: 2026-12-26T00:00:00Z
 author: Larry Klosowski
 nav_order: 7.6
 ---
@@ -26,6 +26,8 @@ Open **Agent › Agents** and choose **Which agent answers a new chat**. Pick an
 To give the selected agent a picture on this device, open **Local picture for this agent**. Choose a fruit or upload a PNG, JPEG or WebP up to 1 MB and 4,096 pixels per side. Choose **Restore original** to remove your selection.
 
 ![The Linux agent picker shows fruit portraits, a file upload and Hermes selected. The banner reports unknown autonomy status.](/images/core/0.6.8/agent-pictures.webp)
+
+*Core 0.6.8.*
 
 If you see **Full autonomy status unknown**, Core cannot confirm whether this mode is still on. Choose **Stop** in the banner and check [Full autonomy](/core/permissions#full-autonomy) before starting a task.
 

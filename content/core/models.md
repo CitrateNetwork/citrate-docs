@@ -9,8 +9,8 @@ surfaces: [CORE-models, CORE-commissary]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.9
 ---
@@ -27,11 +27,15 @@ Choose **Hugging Face**, enter `gemma gguf` or a model name and choose **Search*
 
 ![Hugging Face results on Linux show several Gemma files with their sizes, revisions and Details buttons.](/images/core/0.6.8/hugging-face.webp)
 
+*Core 0.6.8.*
+
 ### GitHub
 
 Choose **GitHub**, enter the exact repository name in `owner/repo` format and choose **Search**. To give an agent access to a GitHub account, use [Connections](/core/agents#connections).
 
 ![The GitHub search field under Add a model on macOS takes the repository owner and name.](/images/core/0.6.8/github-models.webp)
+
+*Core 0.6.8.*
 
 ## Download a model
 

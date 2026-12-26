@@ -9,8 +9,8 @@ surfaces: [CORE-shell, CORE-dashboard, CORE-agent, CORE-groups, CORE-train, CORE
 audited_against_sha: a3639360
 status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-25T00:00:00Z
-branch: codex/core-069-guides
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Citrate team
 nav_order: 3
 ---
@@ -73,6 +73,8 @@ Open **Node › Storage › Files**. Start with a file you can share publicly. D
 
 ![The Files tab on macOS shows the drop area, Browse button and IPFS privacy notice.](/images/core/0.6.8/storage-files.webp)
 
+*Core 0.6.8.*
+
 IPFS is a public network. Anyone with the CID may be able to fetch the stored bytes. Core normally encrypts Files imports with a key on this device. [Sharing from disk in group chat](/core/groups#share-a-file) creates a readable copy for anyone with its link.
 
 - **Files** lists the CID and size. Choose **Retrieve** to save a copy. If the file store is unreachable, choose **Retry connection** or **Start file store**.
@@ -86,6 +88,8 @@ IPFS is a public network. Anyone with the CID may be able to fetch the stored by
 3. Choose **Export encrypted to a folder** and pick the destination. Check the export summary for skipped items.
 
 ![Backup has separate Files and Memory checkboxes, two passphrase fields and restore options.](/images/core/0.6.8/storage-backup.webp)
+
+*Core 0.6.8.*
 
 To check a backup, select **Choose an encrypted backup**, enter its passphrase and select **Open and check**. Review the file count and size before selecting the parts to restore. Restoring memory keeps the previous store alongside the restored one.
 
