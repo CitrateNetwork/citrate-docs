@@ -9,13 +9,13 @@ surfaces: [CORE-install]
 audited_against_sha: a3639360
 status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/core-069-guides
-updated: 2026-12-25T00:00:00Z
+branch: codex/almanac-canonical-dec26
+updated: 2026-12-26T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.2
 ---
 
-Get Citrate Core from the [official download page](https://www.citrate.ai/download). If you have a personal invitation, open the download link in your email. For an existing installation, follow [Update Citrate Core](/core/updates).
+Open the [Core download page](https://www.citrate.ai/download) to request access. If you have a personal invitation, use the download link in your email. If Core is already installed, follow [Update Citrate Core](/core/updates).
 
 ## What you need
 

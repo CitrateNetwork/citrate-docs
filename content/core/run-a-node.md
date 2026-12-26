@@ -9,8 +9,8 @@ surfaces: [CORE-node]
 audited_against_sha: a3639360
 status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-25T00:00:00Z
-branch: codex/core-069-guides
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Citrate team
 nav_order: 4
 ---
@@ -23,8 +23,6 @@ Open **Dashboard** for a quick look at local height, sync progress, and direct p
 
 Choose **Open node status** or go to **Node › Status**. When Core says **Syncing**, the number of blocks behind is the difference between the network's latest height and your local height. The network keeps adding blocks as you catch up.
 
-![Core 0.6.8 on macOS shows an enrolled node 10,702 blocks behind while syncing.](/images/core/0.6.8/node-status.webp)
-
 1. Under **This node**, check **Height** and **Direct peers**. Opening an existing chain can take several minutes after a restart. Leave Core running.
 2. Compare **Height** with **Network › Network head**. Look for the local height to increase over time. The first sync can take several hours and use extra memory.
 3. If the peer count stays at zero, open **Machines › Check the firewall**. Check outbound access to port `30303`, then choose **Check again**. Core reads your firewall settings without changing them.
@@ -36,6 +34,8 @@ Keep Core running while it syncs. You can close the window and leave Core in the
 Turn on [High-control mode](/core/settings#advanced-controls), then open **Node › Services**. Find the service you want to check. **Alive** means the process is running. **Readiness** tells you whether Core has checked if it can respond. **Not assessed** means there is no readiness result.
 
 ![Services shows separate readings for the node, memory, local chat and embedding services, with restart counts and log buttons.](/images/core/0.6.8/node-services.webp)
+
+*Node Services on macOS in Core 0.6.8.*
 
 If a service keeps restarting, check its **Restarts** count and choose **Open its logs on Node › Advanced**. For sync progress and public peers, return to **Status**.
 
