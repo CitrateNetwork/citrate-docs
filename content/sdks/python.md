@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/
 surfaces: [SDK-PY-client, SDK-PY-managers, SDK-PY-cli]
-audited_against_sha: 3693ac0
+audited_against_sha: 83fef23
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -25,6 +25,13 @@ python -m pip wheel --no-deps --wheel-dir dist .
 python -m pip install dist/citrate_labs_sdk-0.10.0rc1-py3-none-any.whl
 python -m pip show citrate-labs-sdk
 ```
+
+### Migrating documentation builds
+
+Remove `[docs]` from `citrate-labs-sdk[docs]` when upgrading. The candidate retires
+that extra. Atlas generates the [API reference](/sdks/api-reference) from the SDK
+source and CLI help. If your own documentation uses Sphinx, declare it and its
+extensions in your documentation project's dependencies.
 
 ## Verify the network
 
@@ -79,4 +86,4 @@ The Python package installs `citrate` in the virtual environment. Use the explic
 
 ## Source and verification
 
-See `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/3693ac0/citrate_sdk).
+Review `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the [candidate source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/83fef23/citrate_sdk).

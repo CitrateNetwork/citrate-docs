@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/client.py
 surfaces: [SDK-PY-client]
-audited_against_sha: 3693ac0
+audited_against_sha: 83fef23
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team

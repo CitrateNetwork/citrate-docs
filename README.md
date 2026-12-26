@@ -115,6 +115,7 @@ optional live knowledge-graph (`MEM_*`) wiring.
 
 Check out the reviewed JS and Python SDK revisions as siblings of this repository.
 Activate the matching Python environment so `python3 -m citrate_sdk.cli --help` works.
+Install the SDK with its runtime dependencies. Atlas does not need Sphinx or the retired Python `[docs]` extra.
 Run `npm run docs:api`, review the source revisions and examples, then run
 `npm run content` and `npm run docs:chain-check`. Commit the [generated reference](content/sdks/_generated/api-reference.md)
 with its guides. Builds without sibling SDKs retain the committed page. A failed CLI

@@ -606,14 +606,14 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/python": {
     "repo": "citrate-sdk-python",
-    "sha": "3693ac0",
+    "sha": "83fef23",
     "head": "237b164",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/python/tutorials/python-quickstart": {
     "repo": "citrate-sdk-python",
-    "sha": "3693ac0",
+    "sha": "83fef23",
     "head": "237b164",
     "behind": 0,
     "headDate": "2026-12-14"
