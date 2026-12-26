@@ -4,72 +4,38 @@ codex_slug: /sdks/overview
 tier: public
 org_scope: ~
 source_kind: authored
-source: npm @citratelabs + PyPI citrate-labs-sdk (published packages)
+source: citrate-sdk-js/package.json, citrate-sdk-python/pyproject.toml, citrate-sdk-marketplace/package.json, citrate-chain/contracts/addresses/40204.json
 surfaces: [SDK-overview]
-audited_against_sha: 2f8da46
+audited_against_sha: af36277
 status: Implemented
 created: 2026-07-29T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-The Citrate SDKs are published and installable today. They run against testnet chain 40204 and are
-pre-audit. This page is the honest map of what exists, what each one is for, and exactly where identity
-verification (KYC) is required and where it is not.
+## Choose a package for TOK1B
 
-## The packages
+The testnet changed genesis on 11 December 2026 and kept chain ID `40204`. An older SDK can connect and read a balance while using the wrong contract addresses. Verify [block zero](/chain/genesis) before trusting the result.
 
-| Package | Registry | What it is |
+These **unreleased candidates** target TOK1B. Build from a reviewed candidate checkout or install its verified artifact. Check the version in your lockfile. A plain registry install can still select an earlier network.
+
+| Package | Candidate | Use it for |
 |---|---|---|
-| **`@citratelabs/sdk`** | npm | The canonical TypeScript/JavaScript SDK: the client, the account-abstraction Keyring account, identity/OIDC, entitlements, a memory client, and the inference-gateway client. Start here. |
-| **`@citratelabs/marketplace-sdk`** | npm | The compute-marketplace SDK: contract bindings, ABI decoders, and the x402 payment client. |
-| **`citrate-labs-sdk`** | PyPI | The Python SDK. Non-canonical and opt-in; it may lag the TypeScript SDK. |
+| [`@citratelabs/sdk`](/sdks/js) | `0.6.0-rc.1` | TypeScript and JavaScript reads, React hooks, account operations and [identity](/sdks/identity) |
+| [`citrate-labs-sdk`](/sdks/python) | `0.10.0rc1` | Python scripts, model reads and network diagnostics |
+| [`@citratelabs/marketplace-sdk`](/sdks/marketplace) | `0.3.0-rc.1` | Contract availability, ABI helpers and event decoding |
+| `@citratelabs/chain-config` | `0.4.0-rc.1` | Shared chain and address configuration |
 
-`@citratelabs/citrate-js` is **deprecated**. It was renamed to `@citratelabs/sdk` and only re-exports it for
-one migration cycle. Use `@citratelabs/sdk`.
+Replace deprecated `@citratelabs/citrate-js` imports with `@citratelabs/sdk`. Remove stored addresses for earlier testnets, including r1007. Reconcile your configuration with the [current address book](/chain/addresses). Confirm runtime code separately for each contract you call.
 
-```bash
-npm i @citratelabs/sdk               # TypeScript / JavaScript
-npm i @citratelabs/marketplace-sdk   # marketplace + x402
-pip install citrate-labs-sdk         # Python
-```
+## Migrate a client
 
-## What each SDK gives you
-
-- **`@citratelabs/sdk`**: a `CitrateClient` over the 40204 RPC; the account-abstraction surface (predict a
-  counterfactual ERC-4337 Keyring account from an identity, verify it on-chain, request a factory deploy
-  permit, no key custody); the OIDC/SIWE identity client; the entitlement capability map; a memory client;
-  and an OpenAI-shaped inference-gateway client.
-- **`@citratelabs/marketplace-sdk`**: post and watch marketplace jobs, decode receipts, and pay metered
-  endpoints over x402 with a spend-capped client.
-- **`citrate-labs-sdk`**: a Python surface over the same chain and gateway for teams that live in Python.
+1. Read a public address with the [JavaScript tutorial](/sdks/tutorials/first-app-with-sdk-js) or [Python tutorial](/sdks/python/tutorials/python-quickstart). The expected genesis hash is `0xe369690404ecbcaeeeca7e9706ee0398e25c8d35e49c9752ff3fa94fdcdff82e`.
+2. For first-party sign-in, configure a trusted identity key pin and retain both parts of the [verified session](/sdks/identity). Keep the session separate from account signing keys.
+3. Move sponsored writes to the [hybrid PQAccount flow](/sdks/bundler). A passkey-only Kernel prediction cannot identify a TOK1B account. Direct account transfers and contract creation are restricted.
+4. Check [marketplace availability](/sdks/tutorials/post-a-marketplace-job) before offering jobs. Paid gateway routes are not deployed.
 
 ## Where KYC is required, and where it is not
 
-We are explicit about this because it is the first thing an integrator needs to know. Identity verification
-on Citrate is **in-house (VERI)**, keyed to a real human or institutional account through the authorization
-spine; Citrate keeps a status and two dates, never the documents.
-
-**No KYC required**, build and read freely:
-
-- Installing any SDK and reading the chain (blocks, transactions, receipts, contract state).
-- Predicting and verifying an account-abstraction Keyring account address.
-- Signing in with OIDC or SIWE at the `public` tier.
-- Calling public inference-gateway routes and the public x402 sandbox.
-
-**KYC required** (the `commercial.kyc` entitlement tier), actions that touch money, regulated compute, or
-gated artifacts:
-
-- Selling compute on the marketplace (operator-side).
-- Paid membership grants and validator staking.
-- Downloading tier-gated artifacts from the Commissary, and reading `commercial.kyc` docs.
-- Requesting scoped access to the not-yet-public repositories.
-
-The gate is an entitlement claim the authority mints from the account's verified status; the SDK reads it and
-fails closed. A call that needs `commercial.kyc` on an unverified account is refused with a clear reason, not
-a silent partial success.
-
-## Status
-
-Published and pre-audit, running against testnet 40204. External audits gate the stable and mainnet releases.
-See [the JS SDK](/sdks/js), [the Python SDK](/sdks/python), [the marketplace SDK](/sdks/marketplace),
-[identity](/sdks/identity), and [entitlements](/sdks/entitlements) for the per-surface detail.
+Public chain reads and package installation need no identity verification. For gated actions check the service's policy and the verified [entitlement claim](/sdks/entitlements). A commercial capability alone does not prove KYC. A service that requires `commercial.kyc` must check that requirement explicitly. Access to confidential documents has a separate capability.

@@ -4,12 +4,14 @@ codex_slug: /apps/native
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-native/README.md, Cargo.toml, gui/citrate_native/ui/
+source: citrate-native/gui/citrate_native/, citrate-native/gui/citrate_desktop_app/src/services/{citrate_aa.rs,citrate_link_service.rs}
 surfaces: [APP-native]
-audited_against_sha: bc0e8ba
+audited_against_sha: ed7f5bd
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
 The Citrate Keyring desktop app is a native desktop application that holds a Citrate Keyring account and,
@@ -31,10 +33,11 @@ account whose identity is a school operator, a CMOSuperAdmin, additionally sees 
 administering a charter or management organization. The mental model is one encrypted local identity that
 opens onto your account, a reader for the network, and an on-ramp to the compute and learning marketplaces.
 
-The account is local-first. It is encrypted with a password you choose, and the password never leaves the
-device. The DAG view here is a local reader against your own node; the full public explorer is
-[CitrateScan](/apps/explorer), and the account abstraction it shares with the browser extension is covered
-under [passkeys](/aa/passkeys) and [guardians](/aa/guardians).
+The app encrypts a local account with a password. Its DAG view reads your own node. For the public explorer use [CitrateScan](/apps/explorer).
+
+## TOK1B account limits
+
+The desktop Keyring and [Citrate Core](/core/overview) have different account flows. The desktop app's legacy Kernel link and sponsored sends are not on the current network. Its local recovery phrase cannot restore Core's hybrid member account. For member enrollment, approvals or recovery, follow [Core membership](/core/membership) and [recovery guardians](/core/recovery-guardians).
 
 ## How to use it
 
@@ -83,11 +86,7 @@ The screens below are the Slint views under `gui/citrate_native/ui/`. Sidebar la
 | Settings | Settings | Environment, AI config, system health, peers, node control, knowledge graph, integrations, appearance, and a danger zone | `ui/settings/` |
 | CMO | Dashboard, Tenancy, Compliance | School administration, role-gated to CMOSuperAdmin | `ui/cmo/` |
 
-The send dialog (`ui/wallet/send_dialog.slint`) takes a to address and an amount in SALT, shows a review
-of recipient, amount, and gas, then sends on Confirm & Send. When your account is linked to a Citrate
-Keyring smart account, a sponsored toggle appears; with it on, the send goes from the smart account and
-the gas line reads "Sponsored by Citrate" instead of a gas figure. This is the EW-S1 sponsored-send work
-and it shows only when a linked smart account is available.
+The send dialog includes controls for earlier deployments. The link service checks the bundled [address book](/chain/addresses) before using them. If the Kernel contracts are missing, it refuses linking and sponsorship. A plain key transfer is also unsupported on TOK1B. Use [Core approvals](/core/approvals) for supported member operations.
 
 ## Design rationale
 
@@ -123,13 +122,4 @@ are not reproduced here. The CMO screens are role-gated to CMOSuperAdmin identit
 
 ## Source and verification
 
-- Source repo: `citrate-native`, audited against SHA `bc0e8ba`.
-- Files read: `README.md`, `Cargo.toml`, `rust-toolchain.toml`,
-  `gui/citrate_native/ui/shell/sidebar.slint`, `ui/app.slint`, `ui/onboarding/onboarding.slint`,
-  `ui/wallet/wallet.slint`, `ui/wallet/send_dialog.slint`, `ui/dag/dag_explorer.slint`,
-  `ui/compute/compute.slint`, `ui/learning/learning.slint`, `ui/cmo/`, `ui/operations/operations_view.slint`,
-  `ui/settings/`, `gui/citrate_native/src/main.rs`, `gui/citrate_native/tests/e2e_wallet.rs`.
-- Status: Implemented, version 0.4.0, pre-1.0. Account creation, import from a recovery phrase or key,
-  the lock screen, send with the sponsored toggle, and the DAG reader are Implemented and covered by
-  end-to-end tests. Some marketplace and CMO aggregates are Specified, scaffolded or demo-stubbed as noted.
-  Not externally certified.
+See the [native app source](https://github.com/CitrateNetwork/citrate-native/tree/ed7f5bd/gui/citrate_native), [account contract resolver](https://github.com/CitrateNetwork/citrate-native/blob/ed7f5bd/gui/citrate_desktop_app/src/services/citrate_aa.rs) and [link service](https://github.com/CitrateNetwork/citrate-native/blob/ed7f5bd/gui/citrate_desktop_app/src/services/citrate_link_service.rs). The source identifies the desktop app as version 0.4.0.

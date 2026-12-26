@@ -4,38 +4,45 @@ export interface Freshness { repo: string; sha: string; head: string; behind: nu
 export const FRESHNESS: Record<string, Freshness> = {
   "/aa/contracts": {
     "repo": "citrate-chain",
-    "sha": "9d5959e",
-    "head": "e68af83",
-    "behind": 1,
-    "headDate": "2026-09-08"
+    "sha": "8588781c",
+    "head": "14fa1f22",
+    "behind": 0,
+    "headDate": "2026-12-26"
   },
   "/aa/guardians": {
-    "repo": "citrate-identity",
-    "sha": "9664fa8",
-    "head": "9664fa8",
+    "repo": "citrate-core",
+    "sha": "b382e6c6",
+    "head": "b382e6c6",
     "behind": 0,
-    "headDate": "2026-09-06"
+    "headDate": "2026-12-26"
   },
   "/aa/identity": {
     "repo": "citrate-identity",
-    "sha": "9664fa8",
-    "head": "9664fa8",
+    "sha": "fe8f7b6",
+    "head": "fe8f7b6",
     "behind": 0,
-    "headDate": "2026-09-06"
+    "headDate": "2026-12-21"
   },
   "/aa/passkeys": {
-    "repo": "citrate-sdk-js",
-    "sha": "9d5959e",
-    "head": "",
-    "behind": null,
-    "headDate": ""
+    "repo": "citrate-identity",
+    "sha": "fe8f7b6",
+    "head": "fe8f7b6",
+    "behind": 0,
+    "headDate": "2026-12-21"
+  },
+  "/aa/paymaster": {
+    "repo": "citrate-chain",
+    "sha": "8588781c",
+    "head": "14fa1f22",
+    "behind": 0,
+    "headDate": "2026-12-26"
   },
   "/aa/tutorials/sign-in-with-a-passkey": {
-    "repo": "citrate-sdk-js",
-    "sha": "bc5a830",
-    "head": "2f8da46",
-    "behind": 33,
-    "headDate": "2026-09-07"
+    "repo": "citrate-identity",
+    "sha": "fe8f7b6",
+    "head": "fe8f7b6",
+    "behind": 0,
+    "headDate": "2026-12-21"
   },
   "/apps/buyer": {
     "repo": "citrate-buyer-webapp",
@@ -46,10 +53,10 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/apps/chatbot": {
     "repo": "citrate-chatbot",
-    "sha": "e3827c3",
-    "head": "e3827c3",
+    "sha": "bd2451a",
+    "head": "bd2451a",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-22"
   },
   "/apps/comms": {
     "repo": "citrate-comms",
@@ -100,6 +107,13 @@ export const FRESHNESS: Record<string, Freshness> = {
     "behind": 0,
     "headDate": "2026-09-07"
   },
+  "/apps/native": {
+    "repo": "citrate-native",
+    "sha": "ed7f5bd",
+    "head": "ed7f5bd",
+    "behind": 0,
+    "headDate": "2026-12-14"
+  },
   "/apps/nist-agent": {
     "repo": "nist-agent",
     "sha": "4c1b12b",
@@ -124,16 +138,23 @@ export const FRESHNESS: Record<string, Freshness> = {
   "/apps/tutorials/install-the-wallet-extension": {
     "repo": "citrate-wallet-extension",
     "sha": "930594c",
-    "head": "930594c",
-    "behind": 0,
-    "headDate": "2026-09-07"
+    "head": "a2c7eb1",
+    "behind": 17,
+    "headDate": "2026-12-14"
+  },
+  "/apps/tutorials/run-the-desktop-wallet": {
+    "repo": "citrate-native",
+    "sha": "bc0e8ba",
+    "head": "ed7f5bd",
+    "behind": 374,
+    "headDate": "2026-12-14"
   },
   "/apps/wallet-extension": {
     "repo": "citrate-wallet-extension",
-    "sha": "930594c",
-    "head": "930594c",
+    "sha": "a2c7eb1",
+    "head": "a2c7eb1",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-14"
   },
   "/chain/addresses": {
     "repo": "citrate-chain",
@@ -151,10 +172,10 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/chain/cli": {
     "repo": "citrate-chain",
-    "sha": "e68af83",
-    "head": "e68af83",
+    "sha": "8588781c",
+    "head": "14fa1f22",
     "behind": 0,
-    "headDate": "2026-09-08"
+    "headDate": "2026-12-26"
   },
   "/chain/consensus": {
     "repo": "citrate-chain",
@@ -191,14 +212,14 @@ export const FRESHNESS: Record<string, Freshness> = {
     "behind": 0,
     "headDate": "2026-09-08"
   },
-  "/chain/precompiles-zkp": {
+  "/chain/precompiles": {
     "repo": "citrate-chain",
     "sha": "e68af83",
     "head": "e68af83",
     "behind": 0,
     "headDate": "2026-09-08"
   },
-  "/chain/precompiles": {
+  "/chain/precompiles-zkp": {
     "repo": "citrate-chain",
     "sha": "e68af83",
     "head": "e68af83",
@@ -207,10 +228,10 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/chain/rpc": {
     "repo": "citrate-chain",
-    "sha": "e68af83",
-    "head": "e68af83",
+    "sha": "8588781c",
+    "head": "14fa1f22",
     "behind": 0,
-    "headDate": "2026-09-08"
+    "headDate": "2026-12-26"
   },
   "/chain/sequencer": {
     "repo": "citrate-chain",
@@ -235,10 +256,10 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/chain/tutorials/deploy-a-contract-with-the-cli": {
     "repo": "citrate-chain",
-    "sha": "e68af83",
-    "head": "e68af83",
+    "sha": "8588781c",
+    "head": "14fa1f22",
     "behind": 0,
-    "headDate": "2026-09-08"
+    "headDate": "2026-12-26"
   },
   "/chain/tutorials/read-the-dag": {
     "repo": "citrate-chain",
@@ -394,14 +415,14 @@ export const FRESHNESS: Record<string, Freshness> = {
     "behind": 0,
     "headDate": "2026-09-07"
   },
-  "/enterprise/compliance-full": {
+  "/enterprise/compliance": {
     "repo": "citrate-compliance",
     "sha": "8757357",
     "head": "6cd442c",
     "behind": 8,
     "headDate": "2026-09-07"
   },
-  "/enterprise/compliance": {
+  "/enterprise/compliance-full": {
     "repo": "citrate-compliance",
     "sha": "8757357",
     "head": "6cd442c",
@@ -536,24 +557,24 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/bundler": {
     "repo": "citrate-bundler",
-    "sha": "e1aa264",
-    "head": "e1aa264",
+    "sha": "dfec9f9",
+    "head": "dfec9f9",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-20"
   },
   "/sdks/entitlements": {
     "repo": "citrate-sdk-js",
-    "sha": "9664fa8",
-    "head": "",
-    "behind": null,
-    "headDate": ""
+    "sha": "af36277",
+    "head": "72571c9",
+    "behind": 0,
+    "headDate": "2026-12-14"
   },
   "/sdks/identity": {
     "repo": "citrate-sdk-js",
-    "sha": "9664fa8",
-    "head": "",
-    "behind": null,
-    "headDate": ""
+    "sha": "af36277",
+    "head": "72571c9",
+    "behind": 0,
+    "headDate": "2026-12-14"
   },
   "/sdks/inference-gateway": {
     "repo": "citrate-inference-gateway",
@@ -564,52 +585,59 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/js": {
     "repo": "citrate-sdk-js",
-    "sha": "2f8da46",
-    "head": "2f8da46",
+    "sha": "af36277",
+    "head": "72571c9",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-14"
   },
   "/sdks/marketplace": {
     "repo": "citrate-sdk-marketplace",
-    "sha": "5cc1f39",
-    "head": "5cc1f39",
+    "sha": "64f996b",
+    "head": "ca6e291",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-14"
+  },
+  "/sdks/overview": {
+    "repo": "citrate-sdk-js",
+    "sha": "af36277",
+    "head": "72571c9",
+    "behind": 0,
+    "headDate": "2026-12-14"
   },
   "/sdks/python": {
     "repo": "citrate-sdk-python",
-    "sha": "869694b",
-    "head": "869694b",
+    "sha": "3693ac0",
+    "head": "237b164",
     "behind": 0,
-    "headDate": "2026-09-07"
-  },
-  "/sdks/tutorials/first-app-with-sdk-js": {
-    "repo": "citrate-sdk-js",
-    "sha": "2f8da46",
-    "head": "2f8da46",
-    "behind": 0,
-    "headDate": "2026-09-07"
-  },
-  "/sdks/tutorials/post-a-marketplace-job": {
-    "repo": "citrate-sdk-marketplace",
-    "sha": "5cc1f39",
-    "head": "5cc1f39",
-    "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-14"
   },
   "/sdks/python/tutorials/python-quickstart": {
     "repo": "citrate-sdk-python",
-    "sha": "869694b",
-    "head": "869694b",
+    "sha": "3693ac0",
+    "head": "237b164",
     "behind": 0,
-    "headDate": "2026-09-07"
+    "headDate": "2026-12-14"
+  },
+  "/sdks/tutorials/first-app-with-sdk-js": {
+    "repo": "citrate-sdk-js",
+    "sha": "af36277",
+    "head": "72571c9",
+    "behind": 0,
+    "headDate": "2026-12-14"
+  },
+  "/sdks/tutorials/post-a-marketplace-job": {
+    "repo": "citrate-sdk-marketplace",
+    "sha": "64f996b",
+    "head": "ca6e291",
+    "behind": 0,
+    "headDate": "2026-12-14"
   },
   "/start/primer": {
     "repo": "citrate-chain",
-    "sha": "9d5959e",
-    "head": "e68af83",
-    "behind": 1,
-    "headDate": "2026-09-08"
+    "sha": "8588781c",
+    "head": "14fa1f22",
+    "behind": 0,
+    "headDate": "2026-12-26"
   },
   "/start/roadmap": {
     "repo": "Citrate",

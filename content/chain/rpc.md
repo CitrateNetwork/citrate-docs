@@ -4,13 +4,14 @@ codex_slug: /chain/rpc
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-chain/core/api/src/{eth_rpc.rs,server.rs,node_rpc.rs,explorer_rpc.rs,ai_rpc.rs,economics_rpc.rs}
+source: citrate-chain/core/api/src/{eth_rpc.rs,server.rs,node_rpc.rs,explorer_rpc.rs,ai_rpc.rs,economics_rpc.rs,eth_subscriptions.rs}
 surfaces: [CHAIN-rpc-eth, CHAIN-rpc-citrate, CHAIN-rpc-ai, CHAIN-rpc-econ]
-audited_against_sha: bcffc385
+audited_against_sha: 8588781c
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
 Send JSON-RPC 2.0 requests by HTTP POST to `https://rpc.citrate.ai` for the public testnet or `http://127.0.0.1:8545` for a local node. [Try a request](/chain/tutorials/call-citrate-rpc) with curl or use the [RPC sandbox](/sandboxes/rpc).
@@ -54,6 +55,8 @@ Use `[]` for methods with no arguments.
 | `eth_getLogs` | `[filterObject]` | Matching [event logs](/contracts/tutorials/interact-read-only) |
 | `eth_sendRawTransaction` | `[signedBytes]` | Transaction hash |
 
+On TOK1B, ordinary externally owned accounts cannot submit general transfers or contract creation via `eth_sendRawTransaction`. See the [sponsored UserOperation flow](/sdks/bundler) and [CLI migration guide](/chain/cli).
+
 Use `"latest"` for current state. For block lookups on a node observing checkpoints without enforcing them, `"safe"` and `"finalized"` can resolve to genesis. State reads at an older anchor can fail. Check `citrate_getFinalityStatus` before choosing a [confirmation policy](/chain/consensus).
 
 ### Chain and DAG (`chain_*`, `citrate_*`)
@@ -82,6 +85,18 @@ Use `selectedTip.hash` from `citrate_getDagStats` to [follow the selected path](
 
 Token metadata has defaults. An endpoint without an economics manager returns `-32601` for `citrate_getEconomicState`. A configured manager can return `result.error` before it has a state snapshot. See [network economics](/chain/economics).
 
+### Model registry and previews
+
+| Method | Params | Result |
+|---|---|---|
+| `citrate_listModels` | `[null, 10]` for ten summaries, or `[owner, 10]` | `{ "models": [...] }` with `id`, `model_id`, `owner`, `name` and string `version` |
+| `citrate_getModel` | `[modelId]` with a 32-byte hex ID | `{ "model": {...} }` or `null` |
+| `citrate_runInference` | `{"model_id": modelId, "input": input}` | Synchronous preview output, encoding and execution details |
+
+Keep the owner slot even when filtering only by limit. A malformed positional list can silently lose both filters. A model detail has numeric state `version` and separate string `metadata.version`. Usage fees are decimal strings. See the [JavaScript](/sdks/js) and [Python](/sdks/python) mappings.
+
+Unsigned previews can only reach public models. The selected node receives the input. Operator-only registration and updates require separate authorization.
+
 ### AI (`citrate_*`)
 
 These methods send inputs to the node's model service. Use an endpoint you trust with the text you supply.
@@ -93,6 +108,10 @@ These methods send inputs to the node's model service. Use an endpoint you trust
 | `citrate_chatCompletion` | `[prompt, maxTokens, temperature]` | Chat completion |
 
 Each embedding or search request accepts up to 256 inputs or documents. To check whether a federated training round was accepted, [read the round ledger](/contracts/tutorials/read-a-contract).
+
+### WebSocket subscriptions
+
+Use the Ethereum subscription socket when enabled. Send `eth_subscribe` with `["newHeads"]` or `["newPendingTransactions"]`. Route `eth_subscription` notifications by `params.subscription`. Send `eth_unsubscribe` with that ID on the same connection. A reconnect requires a new subscription. The node also recognizes log and sync subscription names, but the current event loop only sends head and pending transaction events.
 
 ### Network and operations
 
@@ -109,4 +128,4 @@ Read `net_peerCount`, `eth_syncing` and `citrate_getMempoolStats` with `[]` to c
 
 ## Source and verification
 
-[JSON-RPC handlers](https://github.com/CitrateNetwork/citrate-chain/tree/bcffc385/core/api/src) at `bcffc385`.
+[JSON-RPC handlers](https://github.com/CitrateNetwork/citrate-chain/tree/8588781c/core/api/src) at `8588781c`.

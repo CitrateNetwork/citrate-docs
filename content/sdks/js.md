@@ -6,27 +6,36 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/{index.ts,client/CitrateClient.ts,aa/,react/hooks.ts}
 surfaces: [SDK-JS-CitrateClient, SDK-JS-aa, SDK-JS-react]
-audited_against_sha: 72571c9
+audited_against_sha: af36277
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-Use `@citratelabs/sdk` in JavaScript and TypeScript apps to query Citrate, work with passkey accounts and submit signed transactions. The [first app](/sdks/tutorials/first-app-with-sdk-js) reads a balance and nonce without a key.
+Use the **unreleased `0.6.0-rc.1` candidate** to read TOK1B. The [first app](/sdks/tutorials/first-app-with-sdk-js) checks the network and reads an account without a key.
 
 ## Install
 
-Use Node.js 20 or later. To see the version installed in your project, run both commands.
+Use Node.js 20 or later for chain reads and Node.js 24.7 or later for [dual-signed identity tokens](/sdks/identity). From a clean, reviewed `citrate-sdk-js` candidate checkout, build the package locally.
 
 ```bash
-npm install @citratelabs/sdk
+npm ci --ignore-scripts
+npm run build:publish
+npm pack --ignore-scripts
+```
+
+In the consuming project, replace the path with the resulting tarball.
+
+```bash
+npm install --save-exact /path/to/citratelabs-sdk-0.6.0-rc.1.tgz
 npm ls @citratelabs/sdk
 ```
 
 ## Verify the network
 
-In SDK 0.5.0, `verifyNetwork()` compares the RPC's block zero with the SDK's expected genesis. This matters because several testnets share chain ID 40204.
+SDK 0.5.0 pins an older genesis. Upgrade before this check. Keep the expected hash enabled even if the chain ID matches.
 
 ```javascript
 import { CitrateClient } from '@citratelabs/sdk';
@@ -52,34 +61,43 @@ Use HTTPS for remote endpoints. To configure failover, pass a nonempty array of 
 | `getBalance(address)` | Latest balance in wei as a `bigint` |
 | `getNonce(address)` | Pending transaction count as a number |
 | `getAddress()` | Signing address, or `undefined` without a signer |
-| `getModelInfo(modelId)` | Metadata for one model |
-| `listModels(owner?, limit?)` | Models filtered by owner, default limit 100 |
+| `getModelInfo(modelId)` | Full model state and nested metadata |
+| `listModels(owner?, limit?)` | An array of `ModelSummary`, default limit 100 |
 
 Supply an address explicitly when reading without a signer. Convert balances to strings before JSON serialization. Use the [JSON-RPC reference](/chain/rpc) for raw response formats.
 
+## Models and subscriptions
+
+`listModels(undefined, 10)` sends `[null, 10]`. Each summary exposes `modelId`, `owner`, `name` and a string `version`. Pass the ID to `getModelInfo` for numeric state `version`, `metadata.version`, `accessPolicy`, fees, usage and artifacts. Convert bigint fields to strings before writing JSON.
+
+```javascript
+const [first] = await client.listModels(undefined, 10);
+if (first) {
+  const model = await client.getModelInfo(first.modelId);
+  console.log(first.name, model.metadata.version, model.usageStats.totalInferences);
+}
+```
+
+On a node with WebSockets enabled, use `WebSocketClient.subscribe('newHeads')` or `subscribe('newPendingTransactions')` on a connected client. Listen for `subscription` events and call `unsubscribe(id)` on that connection. Subscribe again after reconnecting. The deprecated named subscription helpers require an older server and explicit `protocol: 'legacy'`.
+
 ## Account abstraction
 
-Import the `aa` namespace from the package root. Check [account requirements](/aa/passkeys) first. Use a local chain to test a passkey-only account. The signing flow uses these steps.
+On TOK1B use the [bound PQAccount](/sdks/identity) and an approved hybrid signer. Follow the [bundler and paymaster sequence](/sdks/bundler) to submit an ERC-4337 v0.7 UserOperation. Retire UUID-based Kernel predictions, deployment permits and passkey-only signatures from this flow.
 
-1. Convert the Citrate user ID with `aa.uuidToUserId`. Use the factory and implementation addresses for the selected network with `aa.predictWalletAddress`.
-2. For first use, obtain an enrollment permit from [Citrate Identity](/aa/identity) and construct the deployment data.
-3. Encode the account call, read the EntryPoint nonce and assemble the UserOperation. Request [sponsorship](/aa/paymaster) before the user signs the final operation.
-4. Submit the signed operation with `aa.BundlerClient` and track its [bundler receipt](/sdks/bundler).
+The `aa` namespace includes `deriveMemberAccount(publicKey, cosigner)` for offline prediction and `inspectMemberAccount(chain, publicKey, cosigner)` to check the factory, deployment and configuration. `sendMemberTransfer(services, custody, input)` handles SALT transfers between deployed member accounts with the sender's original configuration. It requires Node.js 24.7+, trusted RPC transports, your own approval and signing integration, and durable pending-operation storage. Check the returned operation with `memberReceipt(bundler, pending)`. Use Core for initial deployment and account changes.
 
 ## Deploy contracts and use models
 
-`deployContract({ data })` accepts hex creation bytecode with encoded constructor arguments appended. A signed deployment spends gas. Check the receipt and runtime code as shown in the [deployment guide](/chain/tutorials/deploy-a-contract-with-the-cli).
-
-For model operations, the client exposes `deployModel`, `inference` and `batchInference`. Set `ipfsApiUrl` when the client should upload model bytes to IPFS. With no IPFS endpoint, the content hash identifies the artifact and you must arrange storage separately. Use the [inference gateway](/sdks/inference-gateway) for gateway requests.
+Direct `deployContract`, `deployModel`, `inference` and `batchInference` calls are unavailable on TOK1B. Handle `NOT_ON_THIS_NETWORK` before offering a retry. Model deployment checks the network before uploading to IPFS. A legacy development network needs its own verified genesis and supported contracts. For gateway reads, see [inference gateway](/sdks/inference-gateway).
 
 ## React
 
-Import hooks through the optional React entry point. It exports `useCitrateClient`, `useModelInfo`, `useModelList`, `useModelDeployment` and `useInference`.
-
 ```javascript
-import { useCitrateClient, useModelInfo } from '@citratelabs/sdk/react/hooks';
+import { useCitrateClient, useModelInfo, useModelList } from '@citratelabs/sdk/react/hooks';
 ```
+
+Migrate `useModelList` consumers to `ModelSummary[]`. Load details with `useModelInfo` when a user opens a record. Hide deployment and native inference buttons on TOK1B.
 
 ## Source and verification
 
-[Package exports](https://github.com/CitrateNetwork/citrate-sdk-js/blob/72571c9/src/index.ts), [client](https://github.com/CitrateNetwork/citrate-sdk-js/blob/72571c9/src/client/CitrateClient.ts) and [account helpers](https://github.com/CitrateNetwork/citrate-sdk-js/tree/72571c9/src/aa) in SDK 0.5.0 at `72571c9`.
+Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/af36277/src).

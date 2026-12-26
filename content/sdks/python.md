@@ -6,27 +6,29 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/
 surfaces: [SDK-PY-client, SDK-PY-managers, SDK-PY-cli]
-audited_against_sha: 237b164
+audited_against_sha: 3693ac0
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-Use `citrate-labs-sdk` to query Citrate from Python scripts and notebooks. Start with the [account quickstart](/sdks/python/tutorials/python-quickstart). For browser apps, React hooks and passkey flows, use the [JavaScript SDK](/sdks/js).
+The **unreleased `citrate-labs-sdk 0.10.0rc1` candidate** targets TOK1B. Start with the [account quickstart](/sdks/python/tutorials/python-quickstart).
 
 ## Install
 
-Use Python 3.10 or later in a virtual environment.
+Use Python 3.10 or later in a virtual environment. Build a wheel from a reviewed `citrate-sdk-python` candidate checkout, then install that wheel in your project.
 
 ```bash
-python -m pip install citrate-labs-sdk
+python -m pip wheel --no-deps --wheel-dir dist .
+python -m pip install dist/citrate_labs_sdk-0.10.0rc1-py3-none-any.whl
 python -m pip show citrate-labs-sdk
 ```
 
 ## Verify the network
 
-SDK 0.9.0 checks the expected genesis with `verify_network()`. Choose a trusted HTTPS endpoint, then check the chain ID and genesis before signing.
+Version `0.9.0` targets an earlier genesis. Choose a trusted HTTPS endpoint and check both chain ID and block zero.
 
 ```python
 from citrate_sdk import CitrateClient
@@ -48,37 +50,33 @@ The timeout is in seconds per request. If verification fails, compare the [node'
 | `get_nonce(address)` | Pending transaction count as an integer |
 | `get_model_info(model_id)` | Metadata for a model |
 | `list_models(owner=None, limit=100)` | Model records, optionally filtered by owner |
-| `deploy_contract(data)` | Contract address, transaction hash and block number from a successful deployment |
+| `network_report()` | Cross-checks the RPC chain ID, block zero and `citrate_nodeIdentity` against the packaged book |
 
-Public account reads need only an address. For signed transactions, supply the signer securely at runtime. Keep private keys out of scripts, exported notebooks and command history.
+`list_models(limit=10)` sends `[null, 10]`. For details, pass a summary's `model_id` to `get_model_info`. The method returns the inner model object.
 
-For `deploy_contract`, pass `0x`-prefixed creation bytecode with any encoded constructor arguments appended. The client estimates gas with 20% headroom unless `gas_limit` is specified. The default receipt timeout is 120 seconds. Check the transaction hash before retrying a timed-out deployment.
+## Identity
+
+Configure `citrate_sdk.identity.IdentityClient` with `pq_pin` for first-party sign-in. Pass the verified token set to `MemoryClient(origin, tokens=tokens)` with a trusted HTTPS gateway. Keep the detached `citrate_pq_sig` paired with its ID token. See [identity](/sdks/identity).
+
+With the signed-in user's access token, `pq_account(access_token)` reads the account binding and `starter_salt_status(access_token)` checks eligibility or progress. Neither call deploys an account or claims SALT.
 
 ## Contract managers
 
-Choose the manager for the contract you want to call. Confirm its deployment in the [address book](/chain/addresses) and check that the address has [runtime code](/contracts/reference#check-the-deployment) before sending a transaction.
+Check the [address book](/chain/addresses) and [runtime code](/contracts/reference#check-the-deployment) before selecting a manager. A bundled ABI alone gives no deployment guarantee. Handle `NotOnThisNetworkError` by disabling the unavailable action.
 
-| Manager | Scope |
-|---|---|
-| `LearningManager` | Learning pools, cycles and contributions |
-| `ClassroomManager` | Classes, invitations and model access |
-| `StakingManager` | Deposits and withdrawals |
-| `ComputeManager` | Jobs, providers, pools and disputes |
-| `TreasuryManager` | Compute credits and treasury balances |
-| `FarmingManager` | Scores, distributions and claims |
+Direct deployment and legacy signed writes are unavailable on TOK1B. Remove `deploy_contract` and `deploy_and_verify` from this network's workflow. Use a supported [PQAccount and bundler](/sdks/bundler) for approved writes. A Kernel address prediction cannot replace an identity-bound PQAccount.
 
 ## Command line
 
-The package installs a `citrate` console command in the Python environment. Use a virtual environment to distinguish it from the [standalone node executable](/operators/run-a-node) of the same name.
+The Python package installs `citrate` in the virtual environment. Use the explicit path on macOS or Linux to avoid a collision with the [node executable](/operators/run-a-node). On Windows use `.venv\Scripts\citrate.exe`.
 
 ```bash
-citrate --help
-citrate contract --section chain
-citrate gateway --help
+.venv/bin/citrate contract --section chain
+.venv/bin/citrate doctor --rpc-url https://rpc.citrate.ai
 ```
 
-The `contract` command prints the table packaged with the SDK. For network state, query a node with the client.
+`contract` reads the packaged book offline. `doctor` queries the node and reports its build and sync state. It does not inspect deployed bytecode. The separate Rust CLI exposes `citrate-cli devx contract`.
 
 ## Source and verification
 
-[Python client](https://github.com/CitrateNetwork/citrate-sdk-python/blob/237b164/citrate_sdk/client.py), [exports](https://github.com/CitrateNetwork/citrate-sdk-python/blob/237b164/citrate_sdk/__init__.py) and [console commands](https://github.com/CitrateNetwork/citrate-sdk-python/blob/237b164/citrate_sdk/cli.py) in SDK 0.9.0 at `237b164`.
+See `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/3693ac0/citrate_sdk).

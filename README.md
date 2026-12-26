@@ -1,3 +1,10 @@
+---
+created: 2026-12-26T23:20:00Z
+branch: feat/tok1b-sdk-20261226
+author: Codex
+status: active
+---
+
 # citrate-docs
 
 *Part of the **[Citrate Network](https://citrate.ai)** — own the means of computation. · [Docs](https://docs.citrate.ai) · [Run a node](https://citrate.ai/download) · [Contribute → free membership](https://github.com/CitrateNetwork/.github/blob/main/CONTRIBUTING.md)*
@@ -103,6 +110,15 @@ Copy `.env.example` → `.env.local`. Key variables (full annotated list in `.en
 
 `.env.example` documents the fail-closed defaults for auth, the MCP key hashing, and the
 optional live knowledge-graph (`MEM_*`) wiring.
+
+## SDK and CLI reference
+
+Check out the reviewed JS and Python SDK revisions as siblings of this repository.
+Activate the matching Python environment so `python3 -m citrate_sdk.cli --help` works.
+Run `npm run docs:api`, review the source revisions and examples, then run
+`npm run content` and `npm run docs:chain-check`. Commit the [generated reference](content/sdks/_generated/api-reference.md)
+with its guides. Builds without sibling SDKs retain the committed page. A failed CLI
+invocation with both siblings present stops regeneration so a fallback cannot replace the command list.
 
 ## Chain-generated pages
 The contract-address pages are rendered at build time (`prebuild` and `predev` run
