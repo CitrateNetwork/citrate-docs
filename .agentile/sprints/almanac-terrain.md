@@ -27,3 +27,9 @@ Rollback is the preceding Vercel production deployment. Leave main subject to it
 - Review identified a race with the initial pageshow event and a possible queued observer callback after unmount. The controller now restores persisted pages only and ignores callbacks after abort. Reduced motion and modified clicks bypass the dissolve by design. Neither OS preference changes nor a physical touch device were exercised.
 
 Production publication and the normal review of main are separate from these local checks.
+
+## Dither refinement
+
+After the first production promotion of 19e723c, the owner requested a slower dissolve into pixels. A 650 ms radial Bayer pattern now clears the drawing and labels together. The browser allocates the overlay only on activation. Each cell is approximately four CSS pixels wide on desktop and three on narrow figures.
+
+Node 22 passed typecheck, production build, the bundle gates, strict content lint and SBOM generation. Vitest passed 410 tests with the same four private-overlay skips. The three new cases check the endpoints, click origins and midpoint pattern. The deferred chunk measured 3,286 bytes with gzip -9. Browser checks verified the pixelated overlay on both wide and narrow figures, navigation to the selected group and removal on Back.

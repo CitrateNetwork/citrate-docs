@@ -107,3 +107,21 @@ export function pick(x: number, y: number, a: Landscape, b: Landscape, blend: nu
   }
   return best;
 }
+
+// In a 4x4 Bayer tile the first eight cells form a checkerboard. Offset each
+// tile's progression by distance so the dissolve radiates from the selection.
+const bayer = [0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5];
+
+export function ditherThresholds(columns: number, rows: number, x: number, y: number) {
+  const thresholds = new Uint8Array(columns*rows);
+  const cx = x*columns, cy = y*rows;
+  const radius = Math.hypot(Math.max(cx,columns-cx), Math.max(cy,rows-cy));
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      const distance = Math.hypot(col+.5-cx, row+.5-cy)/radius;
+      const rank = bayer[(row%4)*4 + col%4]/16;
+      thresholds[row*columns+col] = 1 + Math.floor(254*(.52*distance + .48*rank));
+    }
+  }
+  return thresholds;
+}

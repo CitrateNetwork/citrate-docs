@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  columns, contour, height, landscape, pick, projectX, rise, route, rows, topics,
+  columns, contour, ditherThresholds, height, landscape, pick, projectX, rise, route, rows, topics,
 } from "@/lib/terrain";
 
 describe("Almanac terrain", () => {
@@ -42,5 +42,34 @@ describe("Almanac terrain", () => {
   it("lifts a focused summit without disturbing other waypoints", () => {
     const lifts = topics.map(({ u, v }) => rise(u, v, topics[0], 20));
     expect(lifts).toEqual([20, 0, 0, 0]);
+  });
+});
+
+describe("terrain dissolve", () => {
+  it("keeps every cell at the start and clears even partial tiles by the end", () => {
+    const cells = ditherThresholds(83, 57, .4, .7);
+    expect(cells).toHaveLength(83 * 57);
+    expect(cells.every(t => t > 0 && t <= 255)).toBe(true);
+    expect(Math.min(...cells)).toBeLessThan(26);
+    expect(Math.max(...cells)).toBeGreaterThan(229);
+  });
+
+  it("starts within one Bayer tile of the click, including all four corners", () => {
+    for (const [x, y] of [[0, 0], [0, 1], [1, 0], [1, 1], [.25, .75]]) {
+      const cells = ditherThresholds(96, 64, x, y);
+      const first = cells.indexOf(Math.min(...cells));
+      expect(Math.abs(first % 96 - x * 95)).toBeLessThan(4);
+      expect(Math.abs(Math.floor(first / 96) - y * 63)).toBeLessThan(4);
+    }
+  });
+
+  it("interleaves cleared and intact pixels halfway along the diagonal wave", () => {
+    const cells = ditherThresholds(128, 80, 0, 0);
+    const cleared = (x: number, y: number) => cells[y * 128 + x] <= 127;
+    for (let y = 40; y < 44; y++) {
+      for (let x = 64; x < 68; x++) {
+        expect(cleared(x, y)).toBe((x + y) % 2 === 0);
+      }
+    }
   });
 });

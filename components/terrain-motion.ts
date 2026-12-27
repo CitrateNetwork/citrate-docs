@@ -1,10 +1,41 @@
 import {
-  contour, height, landscape, pick, projectX, rise, route, topics, width, type Location,
+  contour, ditherThresholds, height, landscape, pick, projectX, rise, route, topics, width, type Location,
 } from "@/lib/terrain";
 
 const period = 5700;
-const dissolveMs = 390;
+const dissolveMs = 650;
 const mix = (from: number, to: number, t: number) => from + (to-from)*t;
+
+// Allocate the pixel grid only on activation. Painting opaque cells in page
+// color erases the real SVG and its labels together, without taking a snapshot.
+function startDissolve(figure: HTMLElement, x: number, y: number) {
+  const box = figure.getBoundingClientRect();
+  const cell = box.width < 440 ? 3 : 4;
+  const canvas = document.createElement("canvas");
+  const cols = canvas.width = Math.max(1, Math.round(box.width/cell));
+  const rows = canvas.height = Math.max(1, Math.round(box.height/cell));
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !box.width || !box.height) return;
+  const thresholds = ditherThresholds(cols, rows,
+    Math.max(0, Math.min(1, (x-box.left)/box.width)),
+    Math.max(0, Math.min(1, (y-box.top)/box.height)));
+  ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
+  canvas.setAttribute("aria-hidden", "true");
+  figure.append(canvas);
+  let previous = 0;
+  return {
+    paint(progress: number) {
+      const level = Math.floor(progress*255);
+      for (let i = 0; i < thresholds.length; i++) {
+        if (thresholds[i] > previous && thresholds[i] <= level) {
+          ctx.fillRect(i%cols, Math.floor(i/cols), 1, 1);
+        }
+      }
+      previous = level;
+    },
+    remove() { canvas.remove(); },
+  };
+}
 
 export function animateTerrain(figure: HTMLElement, navigate: (href: string) => void) {
   const svg = figure.querySelector("svg")!;
@@ -26,9 +57,9 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
   let visible = false, paused = false;
   let aim: Location | undefined, cursor: Location | undefined, lift = 0;
   let heldY: number | undefined;
-  let exit: { href: string; x: number; y: number; start: number } | undefined;
+  let exit: { href: string; start: number } | undefined;
+  let dissolve: ReturnType<typeof startDissolve>;
   let fallback: number | undefined;
-  const animations: Animation[] = [];
   const events = new AbortController();
 
   function render() {
@@ -55,11 +86,11 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
 
   function tick(now: number) {
     if (exit) {
-      const t = Math.min(1, (now-exit.start)/dissolveMs);
-      const r = Math.round(130*t);
-      figure.style.maskImage = `radial-gradient(circle at ${exit.x}% ${exit.y}%, transparent ${Math.max(0,r-28)}%, black ${r}%)`;
+      const t = Math.max(0, Math.min(1, (now-exit.start)/dissolveMs));
+      dissolve?.paint(t);
       if (t >= 1) {
-        finish();
+        // Give the fully dissolved frame a paint before changing the route.
+        frame = requestAnimationFrame(finish);
         return;
       }
     } else {
@@ -134,8 +165,8 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
 
   function reset() {
     clearTimeout(fallback);
-    animations.splice(0).forEach(animation => animation.cancel());
-    figure.style.removeProperty("mask-image");
+    dissolve?.remove();
+    dissolve = undefined;
     exit = undefined;
     release();
   }
@@ -162,26 +193,20 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
         event.altKey || event.shiftKey || event.ctrlKey || event.metaKey ||
         link.hasAttribute("target") || link.hasAttribute("download")) return;
     const href = link.getAttribute("href");
-    if (!href || !href.startsWith("/ecosystem") || !figure.animate) return;
-    event.preventDefault();
-    if (exit || animations.length) return;
-    const box = svg.getBoundingClientRect();
+    if (!href || !href.startsWith("/ecosystem")) return;
+    if (dissolve) {
+      event.preventDefault();
+      return;
+    }
     const anchor = link.getBoundingClientRect();
     const x = event.detail ? event.clientX : anchor.left + anchor.width/2;
     const y = event.detail ? event.clientY : anchor.top + anchor.height/2;
-    exit = { href, x: 100*(x-box.left)/box.width, y: 100*(y-box.top)/box.height, start: performance.now() };
+    dissolve = startDissolve(figure,x,y);
+    if (!dissolve) return;
+    event.preventDefault();
+    exit = { href, start: performance.now() };
     // The timeout also covers background tabs where animation frames stop.
     fallback = window.setTimeout(finish, dissolveMs+80);
-    lines.forEach(line => {
-      const drift = 50*Math.random()-25;
-      animations.push(line.animate([
-        { opacity: 1, transform: "translate(0,0)" },
-        { opacity: 0, transform: `translate(${drift}px,-16px)` },
-      ], { duration: 225, delay: Math.random()*150, easing: "ease-in", fill: "forwards" }));
-    });
-    animations.push(figure.animate([{opacity: 1}, {opacity: 0}], {
-      delay: 160, duration: dissolveMs-160, fill: "forwards",
-    }));
     sync();
   }
 
