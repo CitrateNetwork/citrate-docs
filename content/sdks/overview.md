@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/package.json, citrate-sdk-python/pyproject.toml, citrate-sdk-marketplace/package.json, citrate-chain/contracts/addresses/40204.json
 surfaces: [SDK-overview]
-audited_against_sha: af36277
+audited_against_sha: 155d2ed
 status: Implemented
 created: 2026-07-29T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 ---
 
 ## Choose a package for TOK1B

@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/client.py
 surfaces: [SDK-PY-client]
-audited_against_sha: 83fef23
+audited_against_sha: bae06e2
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 ---
 
 Read a public address's testnet balance and pending nonce with Python. This script works without a signing key or funded account.

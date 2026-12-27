@@ -564,14 +564,14 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/entitlements": {
     "repo": "citrate-sdk-js",
-    "sha": "af36277",
+    "sha": "155d2ed",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/identity": {
     "repo": "citrate-sdk-js",
-    "sha": "af36277",
+    "sha": "155d2ed",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -585,7 +585,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/js": {
     "repo": "citrate-sdk-js",
-    "sha": "af36277",
+    "sha": "155d2ed",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -599,28 +599,28 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/overview": {
     "repo": "citrate-sdk-js",
-    "sha": "af36277",
+    "sha": "155d2ed",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/python": {
     "repo": "citrate-sdk-python",
-    "sha": "83fef23",
+    "sha": "bae06e2",
     "head": "237b164",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/python/tutorials/python-quickstart": {
     "repo": "citrate-sdk-python",
-    "sha": "83fef23",
+    "sha": "bae06e2",
     "head": "237b164",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/tutorials/first-app-with-sdk-js": {
     "repo": "citrate-sdk-js",
-    "sha": "af36277",
+    "sha": "155d2ed",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"

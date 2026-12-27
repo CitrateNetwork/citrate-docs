@@ -6,10 +6,10 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/identity/client.ts, citrate-sdk-js/src/memory/client.ts, citrate-identity/src/server.ts
 surfaces: [SDK-identity, SDK-wallet, SDK-gateway]
-audited_against_sha: af36277
+audited_against_sha: 155d2ed
 status: Implemented
 created: 2026-07-25T00:00:00Z
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 branch: feat/tok1b-sdk-20261226
 author: Citrate team
 ---
@@ -23,6 +23,8 @@ Use Node.js 24.7 or later. Provision `CITRATE_IDENTITY_PQ_PIN` from trusted rele
 ### Sign in with OIDC (PKCE)
 
 The relying party generates fresh random `state` and `nonce` values. Save them with the PKCE verifier in a short-lived server-side session. Register the exact redirect URI before use.
+
+The JavaScript and Python defaults include `offline_access`. The SDKs request `prompt=consent` so Identity can issue a refresh token. For online-only access, pass a narrower `scopes` list such as `['openid', 'profile']`. For first-party ID tokens, `aud` must include your client ID. When there are multiple audiences, `azp` must identify your client. The same check applies whenever `azp` is present.
 
 ```typescript
 import { randomBytes } from 'node:crypto';
@@ -60,7 +62,7 @@ async function finish(
 
 Keep both outputs on the server. The wire field `citrate_pq_sig` becomes `pqSignature` after verification. The Memory client sends the ID token and `X-Citrate-PQ-Sig` together. Use an HTTPS origin without user info, path, query or fragment. Do not set a separate `idToken` override.
 
-On refresh pass the previous subject to `client.refresh(refreshToken, tokens.claims.sub)`. Replace both token parts together and recreate the Memory client. Never log authorization codes, tokens, signatures or PKCE verifiers. The [Python candidate](/sdks/python) accepts `pq_pin` and exposes the verified pair through the token set.
+Check that `tokens.refreshToken` is present before attempting refresh. If absent, start a new sign-in when the session expires. On refresh pass the previous subject to `client.refresh(refreshToken, tokens.claims.sub)`. Replace both token parts together and recreate the Memory client. Never log authorization codes, tokens, signatures or PKCE verifiers. The [Python candidate](/sdks/python) accepts `pq_pin` and exposes the verified pair through the token set.
 
 ### The embedded account
 
@@ -74,4 +76,4 @@ Call `client.userInfo(tokens.accessToken)` for the current subject and entitleme
 
 ## Source and verification
 
-Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/af36277/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/83fef23/citrate_sdk/identity/jwt.py).
+Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/155d2ed/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/bae06e2/citrate_sdk/identity/jwt.py).

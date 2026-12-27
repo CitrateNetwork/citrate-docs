@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/
 surfaces: [SDK-PY-client, SDK-PY-managers, SDK-PY-cli]
-audited_against_sha: 83fef23
+audited_against_sha: bae06e2
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 ---
 
 The **unreleased `citrate-labs-sdk 0.10.0rc1` candidate** targets TOK1B. Start with the [account quickstart](/sdks/python/tutorials/python-quickstart).
@@ -32,6 +32,10 @@ Remove `[docs]` from `citrate-labs-sdk[docs]` when upgrading. The candidate reti
 that extra. Atlas generates the [API reference](/sdks/api-reference) from the SDK
 source and CLI help. If your own documentation uses Sphinx, declare it and its
 extensions in your documentation project's dependencies.
+
+### Migrating chart scripts
+
+Numeric simulations run without Matplotlib. If your scripts relied on `[dev]` to install it, manage Matplotlib and its image dependencies, including Pillow, in a separate charting environment. Review that environment's lockfile before use. The eight plotting functions load Matplotlib on demand and render PNGs without changing the process-wide plotting backend.
 
 ## Verify the network
 
@@ -86,4 +90,4 @@ The Python package installs `citrate` in the virtual environment. Use the explic
 
 ## Source and verification
 
-Review `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the [candidate source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/83fef23/citrate_sdk).
+Review `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the [candidate source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/bae06e2/citrate_sdk).
