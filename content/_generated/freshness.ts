@@ -592,7 +592,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/marketplace": {
     "repo": "citrate-sdk-marketplace",
-    "sha": "64f996b",
+    "sha": "d7092e4",
     "head": "ca6e291",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -627,7 +627,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/tutorials/post-a-marketplace-job": {
     "repo": "citrate-sdk-marketplace",
-    "sha": "64f996b",
+    "sha": "d7092e4",
     "head": "ca6e291",
     "behind": 0,
     "headDate": "2026-12-14"

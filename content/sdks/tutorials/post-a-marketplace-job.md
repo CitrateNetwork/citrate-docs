@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-marketplace/src/index.ts
 surfaces: [SDK-MKT-client, SDK-MKT-x402, SDK-MKT-account, SDK-MKT-abi]
-audited_against_sha: 64f996b
+audited_against_sha: d7092e4
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 ---
 
 The legacy job contract and pricing oracle are **not on the current network**. Retire the old “post a job” example on TOK1B. This check tells your app which features to hide and confirms code at the published registry and router addresses. It never requests a key or sends a transaction.

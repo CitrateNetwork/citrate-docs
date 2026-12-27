@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-marketplace/src/contracts.ts, citrate-sdk-marketplace/src/client.ts, citrate-sdk-marketplace/src/generated/network.json, citrate-sdk-marketplace/src/x402.ts
 surfaces: [SDK-MKT-client, SDK-MKT-x402, SDK-MKT-account, SDK-MKT-abi]
-audited_against_sha: 64f996b
+audited_against_sha: d7092e4
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -22,9 +22,12 @@ Use a clean, reviewed `citrate-sdk-marketplace` candidate checkout. Build and pa
 
 ```bash
 npm ci --ignore-scripts
-npm run build:publish
-npm pack --ignore-scripts
+bash scripts/pack-release.sh
 ```
+
+The script cleans the generated `dist` directory, builds for release and checks that the package contains the JavaScript and TypeScript entry points without source maps. Use the resulting archive directly. A fresh directory pack can run the development build again.
+
+The release workflow selects `rc` for release candidates, `next` for other prereleases and `latest` for stable versions by default. Prereleases cannot use `latest`.
 
 In the consuming project install the verified tarball and viem.
 
@@ -71,4 +74,4 @@ Remove direct job submission from a browser account from TOK1B integrations. [Hy
 
 ## Source and verification
 
-Review `src/contracts.ts`, `src/client.ts` and `src/generated/network.json` in the candidate. The [SDK source](https://github.com/CitrateNetwork/citrate-sdk-marketplace/tree/64f996b/src) traces these addresses to `citrate-chain/contracts/addresses/40204.json`.
+Review `src/contracts.ts`, `src/client.ts` and `src/generated/network.json` in the candidate. The [SDK source](https://github.com/CitrateNetwork/citrate-sdk-marketplace/tree/d7092e4/src) traces these addresses to `citrate-chain/contracts/addresses/40204.json`.
