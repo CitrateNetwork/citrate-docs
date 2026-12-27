@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/package.json, citrate-sdk-python/pyproject.toml, citrate-sdk-marketplace/package.json, citrate-chain/contracts/addresses/40204.json
 surfaces: [SDK-overview]
-audited_against_sha: 155d2ed
+audited_against_sha: e8582dd
 status: Implemented
 created: 2026-07-29T00:00:00Z
 author: Citrate team

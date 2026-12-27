@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/{index.ts,client/CitrateClient.ts,aa/,react/hooks.ts}
 surfaces: [SDK-JS-CitrateClient, SDK-JS-aa, SDK-JS-react]
-audited_against_sha: 155d2ed
+audited_against_sha: e8582dd
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -32,6 +32,8 @@ In the consuming project, replace the path with the resulting tarball.
 npm install --save-exact /path/to/citratelabs-sdk-0.6.0-rc.1.tgz
 npm ls @citratelabs/sdk
 ```
+
+The SDK and the scoped compatibility package use the same exact version. Release candidates use the `rc` channel when published. Check the version and integrity of both archives before upgrading an existing installation.
 
 ## Verify the network
 
@@ -100,4 +102,4 @@ Migrate `useModelList` consumers to `ModelSummary[]`. Load details with `useMode
 
 ## Source and verification
 
-Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/155d2ed/src).
+Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/e8582dd/src).

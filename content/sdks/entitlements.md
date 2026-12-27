@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/entitlements/capabilities.ts
 surfaces: [SDK-entitlements]
-audited_against_sha: 155d2ed
+audited_against_sha: e8582dd
 status: Implemented
 created: 2026-07-25T00:00:00Z
 author: Citrate team
