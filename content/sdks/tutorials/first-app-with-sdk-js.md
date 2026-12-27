@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/client/CitrateClient.ts
 surfaces: [SDK-JS-CitrateClient]
-audited_against_sha: e8582dd
+audited_against_sha: 0c36a0c
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-27T00:00:00Z
+updated: 2026-12-27T03:26:00Z
 ---
 
 Build a small command-line app that reads a public account's balance and pending nonce. You need Node.js 20 or newer, npm and a public address. The app requires no signing key and spends no SALT.

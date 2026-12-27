@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-bundler/gate/src/server.ts, citrate-bundler/sponsor/src/paymaster.ts, citrate-bundler/Caddyfile, citrate-core/src-tauri/src/lanes/l0/pq_member_account.rs
 surfaces: [API-BUNDLER]
-audited_against_sha: dfec9f9
+audited_against_sha: f4578e3
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T03:26:00Z
 ---
 
 The bundler accepts ERC-4337 v0.7 UserOperations. On TOK1B, Citrate Core uses a hybrid PQAccount and a separate paymaster service. The bundler can accept an operation before the chain includes it. Track the receipt before reporting success.
@@ -48,15 +48,25 @@ curl -sS https://bundler.citrate.ai/rpc \
 
 The [JavaScript candidate](/sdks/js) supports SALT transfers between deployed member accounts with an unchanged sender configuration. Keep initial deployment, recovery and configuration changes in Core. Sponsored execution remains subject to policy and service availability.
 
+## Reconcile a missing acknowledgment
+
+The proposed gate revision reserves receipt access for the exact sponsored operation before forwarding it. A storage failure stops the relay. A lost upstream response leaves the lookup available for seven days. Earlier operations can lack that record, including after an upgrade.
+
+If a receipt lookup returns `null`, times out, or reports `op_hash_not_keyless`, keep the original operation hash. A lookup refusal describes access to the receipt. The operation may already have executed. Use the [JavaScript receipt recovery example](/sdks/js#recover-a-transfer-receipt) to check a bounded range on the chain. Keep credentials on the server.
+
+Match the EntryPoint event to the operation hash, sender, nonce, and sponsor. Record the accepting block, transaction hash, and operation result. Never mark an operation successful from a nonce increase or a successful outer transaction alone.
+
 ## Failure modes
 
 | Code | Response |
 |---|---|
 | `-32600` or `-32601` | Check request size, batching, endpoint and method |
-| `-32001` | Check credentials and anonymous policy |
+| `-32001` | Check credentials and anonymous policy. For a receipt lookup, reconcile the existing operation before another send |
+| `-32003` | If a send lost its upstream response, retain the original hash and check the outcome |
+| `-32004` | Surface the explicit refusal and reconcile the operation before further action |
 | `-32002` | Inspect the paymaster rejection and verify the current operation |
 | `-32005` | Back off and honor service limits |
 
 ## Source and verification
 
-See the [bundler gate](https://github.com/CitrateNetwork/citrate-bundler/blob/dfec9f9/gate/src/server.ts), [service routes](https://github.com/CitrateNetwork/citrate-bundler/blob/dfec9f9/Caddyfile) and [sponsor format](https://github.com/CitrateNetwork/citrate-bundler/blob/dfec9f9/sponsor/src/paymaster.ts). Core's `pq_member_account.rs`, `aa_client.rs` and `pq_call.rs` define the client flow. These source references describe integration behavior. Check service availability before enabling submission.
+See the [bundler gate](https://github.com/CitrateNetwork/citrate-bundler/blob/f4578e3/gate/src/server.ts), [service routes](https://github.com/CitrateNetwork/citrate-bundler/blob/f4578e3/Caddyfile) and [sponsor format](https://github.com/CitrateNetwork/citrate-bundler/blob/f4578e3/sponsor/src/paymaster.ts). Core's `pq_member_account.rs`, `aa_client.rs` and `pq_call.rs` define the client flow. These source references describe integration behavior. Check service availability before enabling submission.

@@ -557,21 +557,21 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/bundler": {
     "repo": "citrate-bundler",
-    "sha": "dfec9f9",
+    "sha": "f4578e3",
     "head": "dfec9f9",
     "behind": 0,
     "headDate": "2026-12-20"
   },
   "/sdks/entitlements": {
     "repo": "citrate-sdk-js",
-    "sha": "e8582dd",
+    "sha": "0c36a0c",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/identity": {
     "repo": "citrate-sdk-js",
-    "sha": "e8582dd",
+    "sha": "0c36a0c",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -585,7 +585,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/js": {
     "repo": "citrate-sdk-js",
-    "sha": "e8582dd",
+    "sha": "0c36a0c",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -599,7 +599,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/overview": {
     "repo": "citrate-sdk-js",
-    "sha": "e8582dd",
+    "sha": "0c36a0c",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -620,7 +620,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/tutorials/first-app-with-sdk-js": {
     "repo": "citrate-sdk-js",
-    "sha": "e8582dd",
+    "sha": "0c36a0c",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"

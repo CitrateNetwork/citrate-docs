@@ -16,7 +16,7 @@ listed below. See [Identity](/sdks/identity), [entitlements](/sdks/entitlements)
 [JavaScript](/sdks/js), [Python](/sdks/python) and the [Rust CLI](/chain/cli) for usage.
 Legacy wallet predictions require a compatible older factory. Use the member helpers for TOK1B.
 
-Sources: `citrate-sdk-js@e8582dd`, `citrate-sdk-python@bae06e2`.
+Sources: `citrate-sdk-js@0c36a0c`, `citrate-sdk-python@bae06e2`.
 
 ## JavaScript, @citratelabs/sdk
 
@@ -37,9 +37,10 @@ Sources: `citrate-sdk-js@e8582dd`, `citrate-sdk-python@bae06e2`.
 |---|---|---|
 | `deriveMemberAccount` | function | Predict a fresh threshold-one hybrid member with zero user salt on the active book |
 | `MemberRpc` | type | Resolve JSON-RPC results, throw on transport or RPC errors, and preserve supplied headers |
+| `MemberReceiptRecovery` | interface | A single inclusive range on the caller's trusted TOK1B RPC |
 | `inspectMemberAccount` | function | Check both offline CREATE2 prediction and the on-chain factory |
 | `sendMemberTransfer` | function | Transfer SALT between deployed member accounts |
-| `memberReceipt` | function | Look up the exact submitted operation |
+| `memberReceipt` | function | Look up the exact operation with optional bounded recovery from the TOK1B EntryPoint |
 
 ### memory
 

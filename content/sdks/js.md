@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/{index.ts,client/CitrateClient.ts,aa/,react/hooks.ts}
 surfaces: [SDK-JS-CitrateClient, SDK-JS-aa, SDK-JS-react]
-audited_against_sha: e8582dd
+audited_against_sha: 0c36a0c
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-27T00:00:00Z
+updated: 2026-12-27T03:26:00Z
 ---
 
 Use the **unreleased `0.6.0-rc.1` candidate** to read TOK1B. The [first app](/sdks/tutorials/first-app-with-sdk-js) checks the network and reads an account without a key.
@@ -88,6 +88,35 @@ On TOK1B use the [bound PQAccount](/sdks/identity) and an approved hybrid signer
 
 The `aa` namespace includes `deriveMemberAccount(publicKey, cosigner)` for offline prediction and `inspectMemberAccount(chain, publicKey, cosigner)` to check the factory, deployment and configuration. `sendMemberTransfer(services, custody, input)` handles SALT transfers between deployed member accounts with the sender's original configuration. It requires Node.js 24.7+, trusted RPC transports, your own approval and signing integration, and durable pending-operation storage. Check the returned operation with `memberReceipt(bundler, pending)`. Use Core for initial deployment and account changes.
 
+### Recover a transfer receipt
+
+Save the operation hash, sender, nonce, and validity window before submission. Store the block height observed before sending alongside that record. If the reply is lost, keep the operation pending. A changed nonce alone cannot tell you which operation executed.
+
+The two-argument form reads only the bundler. To check the chain when a receipt is missing or the lookup is unavailable, pass a trusted chain RPC and an inclusive range of up to 1,000 blocks. Both RPC functions should return the JSON-RPC result and preserve numeric error codes when throwing.
+
+```javascript
+import { aa } from '@citratelabs/sdk';
+
+export async function checkTransfer(bundler, chain, pending, fromBlock, tip) {
+  const last = fromBlock + 999n;
+  const toBlock = tip < last ? tip : last;
+  if (toBlock < fromBlock) return { state: 'pending' };
+  const receipt = await aa.memberReceipt(bundler, pending, { chain, fromBlock, toBlock });
+  if (receipt === null) return { state: 'pending', checkedThrough: toBlock };
+  return {
+    state: receipt.success ? 'succeeded' : 'reverted',
+    source: receipt.source,
+    operation: receipt.userOpHash,
+    transaction: receipt.txHash,
+    block: receipt.block,
+  };
+}
+```
+
+Use `bigint` heights. For older records, check successive ranges through the current tip. Keep the original pending record on a failed read, inconsistent response, or missing event. Never send another operation just to get a receipt.
+
+The result identifies its source as `bundler` or `chain`. Chain recovery checks the pinned network, the EntryPoint event, the packed operation in the transaction, and the transaction's position in the accepting block. A successful outer transaction can contain a reverted operation. Use the operation's `success` field.
+
 ## Deploy contracts and use models
 
 Direct `deployContract`, `deployModel`, `inference` and `batchInference` calls are unavailable on TOK1B. Handle `NOT_ON_THIS_NETWORK` before offering a retry. Model deployment checks the network before uploading to IPFS. A legacy development network needs its own verified genesis and supported contracts. For gateway reads, see [inference gateway](/sdks/inference-gateway).
@@ -102,4 +131,4 @@ Migrate `useModelList` consumers to `ModelSummary[]`. Load details with `useMode
 
 ## Source and verification
 
-Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/e8582dd/src).
+Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/0c36a0c/src).

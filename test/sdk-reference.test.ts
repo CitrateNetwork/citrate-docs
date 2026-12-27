@@ -12,9 +12,19 @@ describe("committed SDK reference", () => {
     expect(reference).toContain(`citrate-sdk-${language}@${sha}`);
   });
 
+  it("keeps the recovery example read-only and separates operation and transaction hashes", () => {
+    const example = read("js").split("### Recover a transfer receipt")[1]?.split("## Deploy contracts")[0] ?? "";
+    expect(example).toContain("aa.memberReceipt(bundler, pending, { chain, fromBlock, toBlock })");
+    expect(example).toContain("receipt.userOpHash");
+    expect(example).toContain("receipt.txHash");
+    expect(example).toContain("receipt.success");
+    expect(example).not.toMatch(/sendMemberTransfer|eth_sendUserOperation/);
+    expect(read("bundler")).toContain("/sdks/js#recover-a-transfer-receipt");
+  });
+
   it("includes member calls, multiline Python declarations and actual CLI help", () => {
     for (const symbol of ["deriveMemberAccount", "inspectMemberAccount", "sendMemberTransfer",
-      "memberReceipt", "verify_id_token", "MemoryClient"]) {
+      "memberReceipt", "MemberReceiptRecovery", "verify_id_token", "MemoryClient"]) {
       expect(reference).toContain("| `" + symbol + "` |");
     }
     expect(reference).toMatch(/^usage: citrate .*doctor/m);
