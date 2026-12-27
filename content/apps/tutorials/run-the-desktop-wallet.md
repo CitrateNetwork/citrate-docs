@@ -10,6 +10,8 @@ audited_against_sha: bc0e8ba
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
 This builds the Citrate Keyring desktop app from source with Cargo and opens it for the first time. It uses
@@ -105,10 +107,10 @@ will be locked; unlock it with the password from step 7.
 | Onboarding | Welcome, password, provisioning, confirmation | `ui/onboarding/onboarding.slint` |
 | Shell | Sidebar groups and screens | `ui/shell/sidebar.slint` |
 
-The DAG view here is a local reader; the shared public explorer is [CitrateScan](/apps/explorer). The
-account abstraction the app shares with the browser extension is covered under [passkeys](/aa/passkeys)
-and [guardians](/aa/guardians), and you can drive the same account from code with the
-[JavaScript SDK](/sdks/js).
+The DAG view reads local data. Use [CitrateScan](/apps/explorer) for public data.
+See the [desktop overview](/apps/native) for account limits. [Passkeys](/aa/passkeys)
+authenticate sessions. Member approvals through the [JavaScript SDK](/sdks/js)
+require a separate signing integration.
 
 ## Design rationale
 
