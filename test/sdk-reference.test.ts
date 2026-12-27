@@ -31,4 +31,26 @@ describe("committed SDK reference", () => {
     expect(reference).toMatch(/^    doctor\s+Check RPC/m);
     expect(reference).toMatch(/### Legacy identity wallets[^#]*predictWalletAddress/);
   });
+
+  it("places Python identity helpers under their importable modules", () => {
+    const sections = reference.split(/^### /m);
+    for (const [module, symbol] of [
+      ["pkce", "create_pkce"],
+      ["jwt", "verify_id_token"],
+      ["client", "build_siwe_message"],
+    ]) {
+      const matches = sections.filter((section) => section.includes("| `" + symbol + "` |"));
+      expect(matches.map((section) => section.split("\n")[0])).toEqual([`citrate_sdk.identity.${module}`]);
+    }
+  });
+
+  it("distinguishes local permit refusal from the legacy server response", () => {
+    const guide = read("identity");
+    for (const method of ["requestDeployPermit", "request_deploy_permit"]) {
+      expect(guide).toContain(`IdentityClient.${method}`);
+    }
+    expect(guide).toContain("NotOnThisNetworkError");
+    expect(guide).toContain("before sending an HTTP request");
+    expect(guide).toContain("HTTP 410");
+  });
 });

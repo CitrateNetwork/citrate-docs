@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/{index.ts,client/CitrateClient.ts,aa/,react/hooks.ts}
 surfaces: [SDK-JS-CitrateClient, SDK-JS-aa, SDK-JS-react]
-audited_against_sha: 1379995
+audited_against_sha: 7ae4531
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-27T03:26:00Z
+updated: 2026-12-27T05:50:00Z
 ---
 
 Use the **unreleased `0.6.0-rc.1` candidate** to read TOK1B. The [first app](/sdks/tutorials/first-app-with-sdk-js) checks the network and reads an account without a key.
@@ -131,4 +131,4 @@ Migrate `useModelList` consumers to `ModelSummary[]`. Load details with `useMode
 
 ## Source and verification
 
-Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/1379995/src).
+Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/7ae4531/src).

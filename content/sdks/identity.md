@@ -6,10 +6,10 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/identity/client.ts, citrate-sdk-js/src/memory/client.ts, citrate-identity/src/server.ts
 surfaces: [SDK-identity, SDK-wallet, SDK-gateway]
-audited_against_sha: 1379995
+audited_against_sha: 7ae4531
 status: Implemented
 created: 2026-07-25T00:00:00Z
-updated: 2026-12-27T03:26:00Z
+updated: 2026-12-27T05:50:00Z
 branch: feat/tok1b-sdk-20261226
 author: Citrate team
 ---
@@ -66,7 +66,9 @@ Check that `tokens.refreshToken` is present before attempting refresh. If absent
 
 ### The embedded account
 
-In TOK1B mode, Identity binds a hybrid PQAccount via `/aa/pq-account`. Once bound, the canonical `wallet_address` claim refers to that account. An unbound identity must complete enrollment in Core. Legacy Kernel creation routes return HTTP 410 in this mode. Remove UUID-derived address predictions and deployment permits from first-party enrollment.
+In TOK1B mode, read the hybrid PQAccount binding from `/aa/pq-account`. Once bound, the canonical `wallet_address` claim refers to that account. For an unbound identity, complete [enrollment in Core](/core/membership).
+
+Remove UUID-derived address predictions and Kernel deployment permits from first-party enrollment. On TOK1B, the JavaScript method `IdentityClient.requestDeployPermit` and the Python method `IdentityClient.request_deploy_permit` both fail with `NotOnThisNetworkError` before sending an HTTP request. A direct request to the retired `/aa/enroll-validator` route returns HTTP 410. Disable the legacy flow in either case.
 
 The identity signature authenticates a session. Operating the PQAccount requires a separate user-approved hybrid signature. Review the [account flow](/sdks/bundler) before enabling writes.
 
@@ -76,4 +78,4 @@ Call `client.userInfo(tokens.accessToken)` for the current subject and entitleme
 
 ## Source and verification
 
-Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/1379995/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/bae06e2/citrate_sdk/identity/jwt.py).
+Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/7ae4531/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/d050356/citrate_sdk/identity/jwt.py).

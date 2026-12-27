@@ -16,7 +16,7 @@ listed below. See [Identity](/sdks/identity), [entitlements](/sdks/entitlements)
 [JavaScript](/sdks/js), [Python](/sdks/python) and the [Rust CLI](/chain/cli) for usage.
 Legacy wallet predictions require a compatible older factory. Use the member helpers for TOK1B.
 
-Sources: `citrate-sdk-js@1379995`, `citrate-sdk-python@bae06e2`.
+Sources: `citrate-sdk-js@7ae4531`, `citrate-sdk-python@d050356`.
 
 ## JavaScript, @citratelabs/sdk
 
@@ -85,7 +85,7 @@ Sources: `citrate-sdk-js@1379995`, `citrate-sdk-python@bae06e2`.
 
 ## Python, citrate-labs-sdk
 
-### citrate_sdk.identity
+### citrate_sdk.identity.pkce
 
 | Symbol | Kind | Summary |
 |---|---|---|
@@ -93,8 +93,18 @@ Sources: `citrate-sdk-js@1379995`, `citrate-sdk-python@bae06e2`.
 | `challenge_from_verifier` | def | Derive the S256 challenge from a PKCE verifier |
 | `Pkce` | class | PKCE verifier and challenge |
 | `create_pkce` | def | Create a verifier and its S256 challenge |
+
+### citrate_sdk.identity.jwt
+
+| Symbol | Kind | Summary |
+|---|---|---|
 | `IdTokenError` | class | ID token verification failure |
 | `verify_id_token` | def | Verify an OIDC ID token and return its (now-trusted) claims |
+
+### citrate_sdk.identity.client
+
+| Symbol | Kind | Summary |
+|---|---|---|
 | `IdentityError` | class | Identity client request failure |
 | `build_siwe_message` | def | Build the EIP-4361 message citrate-identity verifies |
 | `TokenSet` | class | Verified tokens with the detached signature for a first-party grant |

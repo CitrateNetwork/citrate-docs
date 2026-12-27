@@ -145,11 +145,10 @@ body += section("entitlements", jsSymbols(path.join(JS, "src/entitlements/capabi
 body += section("gateway", jsSymbols(path.join(JS, "src/gateway/client.ts")));
 
 body += `\n## Python, citrate-labs-sdk\n`;
-body += section("citrate_sdk.identity", [
-  ...pySymbols(path.join(PY, "citrate_sdk/identity/pkce.py")),
-  ...pySymbols(path.join(PY, "citrate_sdk/identity/jwt.py")),
-  ...pySymbols(path.join(PY, "citrate_sdk/identity/client.py")),
-]);
+// Some helpers, including build_siwe_message, are only exported by their defining module.
+for (const module of ["pkce", "jwt", "client"]) {
+  body += section(`citrate_sdk.identity.${module}`, pySymbols(path.join(PY, `citrate_sdk/identity/${module}.py`)));
+}
 body += section("citrate_sdk.memory", pySymbols(path.join(PY, "citrate_sdk/memory.py")));
 body += section("Legacy Python wallets", pySymbols(path.join(PY, "citrate_sdk/identity/wallet.py")));
 body += section("citrate_sdk.entitlements", pySymbols(path.join(PY, "citrate_sdk/entitlements.py")));

@@ -6,12 +6,12 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/
 surfaces: [SDK-PY-client, SDK-PY-managers, SDK-PY-cli]
-audited_against_sha: bae06e2
+audited_against_sha: d050356
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
 branch: feat/tok1b-sdk-20261226
-updated: 2026-12-27T00:00:00Z
+updated: 2026-12-27T05:50:00Z
 ---
 
 The **unreleased `citrate-labs-sdk 0.10.0rc1` candidate** targets TOK1B. Start with the [account quickstart](/sdks/python/tutorials/python-quickstart).
@@ -90,4 +90,4 @@ The Python package installs `citrate` in the virtual environment. Use the explic
 
 ## Source and verification
 
-Review `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the [candidate source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/bae06e2/citrate_sdk).
+Review `citrate_sdk/client.py` and `citrate_sdk/cli.py` in the [candidate source](https://github.com/CitrateNetwork/citrate-sdk-python/tree/d050356/citrate_sdk).
