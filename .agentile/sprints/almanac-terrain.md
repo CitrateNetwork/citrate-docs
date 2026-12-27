@@ -33,3 +33,11 @@ Production publication and the normal review of main are separate from these loc
 After the first production promotion of 19e723c, the owner requested a slower dissolve into pixels. A 650 ms radial Bayer pattern now clears the drawing and labels together. The browser allocates the overlay only on activation. Each cell is approximately four CSS pixels wide on desktop and three on narrow figures.
 
 Node 22 passed typecheck, production build, the bundle gates, strict content lint and SBOM generation. Vitest passed 410 tests with the same four private-overlay skips. The three new cases check the endpoints, click origins and midpoint pattern. The deferred chunk measured 3,286 bytes with gzip -9. Browser checks verified the pixelated overlay on both wide and narrow figures, navigation to the selected group and removal on Back.
+
+## Navigation recovery
+
+At 071f1f97, a synchronous router exception left the dissolve overlay in place. A synchronous unmount could also leave a timer running. The controller now schedules recovery before navigation. On a synchronous exception it clears the overlay and timer before handing the same internal destination to the browser.
+
+All three cases in `test/terrain-navigation.test.ts` failed against 071f1f97 and passed after the fix. The tests simulate router failure on the animation and timeout paths, retry the click, and check cleanup on immediate unmount. An independent Node harness confirmed overlay removal before the native fallback. These checks simulated a throwing callback. No production router failure was observed.
+
+Node 22.21.1 passed typecheck, the production build, explicit bundle verification, strict content lint, dependency audit and SBOM generation. Vitest 4.1.12 passed 413 tests and skipped the four private-overlay cases.

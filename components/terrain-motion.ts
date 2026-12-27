@@ -171,15 +171,25 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
     release();
   }
 
+  function openRoute(href: string) {
+    try {
+      navigate(href);
+    } catch {
+      // Release the overlay before native navigation, even if the page stays open.
+      restore();
+      window.location.assign(href);
+    }
+  }
+
   function finish() {
     if (!exit) return;
     const {href} = exit;
     clearTimeout(fallback);
     cancelAnimationFrame(frame);
     exit = undefined;
-    navigate(href);
-    // Restore the links if the route is interrupted or fails to mount.
+    // Arm recovery first so a synchronous unmount can cancel it.
     fallback = window.setTimeout(restore, 1200);
+    openRoute(href);
   }
 
   function restore() {
@@ -244,6 +254,6 @@ export function animateTerrain(figure: HTMLElement, navigate: (href: string) => 
     button.setAttribute("aria-label", "Pause terrain animation");
     figure.classList.remove("moving");
     // A preference change during a dissolve should complete the requested jump.
-    if (pending && figure.isConnected && matchMedia("(prefers-reduced-motion: reduce)").matches) navigate(pending);
+    if (pending && figure.isConnected && matchMedia("(prefers-reduced-motion: reduce)").matches) openRoute(pending);
   };
 }
