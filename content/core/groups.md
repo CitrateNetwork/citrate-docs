@@ -9,8 +9,8 @@ surfaces: [CORE-groups, CORE-train]
 audited_against_sha: a3639360
 status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-25T00:00:00Z
-branch: codex/core-069-guides
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.5
 ---
@@ -23,8 +23,6 @@ Open the `citrate://invite` link you received in Core.
 
 - During [sign-in](/core/getting-started#sign-in), choose **Have an invite?**, paste the link and choose **Open**. Core keeps the invite while you finish setup.
 - From **Groups › Chat**, expand **Your groups**, choose **Join with an invite**, paste the link and choose **Check invite**.
-
-![The empty invite field and Open button above the Citrate sign-in form.](/images/core/0.6.8/group-invite.webp)
 
 Check the group name and sender, then choose **Join** to send your request. Once the person who invited you approves it, open the group in **Chat**.
 
@@ -68,9 +66,7 @@ On the Citrate testnet, you can browse rounds, prepare local datasets and save a
 
 ### Check the three signals
 
-Open **Matches › Training overview**. Read each card separately. In this example, the node has four public peers, but the coordinator did not answer. Recording is on and there are no saved sessions or training sets yet.
-
-![Training overview on macOS shows zero training sets, an unreachable coordinator and four direct peers.](/images/core/0.6.8/training-overview.webp)
+Open **Matches › Training overview**. Read each card separately to see which local inputs are ready, whether the coordinator answered, and how many peers the node sees.
 
 | Signal | What to look for |
 |---|---|
@@ -85,8 +81,6 @@ Choose **Read again** if a reading is stale. **Unknown** means Core could not ge
 When the coordinator lists rounds, choose a **Round** and check **Requested data**. The coordinator reports how many tasks it assigned, how many came back and how many it verified or rejected. **Ledger** shows the network record and block separately. Work can appear in the coordinator's report before the network records it.
 
 Turn on [High-control mode](/core/settings#advanced-controls) to reveal **Live round**, **Open a round**, **Datasets**, **Adapters** and **Payouts**. If **Live round** has no joined round to show, choose **See matches** to return to the list.
-
-![Live round shows the See matches button when this account has no active round to display.](/images/core/0.6.8/live-round.webp)
 
 ### Set your terms
 
@@ -108,13 +102,13 @@ To use recorded sessions instead, choose **Hermes conversations** and check your
 
 Under **Open a round › Template**, choose a group and a task. **Fine-tune on members' data** trains a small set of changes to an existing model, called a LoRA adapter. **Evaluate a model** collects scores. **Build a dataset** organizes examples into a shared version.
 
-![The fine-tuning template asks for a data class, model architecture, minimum GPU memory and estimated time.](/images/core/0.6.8/open-round.webp)
+![The fine-tuning template asks for a data class, model architecture, minimum GPU memory and estimated time.](/images/core/0.6.10/open-round.webp)
+
+*Core 0.6.10.*
 
 1. Enter the data class and model requirements. Under **Budget and rate**, compare the total budget with the rate for each assignment.
 2. Under **Who and coordinator**, choose who may join. Review the coordinator address configured on this device.
 3. Open **Preview and sign** to check the requirements, budget and deadline. Choose **Save draft** to keep the plan on this device. Saving a draft spends no funds.
-
-![The Who and coordinator step lists group eligibility options and the configured coordinator address.](/images/core/0.6.8/coordinator.webp)
 
 ### Check a LoRA adapter
 
@@ -124,4 +118,6 @@ An adapter changes how the base model responds. Open **Adapters** to compare its
 2. Enter the expected SHA-256 checksum from the adapter's source and choose **Run the eval here**. You can also supply matching scorecards. Use the same model, dataset version and sample size for both runs.
 3. Choose **Run the eval gate**. **ACCEPT** requires that no metric got worse and the average of the shared metrics improved. Review all checks before choosing **Load adapter**, which restarts the local model.
 
-![Adapters shows file checks on the left, the scorecard comparison in the center and Load adapter disabled until checks pass.](/images/core/0.6.8/adapters.webp)
+![Adapters shows file checks on the left, the scorecard comparison in the center and Load adapter disabled until checks pass.](/images/core/0.6.10/adapters.webp)
+
+*Core 0.6.10.*

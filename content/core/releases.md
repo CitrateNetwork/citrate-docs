@@ -4,16 +4,27 @@ codex_slug: /core/releases
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core docs/releases/v0.6.0.md through docs/releases/v0.6.9.md
+source: citrate-core docs/releases/v0.6.0.md through docs/releases/v0.6.10.md
 surfaces: [CORE-releases]
-audited_against_sha: a3639360
-status: Implemented, Citrate Core 0.6.9 alpha
+status: Implemented, Citrate Core 0.6.10 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/core-069-guides
-updated: 2026-12-25T00:00:00Z
+branch: codex/docs-genesis-scope-0610
+updated: 2026-12-27T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.6
 ---
+
+## Orchard 0.6.10
+
+**Required alpha update for all members.** [Update from 0.6.9](/core/updates) in Citrate Core.
+
+- **Groups.** If the background service stops and restarts, [group conversations](/core/groups#run-a-conversation) can reconnect.
+- **Chat Gallery.** Open **Gallery** in chat history to browse images generated in saved chats on this device. Choose **Open chat** under an image to return to its conversation. If you need an image engine, choose **Image setup** in the gallery.
+- **The Grove.** Open **The Grove** from the sidebar or choose **Groups › Grove**. Select **Open The Grove** to play in your browser. To open a home, [finish membership and node enrollment](/core/membership#finish-node-setup), then choose **Check my home** in Core.
+- **Grove home mint.** Choose **Review home mint** to inspect the contract call and its destination. If the details are correct, select the checkbox and choose **Approve mint**. Use **Check mint status** to see whether the network created your home.
+- **Network status.** Dashboard and Node check how recent the readings are before reporting a [sync disagreement](/core/run-a-node#check-sync). **Checking network readings** means Core is waiting for fresh data. Core 0.6.10 uses the same node as 0.6.9.
+
+![The Grove tab offers Check my home, Review home mint and Open The Grove.](/images/core/0.6.10/grove.webp)
 
 ## Orchard 0.6.9
 

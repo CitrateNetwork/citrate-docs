@@ -26,6 +26,14 @@ describe("Almanac publishing boundaries", () => {
     expect(urls).toContain(ORIGIN + "/security/ai-governance");
   });
 
+  it("links the Grove's public game and guides from the app directory and text index", () => {
+    const apps = render("/start/what-is-citrate");
+    for (const path of ["/", "/about/", "/guide/"]) {
+      expect(apps).toContain(`href="https://grove.citrate.ai${path}"`);
+    }
+    expect(readFileSync("public/llms.txt", "utf8")).toContain("](https://grove.citrate.ai/guide/llms.txt)");
+  });
+
   it("applies the same public policy to alternate links, indexing and article data", async () => {
     for (const doc of Object.values(CONTENT_DOCS)) {
       const meta = await metadata(doc.slug);
@@ -86,7 +94,23 @@ describe("Core visual coverage", () => {
       expect(html, slug).not.toContain("autoplay");
     }
     expect(render("/core/overview")).toContain('preload="none"');
-    expect(render("/core/getting-started")).toContain("View full size");
+    expect(render("/core/getting-started")).toContain("Watch in Core 0.6.8");
+  });
+
+  it("uses reviewed 0.6.10 screenshots in current Core guides", () => {
+    const dir = "public/images/core/0.6.10";
+    const pages = Object.keys(CONTENT_DOCS).filter(s => s.startsWith("/core/"));
+    const images = new Set<string>();
+    for (const slug of pages) {
+      const markdown = readFileSync("content" + slug + ".md", "utf8");
+      expect(markdown, slug).not.toContain("](/images/core/0.6.8/");
+      for (const match of markdown.matchAll(/!\[[^\]]+\]\(\/images\/core\/0\.6\.10\/([\w-]+\.webp)\)/g)) {
+        images.add(match[1]);
+        expect(readFileSync(dir + "/" + match[1]).toString("ascii", 8, 12)).toBe("WEBP");
+      }
+    }
+    expect(images.size).toBeGreaterThan(0);
+    expect(readdirSync(dir).sort()).toEqual([...images].sort());
   });
 
   it("publishes only the reviewed WebP and MP4 inventory with working guide destinations", () => {

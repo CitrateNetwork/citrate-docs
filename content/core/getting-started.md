@@ -9,15 +9,13 @@ surfaces: [CORE-onboarding, CORE-setup]
 audited_against_sha: a3639360
 status: Implemented, Citrate Core 0.6.9 alpha
 created: 2026-09-07T00:00:00Z
-updated: 2026-12-25T00:00:00Z
-branch: codex/core-069-guides
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Citrate team
 nav_order: 2
 ---
 
 Open [Citrate Core](/core/install) and choose **Join the network**. Have your browser ready for sign-in. You can finish setting up your node, model and membership after you open the workspace.
-
-![Citrate Core 0.6.8 alpha on Linux shows Join the network on the welcome screen.](/images/core/0.6.8/welcome.webp)
 
 ## Sign in
 
@@ -26,8 +24,6 @@ If a friend sent you a [group invite](/core/groups#join-a-group), you can open i
 1. Under **Sign in with your Citrate identity**, choose **Continue in your browser**.
 2. Check that the browser shows `auth.citrate.ai`. Sign in or create a Citrate identity. Keep Core open so the browser can return you to the app.
 3. Back in Core, choose **Continue**.
-
-![The sign-in screen shows Have an invite? above Continue in your browser, with the setup steps on the left.](/images/core/0.6.8/sign-in.webp)
 
 ## Choose your control level
 

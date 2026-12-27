@@ -12,6 +12,7 @@ Confirmation is probabilistic. Enforced checkpoint finality is specified, not ru
 - [Interactive map of public applications and infrastructure](https://docs.citrate.ai/ecosystem)
 - [Testnet reset guidance](https://docs.citrate.ai/markdown/start/testnet-reset.md)
 - [What Citrate is](https://docs.citrate.ai/markdown/start/what-is-citrate.md)
+- [The Grove field guide](https://grove.citrate.ai/guide/llms.txt) (browser game for ages 18+)
 - [Open source and access policy](https://docs.citrate.ai/markdown/start/open-source.md)
 - [Primer](https://docs.citrate.ai/markdown/start/primer.md)
 
@@ -23,7 +24,7 @@ Confirmation is probabilistic. Enforced checkpoint finality is specified, not ru
 - [Account abstraction and identity](https://docs.citrate.ai/markdown/aa/identity.md)
 - [x402 payments](https://docs.citrate.ai/markdown/contracts/x402.md)
 
-## Citrate Core 0.6.9 alpha
+## Citrate Core 0.6.10 alpha
 
 - [What Citrate Core is](https://docs.citrate.ai/markdown/core/overview.md)
 - [Orchard release notes](https://docs.citrate.ai/markdown/core/releases.md)

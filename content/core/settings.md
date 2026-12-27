@@ -9,8 +9,8 @@ surfaces: [CORE-settings, CORE-connections]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.95
 ---
@@ -46,8 +46,6 @@ Before you sign out, keep a copy of anything you need from [My home](/core/tour#
 1. Open **Connections › Social identity**. Choose **Link** beside X, LinkedIn or Discord and sign in to that account.
 2. Check the handle. If it says **unverified**, choose **Verify** and review the signature request for that account.
 3. Keep the handle **Private** or choose **Groups** to share it with people in your groups. Linking an account leaves your contacts on the original service.
-
-![Social identity on Linux shows Link beside X, LinkedIn and Discord. GitHub appears below under Accounts and services.](/images/core/0.6.8/social-identity.webp)
 
 To let people [find you by handle](/core/tour#pin-your-top-8), choose **Find-via-X** on a verified X or Discord account. Approving the request publishes the link between your handle and address in the directory. To remove it, select **In directory** and confirm.
 

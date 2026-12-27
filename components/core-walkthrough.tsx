@@ -43,7 +43,7 @@ export function CoreWalkthrough({ slug }: { slug: string }) {
   const root = "/images/core/0.6.8/";
   const full = page === "overview" || page === "tour";
   return <details className="core-tour" open={opened} onToggle={e => setOpened(e.currentTarget.open)}>
-    <summary>{full ? "Explore Core in 10 short videos" : "Watch in Core · " + tour[initial].title}</summary>
+    <summary>{full ? "Watch the Core 0.6.8 video walkthrough" : "Watch in Core 0.6.8 · " + tour[initial].title}</summary>
     {opened && <div className="core-player" ref={player}>
       <div className="core-picker">
         <label>Chapter

@@ -9,13 +9,15 @@ surfaces: [CORE-models, CORE-commissary]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-22T00:00:00Z
-updated: 2026-12-24T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-26T00:00:00Z
+branch: codex/almanac-canonical-dec26
 author: Larry Klosowski (Claude Opus 5.5, DOCS-066)
 nav_order: 7.9
 ---
 
 Open **Marketplace › Models** to choose a model for chat on this computer. Use the **Local model** card to [download Gemma 4 E4B](/core/models#download-a-model) (about 4.6 GB). If you have less space, select **Choose a smaller model** for Gemma 4 E2B (about 2.8 GB).
+
+![Marketplace Models shows local model controls and the Hugging Face and GitHub import options.](/images/core/0.6.10/models.webp)
 
 ## Find a model
 
@@ -25,13 +27,9 @@ For a different model, scroll to **Add a model**. Core lists files that have a p
 
 Choose **Hugging Face**, enter `gemma gguf` or a model name and choose **Search**. Compare file sizes, then choose **Details** beside a result. Scroll below the results to check the repository, revision, license and files.
 
-![Hugging Face results on Linux show several Gemma files with their sizes, revisions and Details buttons.](/images/core/0.6.8/hugging-face.webp)
-
 ### GitHub
 
 Choose **GitHub**, enter the exact repository name in `owner/repo` format and choose **Search**. To give an agent access to a GitHub account, use [Connections](/core/agents#connections).
-
-![The GitHub search field under Add a model on macOS takes the repository owner and name.](/images/core/0.6.8/github-models.webp)
 
 ## Download a model
 

@@ -9,8 +9,8 @@ surfaces: [CORE-agent, CORE-settings]
 audited_against_sha: 61de002a
 status: Implemented, Citrate Core 0.6.8 alpha
 created: 2026-12-18T00:00:00Z
-branch: codex/ecosystem-almanac
-updated: 2026-12-24T00:00:00Z
+branch: codex/almanac-canonical-dec26
+updated: 2026-12-26T00:00:00Z
 author: Larry Klosowski
 nav_order: 7.7
 ---
@@ -28,8 +28,6 @@ Your control level determines which actions an agent can take on its own. Check 
 | HIC-X, Stopped | Core has stopped the session. Review the reason before restarting. |
 
 During [first setup](/core/getting-started#choose-your-control-level), Core suggests HIC-2. Choose **Review this level** to check what will change. Until you confirm a choice, Core uses HIC-1. **High-control mode** only reveals more tabs in the interface.
-
-![The four control levels during setup, with HIC-2 selected and the Not now and Review this level buttons below.](/images/core/0.6.8/control-levels.webp)
 
 ## Grant a project folder
 
@@ -70,3 +68,5 @@ Under **1 · Switches**, choose agents whose signed profiles allow Auto and sele
 ## Where chat goes
 
 Choose **Local only** for on-device model processing. With **Ask first**, one consent covers one message, up to eight model calls and ten minutes. Review web search and [connected services](/core/agents#connections) separately.
+
+![Settings Agent shows switches for local models, web search and terminal access, followed by approval choices.](/images/core/0.6.10/agent-settings.webp)

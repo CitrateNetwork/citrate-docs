@@ -27,7 +27,7 @@ Keep reports out of public issues. Check published advisories for the component 
 
 ## Verify a Core release
 
-[Core 0.6.9](/core/releases#orchard-069) is a required alpha update. The [in-app updater](/core/updates) checks the downloaded package and verifies signatures bound to the release version and platform. The Windows installer has no Authenticode signature. For a manual install, [compare its SHA-256 checksum](/core/install#windows) before opening it. Stop if the value is missing or differs.
+[Core 0.6.10](/core/releases#orchard-0610) is a required alpha update. The [in-app updater](/core/updates) checks the downloaded package and verifies signatures bound to the release version and platform. The Windows installer has no Authenticode signature. For a manual install, [compare its SHA-256 checksum](/core/install#windows) before opening it. Stop if the value is missing or differs.
 
 ## Plan a security review
 
