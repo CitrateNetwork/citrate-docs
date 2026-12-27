@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/{index.ts,client/CitrateClient.ts,aa/,react/hooks.ts}
 surfaces: [SDK-JS-CitrateClient, SDK-JS-aa, SDK-JS-react]
-audited_against_sha: 0c36a0c
+audited_against_sha: 1379995
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
@@ -115,7 +115,7 @@ export async function checkTransfer(bundler, chain, pending, fromBlock, tip) {
 
 Use `bigint` heights. For older records, check successive ranges through the current tip. Keep the original pending record on a failed read, inconsistent response, or missing event. Never send another operation just to get a receipt.
 
-The result identifies its source as `bundler` or `chain`. Chain recovery checks the pinned network, the EntryPoint event, the packed operation in the transaction, and the transaction's position in the accepting block. A successful outer transaction can contain a reverted operation. Use the operation's `success` field.
+The result identifies its source as `bundler` or `chain`. Chain recovery checks the pinned network, the EntryPoint event, the packed operation in the transaction, and the transaction's position in the accepting block. A successful outer transaction can contain a reverted operation. Use the operation's `success` field. The recovery option also rejects a zero block number, a zero transaction hash, or a transaction hash equal to the operation hash.
 
 ## Deploy contracts and use models
 
@@ -131,4 +131,4 @@ Migrate `useModelList` consumers to `ModelSummary[]`. Load details with `useMode
 
 ## Source and verification
 
-Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/0c36a0c/src).
+Review `src/client/CitrateClient.ts`, `src/client/WebSocketClient.ts`, `src/aa/` and `src/react/hooks.ts` in the candidate. See the [reviewed source](https://github.com/CitrateNetwork/citrate-sdk-js/tree/1379995/src).

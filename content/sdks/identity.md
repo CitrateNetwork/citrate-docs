@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/identity/client.ts, citrate-sdk-js/src/memory/client.ts, citrate-identity/src/server.ts
 surfaces: [SDK-identity, SDK-wallet, SDK-gateway]
-audited_against_sha: 0c36a0c
+audited_against_sha: 1379995
 status: Implemented
 created: 2026-07-25T00:00:00Z
 updated: 2026-12-27T03:26:00Z
@@ -76,4 +76,4 @@ Call `client.userInfo(tokens.accessToken)` for the current subject and entitleme
 
 ## Source and verification
 
-Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/0c36a0c/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/bae06e2/citrate_sdk/identity/jwt.py).
+Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/1379995/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/bae06e2/citrate_sdk/identity/jwt.py).

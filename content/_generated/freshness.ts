@@ -564,14 +564,14 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/entitlements": {
     "repo": "citrate-sdk-js",
-    "sha": "0c36a0c",
+    "sha": "1379995",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
   },
   "/sdks/identity": {
     "repo": "citrate-sdk-js",
-    "sha": "0c36a0c",
+    "sha": "1379995",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -585,7 +585,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/js": {
     "repo": "citrate-sdk-js",
-    "sha": "0c36a0c",
+    "sha": "1379995",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -599,7 +599,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/overview": {
     "repo": "citrate-sdk-js",
-    "sha": "0c36a0c",
+    "sha": "1379995",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"
@@ -620,7 +620,7 @@ export const FRESHNESS: Record<string, Freshness> = {
   },
   "/sdks/tutorials/first-app-with-sdk-js": {
     "repo": "citrate-sdk-js",
-    "sha": "0c36a0c",
+    "sha": "1379995",
     "head": "72571c9",
     "behind": 0,
     "headDate": "2026-12-14"

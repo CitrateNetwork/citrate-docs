@@ -6,7 +6,7 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/client/CitrateClient.ts
 surfaces: [SDK-JS-CitrateClient]
-audited_against_sha: 0c36a0c
+audited_against_sha: 1379995
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team

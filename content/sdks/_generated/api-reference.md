@@ -16,7 +16,7 @@ listed below. See [Identity](/sdks/identity), [entitlements](/sdks/entitlements)
 [JavaScript](/sdks/js), [Python](/sdks/python) and the [Rust CLI](/chain/cli) for usage.
 Legacy wallet predictions require a compatible older factory. Use the member helpers for TOK1B.
 
-Sources: `citrate-sdk-js@0c36a0c`, `citrate-sdk-python@bae06e2`.
+Sources: `citrate-sdk-js@1379995`, `citrate-sdk-python@bae06e2`.
 
 ## JavaScript, @citratelabs/sdk
 
