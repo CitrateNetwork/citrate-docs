@@ -7,10 +7,10 @@ source_kind: authored
 source: citrate-core docs/releases/v0.6.9.md, docs/RELEASE_LINUX.md, docs/RELEASE_WINDOWS.md, src-tauri/tauri.conf.json
 surfaces: [CORE-install]
 audited_against_sha: a3639360
-status: Implemented, Citrate Core 0.6.9 alpha
+status: Implemented, Citrate Core 0.6.10 alpha
 created: 2026-12-18T00:00:00Z
 branch: codex/almanac-canonical-dec26
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 author: Larry Klosowski
 nav_order: 1.2
 ---
@@ -61,13 +61,17 @@ sudo apt install ./Citrate-Core-linux-x86_64.deb
 
 The Windows installer is unsigned. **Verify the file before opening it.**
 
-1. Download `Citrate-Core-windows-x86_64-setup.exe`. Open the [official SHA-256 checksum for Citrate Core 0.6.9 on Windows x64](https://www.citrate.ai/checksums/citrate-core-0.6.9-windows-x64.txt).
+1. Download `Citrate-Core-windows-x86_64-setup.exe`. For Core 0.6.10, use the signed release’s Windows x64 SHA-256 below. For another release, use its matching checksum.
 2. Open PowerShell in the folder containing the installer and run the command below.
 3. Compare the entire **Hash** value to the SHA-256 for that release's Windows installer. **Stop if the values differ or the matching checksum is unavailable.**
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Citrate-Core-windows-x86_64-setup.exe
 ```
+
+Core 0.6.10 Windows x64 SHA-256
+
+`ec96cbaf508c4276899caa245c57ddc14190218ba69e2c48f27c0d5eaa00ddb3`
 
 After the checksum matches, open the installer. It installs for your Windows account. Stay online so it can download WebView2 if needed.
 

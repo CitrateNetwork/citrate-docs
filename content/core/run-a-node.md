@@ -33,7 +33,7 @@ Keep Core running while it syncs. You can close the window and leave Core in the
 
 Turn on [High-control mode](/core/settings#advanced-controls), then open **Node › Services**. Find the service you want to check. **Alive** means the process is running. **Readiness** tells you whether Core has checked if it can respond. **Not assessed** means there is no readiness result.
 
-![Services shows separate readings for the node, memory, local chat and embedding services, with restart counts and log buttons.](/images/core/0.6.8/node-services.webp)
+![Services shows separate readings for the node, memory, local chat and embedding services, with restart counts and log buttons.](/images/core/0.6.10/node-services.webp)
 
 *Node Services on macOS in Core 0.6.8.*
 

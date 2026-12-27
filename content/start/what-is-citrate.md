@@ -4,12 +4,12 @@ codex_slug: /start/what-is-citrate
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-core release/network-cut.json, citrate-chain core/api/src/node_rpc.rs
+source: citrate-core release/network-cut.json, citrate-chain core/api/src/node_rpc.rs, Grove Field Guide
 surfaces: [START-what-is-citrate]
 audited_against_sha: bcffc385
 status: Implemented
 created: 2026-06-17T00:00:00Z
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-27T00:00:00Z
 branch: codex/almanac-canonical-dec26
 author: Citrate team
 ---
@@ -33,7 +33,7 @@ You can chat with a local model, work with a group, or use the same network from
 | Citrate Core | [Install the desktop app](/core/install) or [update an existing installation](/core/updates). |
 | Citrate Chat | [Open Citrate Chat](https://chat.citrate.ai). |
 | CitrateScan | [Open the public explorer](https://explorer.citrate.ai). |
-| The Grove | [Open the game in your browser](https://grove.citrate.ai). |
+| [The Grove](https://grove.citrate.ai/about/) | [Play in your browser (18+)](https://grove.citrate.ai/). The [field guide](https://grove.citrate.ai/guide/) covers discoveries saved in your browser, sound controls, and how to open Core. |
 
 ## What runs where
 

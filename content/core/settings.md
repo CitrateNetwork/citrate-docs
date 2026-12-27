@@ -47,10 +47,6 @@ Before you sign out, keep a copy of anything you need from [My home](/core/tour#
 2. Check the handle. If it says **unverified**, choose **Verify** and review the signature request for that account.
 3. Keep the handle **Private** or choose **Groups** to share it with people in your groups. Linking an account leaves your contacts on the original service.
 
-![Social identity on Linux shows Link beside X, LinkedIn and Discord. GitHub appears below under Accounts and services.](/images/core/0.6.8/social-identity.webp)
-
-*Core 0.6.8.*
-
 To let people [find you by handle](/core/tour#pin-your-top-8), choose **Find-via-X** on a verified X or Discord account. Approving the request publishes the link between your handle and address in the directory. To remove it, select **In directory** and confirm.
 
 ### Connect tools and services

@@ -25,10 +25,6 @@ Open **Agent › Agents** and choose **Which agent answers a new chat**. Pick an
 
 To give the selected agent a picture on this device, open **Local picture for this agent**. Choose a fruit or upload a PNG, JPEG or WebP up to 1 MB and 4,096 pixels per side. Choose **Restore original** to remove your selection.
 
-![The Linux agent picker shows fruit portraits, a file upload and Hermes selected. The banner reports unknown autonomy status.](/images/core/0.6.8/agent-pictures.webp)
-
-*Core 0.6.8.*
-
 If you see **Full autonomy status unknown**, Core cannot confirm whether this mode is still on. Choose **Stop** in the banner and check [Full autonomy](/core/permissions#full-autonomy) before starting a task.
 
 ## Start a session
@@ -62,3 +58,9 @@ In the gear's **Settings** tab, find **Connections** and turn on **Let agents re
 ## Images, video and voice
 
 Images and videos appear inline. Core stores up to 5 GB of chat media on this device and removes the oldest unpinned items first. Pin items you want to keep. **Delete all media** asks for confirmation. **Read aloud** uses your system voices.
+
+## Find images from saved chats
+
+In **Agent › Chat**, open **Chat options › History › Gallery**. Choose **Open chat** under an image to return to its conversation. Use **Image setup** to configure an image engine.
+
+![The Gallery tab in chat history shows an empty state and the Image setup link.](/images/core/0.6.10/chat-gallery.webp)

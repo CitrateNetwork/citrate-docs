@@ -30,7 +30,7 @@ Ask an agent to summarize a published meeting agenda. Have a second person compa
 
 ## What would a Core trial look like?
 
-1. Install the [approved Core build](/core/install) on a test device. [Core 0.6.9](/core/releases#orchard-069) is a required alpha update. Confirm how your team will handle [downloads and restarts](/core/updates).
+1. Install the [approved Core build](/core/install) on a test device. [Core 0.6.10](/core/releases#orchard-0610) is a required alpha update. Confirm how your team will handle [downloads and restarts](/core/updates).
 2. Choose **Local only** for chat and run the [agent permissions test](/security/ai-governance). Check network activity separately for updates, identity, and any connected services.
 3. Give the reviewer the original agenda and summary. Record errors, unexpected connections, and tasks that required assistance. Assign an owner to each issue before expanding access.
 

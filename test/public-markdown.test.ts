@@ -40,7 +40,7 @@ describe("public Markdown discovery and retrieval", () => {
     const llms = readFileSync("public/llms.txt", "utf8");
     const index = await (await read()).text();
     expect(llms).toContain(`](${origin}/markdown)`);
-    expect(llms).toContain("## Citrate Core 0.6.9 alpha");
+    expect(llms).toContain("## Citrate Core 0.6.10 alpha");
     for (const page of ["releases", "updates", "install", "groups", "membership", "run-a-node"]) {
       expect(llms).toContain(`](${origin}/markdown/core/${page}.md)`);
     }

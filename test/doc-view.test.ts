@@ -10,9 +10,9 @@ function readAsGuest(slug: string) {
 }
 
 describe("Almanac reader", () => {
-  it("links to the Windows checksum and the Orchard release section", () => {
+  it("includes the released Windows checksum and preserves the historical release links", () => {
     const install = readAsGuest("/core/install");
-    expect(install).toContain('href="https://www.citrate.ai/checksums/citrate-core-0.6.9-windows-x64.txt"');
+    expect(install).toMatch(/Core 0\.6\.10 Windows x64 SHA-256<\/p>\s*<p><code[^>]*>[a-f0-9]{64}<\/code>/);
     expect(install).not.toContain('href="https://www.citrate.ai/download/get?p=windows"');
     const notes = readAsGuest("/core/releases");
     expect(install).not.toContain("citrate-core-0.6.8-windows-x64.txt");
@@ -24,6 +24,27 @@ describe("Almanac reader", () => {
     expect(notes.slice(notes.indexOf('id="orchard-068"'))).toContain(
       'href="https://www.citrate.ai/checksums/citrate-core-0.6.8-windows-x64.txt"',
     );
+  });
+
+  it("shows 0.6.10 before 0.6.9 with working guide links and separate mint review and confirmation steps", () => {
+    const notes = readAsGuest("/core/releases");
+    const start = notes.indexOf('id="orchard-0610"');
+    const end = notes.indexOf('id="orchard-069"');
+    expect(notes).toContain('href="#orchard-0610"');
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(start).toBeLessThan(end);
+    const update = notes.slice(start, end);
+    for (const label of ["Gallery", "Image setup", "Review home mint", "Check mint status", "Checking network readings"]) {
+      expect(update).toContain(label);
+    }
+    for (const [slug, id] of [
+      ["/core/groups", "run-a-conversation"],
+      ["/core/membership", "finish-node-setup"],
+      ["/core/run-a-node", "check-sync"],
+    ]) {
+      expect(update).toContain(`href="${slug}#${id}"`);
+      expect(readAsGuest(slug)).toContain(`id="${id}"`);
+    }
   });
 
   it("links each 0.6.9 task to a public guide with a matching heading", () => {
@@ -39,7 +60,7 @@ describe("Almanac reader", () => {
       expect(readAsGuest(slug)).toContain(`id="${id}"`);
     }
     for (const page of ["/core/overview", "/core/updates", "/security/posture"]) {
-      expect(readAsGuest(page)).toContain('href="/core/releases#orchard-069"');
+      expect(readAsGuest(page)).toContain('href="/core/releases#orchard-0610"');
     }
   });
 
