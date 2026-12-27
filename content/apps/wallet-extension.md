@@ -6,49 +6,31 @@ org_scope: ~
 source_kind: authored
 source: citrate-wallet-extension/manifest.json, js/, popup/
 surfaces: [APP-wallet-ext]
-audited_against_sha: 930594c
+audited_against_sha: a2c7eb1
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-The Citrate Keyring extension is a Manifest V3 browser extension that holds a Citrate Keyring account,
-connects pages to Citrate Network, and signs every transaction and message behind an explicit approval.
-It is for anyone who wants to use a Citrate page from Chrome, Edge, or Brave, and for developers wiring a
-standard provider into a page.
+The Citrate Keyring browser extension holds a local key account, connects approved pages to a Citrate node and asks for confirmation before signing. It supports Chrome, Edge and Brave.
 
 ## What it is
 
-The extension is the account surface you reach from a browser tab. It generates and holds a key locally,
-exposes a standard `window.ethereum` provider so a page can talk to it, and gates every signature behind a
-confirmation window. The chain is fixed to Citrate Network, chain id `40204`, so there is no network to
-choose and no chain to switch.
+The Manifest V3 service worker holds the encrypted key. Pages interact through the `window.ethereum` provider. A site must request permission to see the account. Connection permission alone cannot authorize a signature.
 
-The account model has two layers. The extension creates a local account, an externally owned account whose
-key is generated in the background service worker and stored encrypted at rest. Separately, you can link
-that account to your Citrate Keyring identity, the same identity you can hold with a passkey at
-`auth.citrate.ai`, which gives you a smart account whose operations can be sponsored. The passkey root and
-the recovery path live with the identity service, covered under [passkeys](/aa/passkeys) and
-[guardians](/aa/guardians); the extension is the device-held signer that links to it.
+## TOK1B account limits
 
-Three properties hold throughout. Keys are generated and decrypted only inside the background worker, never
-in the page. Every signature and every transaction needs an explicit, per-action approval, there is no
-silent signing. The set of network destinations the extension can reach is a fixed allow-list, mirrored
-into the manifest content security policy.
+The extension checks the connected node's chain ID and [block zero](/chain/genesis). On TOK1B a plain key account cannot send or receive SALT. The only direct calls the network allows from that account are zero-value, zero-fee calls to the PQAccount factory or EntryPoint. The factory call must be the sender's first transaction.
+
+The extension's legacy Kernel link and sponsored send are not on the current network. A browser account is separate from a [hybrid member account](/aa/contracts). For supported member transfers, use [Citrate Core](/core/getting-started) or review the [JavaScript SDK requirements](/sdks/js).
 
 ## How to use it
 
-1. Install the extension and create a local account, set out step by step in
-   [install the Citrate Keyring extension](/apps/tutorials/install-the-wallet-extension).
-2. Open a Citrate page. It discovers the provider through EIP-6963 and through `window.ethereum`, and calls
-   `eth_requestAccounts`. A per-origin connection window opens; approve it once for that site.
-3. When the page asks to send a transaction or sign a message, a confirmation window opens showing the
-   from address, the to address, the amount in SALT, the gas, and any calldata. Approve or reject. If you
-   do neither, it times out and is rejected.
-4. To use a sponsored smart account, open the popup and run `Link this wallet`. This signs you in to your
-   Citrate Keyring identity, predicts your smart account address, and, if the account is not yet deployed,
-   installs this device's key as its root signer. After linking, a page can call
-   `wallet_sendUserOperation` and the operation is sponsored by the Citrate paymaster.
+1. Follow [the extension installation guide](/apps/tutorials/install-the-wallet-extension).
+2. On a trusted page, review its connection request. A page can discover the provider through EIP-6963 or `window.ethereum` and request `eth_requestAccounts`.
+3. Check the [network](/chain/genesis) before using an address. For message signing, review the origin and complete message. Decline unexpected requests. An approval cannot override the network's account limits.
 
 ## Reference
 
@@ -59,8 +41,8 @@ The surfaces below are read from the extension source at the SHA noted in the la
 | Background service worker | Holds keys, signs, gates approvals, forwards RPC | `js/background.js` |
 | Page provider, MAIN world | Defines `window.ethereum` and `window.citrate`, announces over EIP-6963 | `js/provider.js` |
 | Content relay, ISOLATED world | Validates and relays page requests across the trust boundary | `js/content.js` |
-| Account abstraction helpers | Smart account address prediction, EntryPoint v0.7 UserOperation encoding | `js/aa.js` |
-| Popup | Account view, send and receive, settings, `Link this wallet` | `popup/index.html`, `popup/js/app.js` |
+| Account abstraction helpers | Checks whether the legacy Kernel contracts exist | `js/aa.js` |
+| Popup | Account view, network availability and settings | `popup/index.html`, `popup/js/app.js` |
 | Connect window | Per-origin connection approval | `popup/connect.html`, `popup/js/connect.js` |
 | Confirm window | Per-action approval, fails closed on timeout | `popup/confirm-tx.html`, `popup/js/confirm-tx.js` |
 
@@ -83,15 +65,15 @@ Provider methods, handled in `js/background.js`:
 
 | Method | Behaviour |
 |---|---|
-| `eth_chainId`, `net_version` | Return `0x9d0c`, that is 40204 |
+| `eth_chainId`, `net_version` | Return configured chain ID in hex (`0x9d0c`) and decimal (`40204`) respectively |
 | `eth_requestAccounts`, `eth_accounts` | Return the account after a per-origin approval |
-| `eth_sendTransaction` | Opens a confirmation window, then signs and submits |
+| `eth_sendTransaction` | Checks the network and transaction limits before signing. Ordinary TOK1B transfers are unavailable |
 | `personal_sign` | Opens a confirmation window, then signs an EIP-191 message |
-| `wallet_sendUserOperation` | Sends a sponsored operation from the linked smart account, requires linking first |
+| `wallet_sendUserOperation` | Legacy Kernel operation, unavailable on TOK1B |
 | `wallet_switchEthereumChain`, `wallet_addEthereumChain` | Handled, but the chain is fixed to 40204 |
 | `eth_call`, `eth_getBalance`, `eth_blockNumber`, and other reads | Forwarded to the allow-listed node for an approved origin |
 | `eth_sign` | Disabled; it is an arbitrary-data signing primitive |
-| `eth_signTypedData`, `eth_signTypedData_v3`, `eth_signTypedData_v4` | Not yet supported (Specified), use `personal_sign` |
+| `eth_signTypedData`, `eth_signTypedData_v3`, `eth_signTypedData_v4` | Unsupported. Never silently replace typed-data signing with message signing |
 
 Account creation derives a 32-byte key, computes the address as the keccak256 of the public key in EIP-55
 checksum form, and stores it encrypted with AES-256-GCM under an Argon2id key derivation (version 2,
@@ -126,8 +108,7 @@ This is a key-holding surface, so the relevant failures are the ones where it mu
   worker is killed, so an idle browser does not leave the account unlocked.
 
 There is no seed-phrase recovery for the local account. If you forget the password you lose that account.
-The smart-account path is a different recovery story, handled by your Citrate Keyring identity and its
-guardians, see [guardians](/aa/guardians).
+[Core recovery guardians](/core/recovery-guardians) apply only to a configured member account. They cannot recover the extension's local key.
 
 ## Access and canon
 
@@ -136,17 +117,6 @@ open by design. No keys, credentials, or private endpoints appear here. The only
 password and your key, are created and held on your device and never leave it. The hosts in the manifest
 content security policy are public endpoints, not secrets.
 
-The smart-account path is pre-audit. The repository is classified Tier 1, full external audit before the
-first stable release, in `AUDIT_TIER.md`. Use small testnet values while the audit is pending.
-
 ## Source and verification
 
-- Source repo: `citrate-wallet-extension`, audited against SHA `930594c`.
-- Files read: `manifest.json`, `js/background.js`, `js/provider.js`, `js/content.js`, `js/crypto.js`,
-  `js/aa.js`, `popup/`, `.github/workflows/release.yml`, `.github/workflows/ci.yml`, `wasm/build.md`,
-  `AUDIT_TIER.md`, `README.md`.
-- Status: Implemented (pre-audit), version 0.2.0. The local-account creation, the EIP-1193 provider, the
-  per-action approval gates, the disabled `eth_sign`, and the RPC allow-list are Implemented. The linked
-  smart-account path and `wallet_sendUserOperation` are Implemented but pre-audit, small-value only. EIP-712
-  typed-data signing is Specified, not yet supported. The Argon2 WebAssembly binary is built per release
-  with `wasm-pack` and is not committed to the repository.
+The [background worker](https://github.com/CitrateNetwork/citrate-wallet-extension/blob/a2c7eb1/js/background.js) checks the live network and transaction eligibility. The [account helpers](https://github.com/CitrateNetwork/citrate-wallet-extension/blob/a2c7eb1/js/aa.js) use the generated book. Treat `KEY_ACCOUNT_SEND_NOT_ON_THIS_NETWORK` and `NOT_ON_THIS_NETWORK` as feature restrictions. For `NETWORK_IDENTITY_UNKNOWN`, restore RPC connectivity and check the node before proceeding.

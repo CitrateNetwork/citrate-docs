@@ -4,13 +4,13 @@ codex_slug: /start/primer
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-chain/core/consensus/src, citrate-chain/core/api/src/node_rpc.rs, Keyring reference
+source: citrate-chain/core/consensus/src, citrate-chain/core/api/src/node_rpc.rs, citrate-chain/contracts/src/aa/pq/PQAccount.sol
 surfaces: [START-primer]
-audited_against_sha: bcffc385
+audited_against_sha: 8588781c
 status: Implemented
 created: 2026-06-17T00:00:00Z
-updated: 2026-12-22T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-26T00:00:00Z
+branch: feat/tok1b-sdk-20261226
 author: Citrate team
 ---
 
@@ -45,12 +45,13 @@ A block names one **selected parent** and can also point to other tips, called *
 Those links let GhostDAG place work from parallel branches into one order. See
 [how consensus orders blocks](/chain/consensus).
 
-### Accounts without a seed phrase
+### Sign-in and account approval
 
-In the **Citrate Keyring** design, a smart contract represents your account. A bundler submits
-your signed operation, a [sponsor](/aa/paymaster) can cover the fee, and [guardians](/aa/guardians)
-can help you recover access. Passkey-only accounts are still a [local development exercise](/aa/passkeys).
-For the current desktop sign-in flow, follow [getting started with Core](/core/getting-started).
+A [passkey](/aa/passkeys) signs you in to Identity. To send a member operation on TOK1B,
+[Core](/core/getting-started) asks you to approve a call from your [PQAccount](/aa/contracts).
+It combines an ML-DSA-65 signature and a secp256k1 signature. A [sponsor](/aa/paymaster) can
+cover the fee. Set up [guardians](/core/recovery-guardians) after deployment and keep your
+device keys safe. A recovery phrase alone cannot restore the member's post-quantum key.
 
 ### SALT, the unit you count in
 
@@ -70,5 +71,5 @@ much history has accumulated since that block. Confirmation remains probabilisti
 | Blue score | check `selectedTip.blueScore` for the applied tip | [consensus](/chain/consensus) |
 | Finality | probabilistic confirmation, checkpoint enforcement off | [consensus, current status](/chain/consensus#current-status) |
 | Merge parents | one selected parent and optional merge parents | [consensus](/chain/consensus) |
-| Citrate Keyring | smart-contract account, passkey-only flow for local testing | [Citrate Keyring](/aa/passkeys) |
+| Member account | Hybrid signatures authorize an approved operation | [PQAccount](/aa/contracts) |
 | SALT | Launch terms to be determined | [economics](/chain/economics) |

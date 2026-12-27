@@ -6,26 +6,29 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/client/CitrateClient.ts
 surfaces: [SDK-JS-CitrateClient]
-audited_against_sha: 72571c9
+audited_against_sha: 7ae4531
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-27T05:50:00Z
 ---
 
 Build a small command-line app that reads a public account's balance and pending nonce. You need Node.js 20 or newer, npm and a public address. The app requires no signing key and spends no SALT.
 
 ## 1. Install the SDK
 
+Build the [unreleased TOK1B candidate](/sdks/js) first. Replace the example path with the tarball you verified.
+
 ```bash
 mkdir citrate-account && cd citrate-account
 npm init -y
-npm install @citratelabs/sdk
+npm install --save-exact /path/to/citratelabs-sdk-0.6.0-rc.1.tgz
 ```
 
 ## 2. Read an account
 
-Save this as `account.mjs`. The script accepts a public address as its first argument. It checks the testnet chain ID, then requests the balance and nonce in parallel.
+Save this as `account.mjs`. The script accepts a public address as its first argument. It checks the testnet chain ID and genesis, then requests the balance and nonce in parallel.
 
 ```javascript
 import { CitrateClient } from '@citratelabs/sdk';
@@ -40,6 +43,8 @@ const client = new CitrateClient({
 });
 const chainId = await client.getChainId();
 if (chainId !== 40204) throw new Error('Expected Citrate testnet');
+
+await client.verifyNetwork();
 
 const [balance, nonce] = await Promise.all([
   client.getBalance(address),
@@ -63,8 +68,8 @@ To query your own node, run `CITRATE_RPC_URL=http://127.0.0.1:8545 node account.
 
 ## Next steps
 
-Before adding writes, [verify the network](/sdks/js#verify-the-network). For an app that signs with a passkey, follow [passkeys and Kernel operations](/aa/passkeys), then [send a sponsored operation](/aa/paymaster).
+For account operations, read about [identity binding](/sdks/identity) and [sponsored PQAccounts](/sdks/bundler).
 
 ## Source and verification
 
-[JavaScript client](https://github.com/CitrateNetwork/citrate-sdk-js/blob/72571c9/src/client/CitrateClient.ts) at `72571c9`.
+See `src/client/CitrateClient.ts` in `@citratelabs/sdk 0.6.0-rc.1`. The [JavaScript SDK guide](/sdks/js#verify-the-network) explains why the genesis check matters.

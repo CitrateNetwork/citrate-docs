@@ -6,30 +6,30 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-js/src/entitlements/capabilities.ts
 surfaces: [SDK-entitlements]
-audited_against_sha: 9664fa8
+audited_against_sha: 7ae4531
 status: Implemented
 created: 2026-07-25T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-27T05:50:00Z
 ---
 
-Citrate Identity mints a signed entitlement claim, `https://citrate.ai/entitlement`, that carries one of five
-tiers: `public`, `commercial`, `commercial.kyc`, `academic`, `confidential`. The SDK ships one canonical way to
-read that claim so relying parties stop disagreeing about what a tier means. It is available in the TypeScript
-SDK (`@citratelabs/sdk`, the `entitlements` namespace) and the Python SDK (`citrate_sdk.entitlements`).
+After [sign-in](/sdks/identity), read the verified `https://citrate.ai/entitlement` claim. The JavaScript and Python clients map the tier to specific capabilities. Keep service-specific checks, including required KYC status, separate.
 
 ## What it is
 
-The model is capabilities, not a global rank. There is no "tier A outranks tier B" comparison anywhere.
-`normalizeTier` collapses any unknown value to `public` and never escalates; `capabilities` returns an explicit
-set of what a principal may do. This matters because a bare ordinal is fragile. An unmapped tier that sorts as
-`undefined` once took a relying party's whole app down, and two apps that ordered the tiers differently reached
-opposite authorization decisions on the same signed claim.
+| Tier | Default capabilities |
+|---|---|
+| `public` | None |
+| `commercial`, `commercial.kyc` | Ecosystem transactions and gateway keys |
+| `academic` | The commercial capabilities plus academic data |
+| `confidential` | All four, including confidential documents |
 
-The one decision worth stating plainly: `commercial.kyc` is the tier every KYC-verified principal receives, and
-it opens ecosystem transactions but not confidential content. Passing KYC lets you transact; it does not buy a
-content seat. `commercial.kyc` is not above `commercial`; it carries the same content capabilities.
+Unknown tiers normalize to `public`. Missing and expired claims grant no capabilities. A `citrateRole` value alone grants nothing extra. Both SDKs ship an empty role allowlist. Check expiry with `can` each time you authorize an action.
 
 ## How to use it
+
+Given `claim` from the verified session, use the capability names for your language.
 
 ```typescript
 import { entitlements } from '@citratelabs/sdk';
@@ -38,7 +38,7 @@ entitlements.normalizeTier('made-up');                        // "public", unkno
 entitlements.capabilities('commercial.kyc').ecosystemTx;      // true
 entitlements.capabilities('commercial.kyc').confidentialDocs; // false
 
-// can() applies expiry and the role bypass, matching the authority's resolveEntitlementClaim.
+// can() checks expiry before resolving the capability.
 entitlements.can(claim, 'confidentialDocs');
 ```
 
@@ -53,29 +53,8 @@ entitlements.can(claim, "confidential_docs")
 
 ## Reference
 
-| Name | What it does |
-|---|---|
-| `normalizeTier(value)` | Return one of the five tiers; anything unknown collapses to `public`. Never escalates. |
-| `capabilities(tier, overrides?)` | The capability set: `ecosystemTx`, `gatewayKeys`, `academicData`, `confidentialDocs`. |
-| `can(claim, capability, opts?)` | Whether a claim grants a capability, applying expiry and the `citrateRole` bypass. |
-| `DEFAULT_CAPABILITIES` | The canonical tier to capability map an RP can override. |
-
-The default map: `public` grants nothing; `commercial` and `commercial.kyc` grant `ecosystemTx` and
-`gatewayKeys`; `academic` adds `academicData`; `confidential` adds `confidentialDocs`. A role-bearing principal
-(`citrateRole` set) bypasses the gate, and an expired claim collapses to `public`.
-
-## Design rationale
-
-Shipping a single default map is the point: relying parties import it instead of each inventing an ordering, so
-the federation cannot disagree by accident. An RP with a genuinely different policy passes an override map,
-which keeps the divergence explicit and local rather than silent and global.
-
-## Access and canon
-
-Public. The tiers and capabilities are authorization facts, not secrets, and are derivable from public on-chain
-entitlement claims.
+`normalizeTier` and `normalize_tier` accept a raw tier. `capabilities` maps a tier to its defaults. `can` checks a claim and its `expiresAt` timestamp in epoch milliseconds. Use the latter when authorizing a request. A valid capability does not guarantee sponsorship, account deployment or service availability.
 
 ## Source and verification
 
-- Source: `citrate-sdk-js/src/entitlements/capabilities.ts`, `citrate-sdk-python/citrate_sdk/entitlements.py`.
-- Status: Implemented (pre-audit); the JavaScript and Python matrices are unit-tested to give identical answers.
+Compare `citrate-sdk-js/src/entitlements/capabilities.ts` and `citrate-sdk-python/citrate_sdk/entitlements.py` for the default matrices and expiry checks.

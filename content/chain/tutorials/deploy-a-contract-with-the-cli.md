@@ -1,33 +1,34 @@
 ---
-title: Deploy a contract with the CLI
+title: Deploy a contract on a development chain with the CLI
 codex_slug: /chain/tutorials/deploy-a-contract-with-the-cli
 tier: public
 org_scope: ~
 source_kind: authored
 source: citrate-chain/cli/src/commands/{contract.rs,signer.rs,network.rs}
 surfaces: [CHAIN-cli-citrate, CHAIN-cli-contract]
-audited_against_sha: bcffc385
+audited_against_sha: 8588781c
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-Deploy a small Solidity contract to Citrate testnet, check the receipt, and read its value back. The deployment spends testnet SALT for gas. For a free read using an existing contract, [inspect the round ledger](/contracts/tutorials/read-a-contract).
+**Development networks only.** Direct contract creation is disabled on chain `40204`. For a testnet example [read an existing contract](/contracts/tutorials/read-a-contract). The [CLI migration guide](/chain/cli) describes supported operations.
 
-You'll need [citrate-cli](/chain/cli), Bash, the Solidity compiler `solc` 0.8.20 or later in the 0.8 series, and a funded testnet account in your CLI keystore.
+Use this example on an isolated local Citrate development network that accepts the CLI's signed transactions and contract creation. It needs its own genesis and a different chain ID. You need [citrate-cli](/chain/cli), Bash, Solidity `solc` 0.8.20 or later in the 0.8 series, and a funded development account in the CLI keystore. Use a disposable development key.
 
 ## 1. Check the network and account
 
 ```bash
-export CITRATE_RPC=https://rpc.citrate.ai
+export CITRATE_RPC=http://127.0.0.1:8545
 citrate-cli network status
 citrate-cli account list
-read -r -p "Public deployer address: " ACCOUNT
+read -r -p "Development account address: " ACCOUNT
 citrate-cli account balance "$ACCOUNT"
 ```
 
-Check chain ID `40204` and the [genesis hash](/chain/addresses). Use the public address of your funded test account. If you need a new account, run `citrate-cli account create` and fund the resulting address before continuing.
+Check that the endpoint, chain ID, genesis and available funds match your local setup. Stop if any value differs or the network uses the [TOK1B genesis](/chain/genesis).
 
 ## 2. Compile the contract
 
@@ -54,7 +55,7 @@ Use the creation bytecode in `build/Answer.bin`. For a contract with constructor
 ## 3. Deploy and check the receipt
 
 ```bash
-citrate-cli contract deploy build/Answer.bin --account "$ACCOUNT"
+citrate-cli contract deploy build/Answer.bin --account "$ACCOUNT" --allow-foreign-chain
 ```
 
 Unlock the account at the prompt. Review the sender, network and estimated fee before confirming. The CLI signs locally, submits the signed bytes and waits for a receipt. A successful deployment has status `0x1` and a contract address.
@@ -82,4 +83,4 @@ The address should contain runtime code. The raw value is a 32-byte word ending 
 
 ## Source and verification
 
-[Contract commands](https://github.com/CitrateNetwork/citrate-chain/blob/bcffc385/cli/src/commands/contract.rs) and [transaction signing and receipts](https://github.com/CitrateNetwork/citrate-chain/blob/bcffc385/cli/src/commands/signer.rs) at `bcffc385`.
+[Contract commands](https://github.com/CitrateNetwork/citrate-chain/blob/8588781c/cli/src/commands/contract.rs) and [transaction signing and receipts](https://github.com/CitrateNetwork/citrate-chain/blob/8588781c/cli/src/commands/signer.rs) at `8588781c`.

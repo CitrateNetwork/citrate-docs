@@ -1,169 +1,81 @@
 ---
-title: Identity and the embedded Keyring account
+title: Identity and the hybrid PQAccount
 codex_slug: /sdks/identity
 tier: public
 org_scope: ~
 source_kind: authored
-source: citrate-sdk-js/src/identity/index.ts
+source: citrate-sdk-js/src/identity/client.ts, citrate-sdk-js/src/memory/client.ts, citrate-identity/src/server.ts
 surfaces: [SDK-identity, SDK-wallet, SDK-gateway]
-audited_against_sha: 9664fa8
+audited_against_sha: 7ae4531
 status: Implemented
 created: 2026-07-25T00:00:00Z
-updated: 2026-12-22T00:00:00Z
-branch: codex/ecosystem-almanac
+updated: 2026-12-27T05:50:00Z
+branch: feat/tok1b-sdk-20261226
 author: Citrate team
 ---
 
-The identity module is the turnkey authorization spine for Citrate Network. It lets an app sign a user in
-against `auth.citrate.ai`, verify the resulting token safely, give that user a Citrate Keyring account they own
-without ever handling a private key, and read their entitlement, all from one typed surface. It ships in both
-the TypeScript SDK (`@citratelabs/sdk`, the `identity` namespace) and the Python SDK (`citrate_sdk.identity`),
-with the same behavior and the same account address on both.
+## First-party sign-in
 
-## What it is
+For Citrate apps, the [JavaScript candidate](/sdks/js) verifies an RS256 ID token and a detached ML-DSA-65 signature over the same payload. The public key for ML-DSA-65 comes from a trusted build-time pin. Never obtain that pin from the token, its discovery document or the issuer's JWKS.
 
-Three things sit behind the module, and they compose:
-
-- **Sign-in.** OIDC Authorization Code flow with PKCE, and Sign-In With Ethereum (EIP-4361). Either way you
-  get an ID token that the SDK verifies before you trust a single claim.
-- **The embedded account.** An OIDC subject deterministically owns a counterfactual ERC-4337 Citrate Keyring
-  account. The SDK computes that address locally and can verify it against the on-chain factory. You never see
-  or hold a key.
-- **Claims and capabilities.** After sign-in, `userInfo` returns the subject, account address, KYC status, and
-  a normalized entitlement tier with a capability set (see [entitlements](/sdks/entitlements)).
-
-Endpoints, scopes, chain addresses, and the entitlement claim URI are all read from the generated federation
-contract, so nothing is hand-typed and nothing goes stale against a chain reroll.
-
-## How to use it
+Use Node.js 24.7 or later. Provision `CITRATE_IDENTITY_PQ_PIN` from trusted release configuration as `kid:base64url-public-key`. Each public key decodes to 1,952 bytes. During rotation a second pin may follow a comma. Stop sign-in if the configured pin or detached signature is missing or invalid. Ordinary third-party OIDC clients can use their registered conventional flow separately.
 
 ### Sign in with OIDC (PKCE)
 
+The relying party generates fresh random `state` and `nonce` values. Save them with the PKCE verifier in a short-lived server-side session. Register the exact redirect URI before use.
+
+The JavaScript and Python defaults include `offline_access`. The SDKs request `prompt=consent` so Identity can issue a refresh token. For online-only access, pass a narrower `scopes` list such as `['openid', 'profile']`. For first-party ID tokens, `aud` must include your client ID. When there are multiple audiences, `azp` must identify your client. The same check applies whenever `azp` is present.
+
 ```typescript
-import { identity } from '@citratelabs/sdk';
+import { randomBytes } from 'node:crypto';
+import { identity, memory } from '@citratelabs/sdk';
 
-const client = new identity.IdentityClient({
-  clientId: 'your-app',
-  redirectUri: 'http://127.0.0.1:8899/auth/callback',
-});
-
-// 1. Send the user to the authorize URL; keep the PKCE verifier.
-const { url, pkce } = client.authorizeUrl({ state, nonce });
-// ...redirect the browser to `url`, receive `code` on the callback...
-
-// 2. Exchange the code. The returned ID token is already verified.
-const tokens = await client.exchangeCode({ code, codeVerifier: pkce.verifier, nonce });
-console.log(tokens.claims.sub);
+function start(clientId: string, redirectUri: string) {
+  const pqPin = process.env.CITRATE_IDENTITY_PQ_PIN;
+  if (!pqPin) throw new Error('Missing trusted identity pin');
+  const client = new identity.IdentityClient({ clientId, redirectUri, pqPin });
+  const state = randomBytes(32).toString('base64url');
+  const nonce = randomBytes(32).toString('base64url');
+  const { url, pkce } = client.authorizeUrl({ state, nonce });
+  return { url, client, state, nonce, codeVerifier: pkce.verifier };
+}
 ```
 
-In Python the shape is identical:
+Send only `url` to the browser. On callback, consume the saved session once. The following function takes the callback parameters and the trusted Memory gateway origin from server configuration.
 
-```python
-from citrate_sdk.identity import IdentityClient
-
-client = IdentityClient(client_id="your-app", redirect_uri="http://127.0.0.1:8899/auth/callback")
-url, pkce = client.authorize_url(state=state, nonce=nonce)
-tokens = client.exchange_code(code=code, code_verifier=pkce.verifier, nonce=nonce)
+```typescript
+async function finish(
+  saved: ReturnType<typeof start>, state: string, code: string, origin: string,
+) {
+  if (state !== saved.state) throw new Error('Unexpected sign-in state');
+  const tokens = await saved.client.exchangeCode({
+    code, nonce: saved.nonce, codeVerifier: saved.codeVerifier,
+  });
+  const { idToken, pqSignature } = tokens;
+  if (!pqSignature) throw new Error('Missing verified signature');
+  const gateway = new memory.MemoryClient({
+    origin, session: { idToken, pqSignature },
+  });
+  return { tokens, gateway };
+}
 ```
+
+Keep both outputs on the server. The wire field `citrate_pq_sig` becomes `pqSignature` after verification. The Memory client sends the ID token and `X-Citrate-PQ-Sig` together. Use an HTTPS origin without user info, path, query or fragment. Do not set a separate `idToken` override.
+
+Check that `tokens.refreshToken` is present before attempting refresh. If absent, start a new sign-in when the session expires. On refresh pass the previous subject to `client.refresh(refreshToken, tokens.claims.sub)`. Replace both token parts together and recreate the Memory client. Never log authorization codes, tokens, signatures or PKCE verifiers. The [Python candidate](/sdks/python) accepts `pq_pin` and exposes the verified pair through the token set.
 
 ### The embedded account
 
-An app never derives the address from the authority's `/aa/address` endpoint. It computes the address locally
-and verifies it against the factory, which is the deployer and therefore the only ground truth.
+In TOK1B mode, read the hybrid PQAccount binding from `/aa/pq-account`. Once bound, the canonical `wallet_address` claim refers to that account. For an unbound identity, complete [enrollment in Core](/core/membership).
 
-```typescript
-import { identity } from '@citratelabs/sdk';
+Remove UUID-derived address predictions and Kernel deployment permits from first-party enrollment. On TOK1B, the JavaScript method `IdentityClient.requestDeployPermit` and the Python method `IdentityClient.request_deploy_permit` both fail with `NotOnThisNetworkError` before sending an HTTP request. A direct request to the retired `/aa/enroll-validator` route returns HTTP 410. Disable the legacy flow in either case.
 
-const userId = identity.uuidToUserId(tokens.claims.sub);   // keccak256(utf8(lowercase uuid))
-const address = identity.predictWalletAddress(userId);      // local, offline
-
-// Where an RPC is available, confirm against the on-chain factory:
-const confirmed = await identity.verifyWalletAddressOnChain(userId, provider);
-```
-
-To stand the account up, request a factory deploy permit. The authority signs it with its identity-signer, and
-the SDK never signs.
-
-```typescript
-const permit = await client.requestDeployPermit({ userId, initData, expiresAt }, tokens.accessToken);
-```
+The identity signature authenticates a session. Operating the PQAccount requires a separate user-approved hybrid signature. Review the [account flow](/sdks/bundler) before enabling writes.
 
 ### Read claims and capabilities
 
-```typescript
-const info = await client.userInfo(tokens.accessToken);
-info.tier;                       // normalized: unknown values collapse to "public"
-info.capabilities.ecosystemTx;   // what this principal may do
-info.walletAddress;              // the Keyring account, if the claim carried one
-```
-
-## Reference
-
-Each name below is exported from `@citratelabs/sdk` (`identity` namespace) and mirrored in
-`citrate_sdk.identity`.
-
-### Sign-in
-
-| Name | What it does |
-|---|---|
-| `IdentityClient(config)` | The client. Config: `clientId`, `redirectUri`, optional `scopes`, injectable `fetch`. |
-| `discover()` | Fetch and cache the OIDC discovery document; the issuer is pinned to the artifact. |
-| `authorizeUrl({state, nonce, pkce?})` | Build the PKCE S256 authorize URL; returns the URL and the PKCE pair. |
-| `exchangeCode({code, codeVerifier, nonce?})` | Exchange a code for tokens; the ID token is verified before return. |
-| `refresh(refreshToken, expectedSub)` | Rotate tokens with a refresh token. The refreshed ID token must name the same `sub` (Python: `refresh(refresh_token, expected_sub)`). |
-| `siweChallenge()` / `buildSiweMessage({address, nonce})` / `siweVerify({message, signature})` | EIP-4361 sign-in. `siweChallenge` GETs a single-use nonce, `buildSiweMessage` builds the message the authority accepts (chain 40204, expiry of at most 24 h), and `siweVerify` returns `{kind: 'redirect', redirectTo}` inside an OIDC login or `{kind: 'token', idToken, claims}` for the headless grant. Python: `siwe_challenge()`, `build_siwe_message(...)`, `siwe_verify(...)`. |
-| `userInfo(accessToken)` | Fresh claims plus a normalized tier and capability set. |
-| `logout(accessToken)` | End the session; fires the cross-instance revocation cascade. |
-
-### ID-token verification
-
-`verifyIdToken(token, { issuer, audience, jwks })` is the trust boundary and is called for you by
-`exchangeCode` and `refresh`. It accepts only `RS256`, verifies the signature before reading any claim, and
-rejects `alg:none`, algorithm confusion, a wrong audience or issuer, an expired or not-yet-valid token, a
-tampered payload, and a token whose `kid` matches no key. It also requires numeric `exp` and `iat` claims
-(an `iat` more than the clock tolerance in the future is refused) and a `typ` of `JWT` or none.
-
-### Embedded account methods
-
-| Name | What it does |
-|---|---|
-| `uuidToUserId(uuid)` | `keccak256(utf8(lowercase uuid))`, the 32-byte AA userId for a UUID subject. |
-| `addressToUserId(address)` | Left-pad a 20-byte EOA to a 32-byte userId (SIWE subjects). |
-| `predictWalletAddress(userId, opts?)` | The counterfactual Citrate Keyring address. Pure and offline. |
-| `verifyWalletAddressOnChain(userId, provider, opts?)` | Verify the local prediction against the factory; throws on mismatch. |
-| `requestDeployPermit({userId, initData, expiresAt}, accessToken)` | Ask the authority to sign a factory deploy permit. |
-| `listValidators(userId)` / `guardianConfig(accessToken)` | Read installed validators and the guardian nomination. |
-
-## Design rationale
-
-The module holds no keys and verifies every token, so a claim is never trusted before its signature. Account
-address prediction is duplicated byte-for-byte across the TypeScript SDK, the Python SDK, the Rust `wallet-aa`
-crate, and the on-chain factory, on purpose: the address a user funds must be identical no matter which surface
-computes it. The SDK computes it locally and checks it against the factory rather than trusting a service,
-because a service can drift out of sync with the chain while still answering confidently.
-
-## Failure modes
-
-This surface guards money and identity, so it fails closed.
-
-- `verifyIdToken` throws on any verification failure. There is no best-effort path; an unverifiable token is
-  rejected.
-- `predictWalletAddress` throws on a malformed userId, and `verifyWalletAddressOnChain` throws if the local
-  address and the on-chain factory disagree, with a do-not-fund message. Prefer the on-chain check before
-  showing a deposit address to a user.
-- The client is fail-closed without a `fetch` implementation, and the module never returns or logs a private
-  key, seed, or bearer secret.
-
-## Access and canon
-
-Public. This is open SDK reference and carries no secrets. Access tokens, refresh tokens, and gateway keys are
-the caller's to hold; the module never persists them. The hostnames named here, `auth.citrate.ai` and
-`rpc.citrate.ai`, are public production endpoints, not credentials.
+Call `client.userInfo(tokens.accessToken)` for the current subject and entitlement capabilities. Check the subject against the signed-in session and evaluate the relevant [capability](/sdks/entitlements) before granting access.
 
 ## Source and verification
 
-- Source repos: `citrate-sdk-js` (`src/identity/`), `citrate-sdk-python` (`citrate_sdk/identity/`).
-- Zero new runtime dependencies: TypeScript uses `node:crypto` and `ethers`; Python uses `cryptography`,
-  `eth_utils`, and `requests`.
-- Status: Implemented (pre-audit), unit-tested including the OIDC attack rejections and the on-chain
-  account-address parity vector.
+Review `src/identity/client.ts` and `src/memory/client.ts` in the JS candidate and `citrate_sdk/identity/client.py` in the Python candidate. The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account stack. See the [JS verifier](https://github.com/CitrateNetwork/citrate-sdk-js/blob/7ae4531/src/identity/jwt.ts) and [Python verifier](https://github.com/CitrateNetwork/citrate-sdk-python/blob/d050356/citrate_sdk/identity/jwt.py).

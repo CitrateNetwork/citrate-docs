@@ -6,33 +6,21 @@ org_scope: ~
 source_kind: authored
 source: citrate-identity/src (server.ts, config.ts, siwe.ts, kyc.ts, kyc-engine.ts, entitlements.ts, identity-registry.ts, aa/, auth/)
 surfaces: [ID-oidc, ID-kyc, ID-entitlement]
-audited_against_sha: 9664fa8
+audited_against_sha: fe8f7b6
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
-Citrate Identity is the sign-in authority for the network. It is an ordinary OpenID Connect provider: a
-person signs in once, with a passkey, an email and password, a Google account, or by signing a message
-with their own key, and the service issues standard ID and access tokens that carry their canonical
-Citrate Keyring address. If you build a relying party that needs Citrate sign-in, this is the page you
-integrate against.
+Citrate Identity is the OpenID Connect issuer for Citrate apps. A person can use a passkey, email and password, Google sign-in or a signed message where configured. For first-party integration, follow the [SDK sign-in guide](/sdks/identity) for paired token verification and the [passkey tutorial](/aa/tutorials/sign-in-with-a-passkey) for the browser flow.
 
 ## What it is
 
-Citrate Identity is a generic OpenID Connect issuer built on the panva `oidc-provider` library
-(`src/server.ts`, `src/config.ts`). You talk to it the way you talk to any OIDC provider: read the
-discovery document at `/.well-known/openid-configuration`, fetch the signing keys at `/jwks`, and run the
-Authorization Code flow with PKCE. The reference relying party is CitrateScan, the network explorer, which
-runs as a public client with refresh-token rotation enabled.
+The service exposes discovery at `/.well-known/openid-configuration` and classical signing keys at `/jwks`. First-party clients verify a detached ML-DSA-65 signature with an independently pinned public key. A verified identity session can carry a canonical account address. Signing a [member operation](/aa/contracts) requires separate approval.
 
-The service knows a person by one of two subject shapes, resolved in `findAccount` (`src/config.ts`):
-
-- A **UUID**, for accounts created by passkey, email and password, or Google sign-in. The Citrate Keyring
-  for that person exists as a prediction, a CREATE2 address derived from the user id, until they first
-  transact. See [Passkeys](/aa/passkeys).
-- An **EIP-55 address**, for accounts that sign in by proving control of a key, the EIP-4361 flow we call
-  SIWE. Here the key is the identity, and a VERI verification result is keyed on the address.
+The subject can be a UUID or an EIP-55 address for Sign-In with Ethereum. In TOK1B mode, read the bound account from `/aa/pq-account`. The service never supplies a predicted Kernel address in this mode.
 
 The service stores almost nothing about a person. It holds sign-in records, the set of addresses a person
 has linked, and a VERI verification result that is a status and two dates, never the documents behind it.
@@ -69,7 +57,7 @@ You integrate Citrate Identity as a relying party.
        &state=<state>&nonce=<nonce>
    ```
 
-4. Exchange the returned code at `/token` for an ID token and an access token.
+4. Check the returned state and exchange the code at `/token` with the original PKCE verifier. Verify issuer, audience, nonce and token lifetime. First-party clients must also verify the detached `citrate_pq_sig` against the pinned key and retain it with its ID token.
 5. Read claims from the ID token, or call `/userinfo` with the access token. Claims are recomputed on every
    `/userinfo` call, so a verification that was revoked or that expired after the token was minted shows up
    on the next read, not stale at mint time.
@@ -98,8 +86,8 @@ Claim shapes, derived in `findAccount` (`src/config.ts`) and `src/aa/wallet-clai
 | `sub` | the subject: a lowercase UUID, or an EIP-55 address for a SIWE sign-in |
 | `email` | present for accounts that carry an email (email and password, Google) |
 | `email_verified` | whether that email has been proven, gating any entitlement keyed on it |
-| `wallet_address` | the person's one canonical Citrate Keyring address; for a UUID account this is a bound primary address if set, otherwise the CREATE2 prediction; omitted when the account-abstraction environment is unconfigured |
-| `wallet_bound` | `true` when `wallet_address` is a bound primary the person committed to, `false` when it is only the CREATE2 prediction; a relying party that pays this address must require `true` |
+| `wallet_address` | Canonical account address when available. In TOK1B mode the bound PQAccount becomes canonical. |
+| `wallet_bound` | Require `true` and check the binding and active account before directing funds to an address. |
 | `wallets` | every address the person has linked, primary first, capped at ten per identity |
 | `signing_method` | the most recent successful sign-in method (`siwe`, `passkey`, `email-pw`, `google`) |
 | `https://citrate.ai/entitlement` | the access-tier grant, `{ tier, orgId, citrateRole?, milestone?, expiresAt? }`, resolved by `resolveEntitlementClaim` (`src/entitlements.ts`); present only for a principal on the roster |
@@ -114,7 +102,9 @@ Sign-in routes mounted in `src/server.ts`:
 | `/auth/webauthn/*` | POST | passkey enrollment and sign-in (`src/auth/webauthn-routes.ts`) |
 | `/auth/google/start`, `/auth/google/callback` | GET | Google sign-in, mounted only when both `CITRATE_AA_GOOGLE_CLIENT_ID` and the matching secret are set (`src/auth/google-routes.ts`) |
 | `/identity/:sub/wallets*` | GET, POST, DELETE | link, list, and unlink addresses for an identity, gated to the caller's own subject (`src/identity-registry.ts`) |
-| `/aa/address`, `/aa/enroll-validator`, `/aa/validators` | GET, POST | Citrate Keyring address prediction and validator enrollment (`src/aa/aa-routes.ts`) |
+| `/aa/pq-account` | GET | Read the signed-in member's PQAccount binding, deployment status and configuration information |
+| `/faucet/starter` | GET | Read starter SALT status without claiming funds |
+| `/aa/enroll-validator` | POST | Legacy Kernel creation returns HTTP 410 in PQ mode |
 | `/kyc/_set`, `/kyc/_revoke` | POST | the VERI decision webhook that records or revokes a verification, guarded by a shared secret (`src/kyc-routes.ts`) |
 | `/logout`, `/sessions/events` | POST, GET | revoke a session and stream logout events |
 
@@ -152,16 +142,7 @@ Passing VERI auto-grants the `commercial.kyc` baseline if the principal has no g
 (`grantKycBaseline`). When no database is configured the service mints no entitlement claim at all. No secret
 ever rides in any tier.
 
-## Design rationale
-
-We made the identity authority a plain OIDC provider so that any team that has integrated OIDC before can
-integrate Citrate sign-in without learning a Citrate-specific protocol. The two subject shapes exist
-because two kinds of people arrive: one brings a key and wants the key to be the identity, the other brings
-an email and wants a Citrate Keyring created for them. Holding only a verification status and never the
-personal data behind it keeps the authority outside the scope of the heaviest data-protection duties, and
-it is the same discipline the rest of the network follows. Recomputing claims on every read, rather than
-freezing them at mint time, means a revoked verification takes effect promptly instead of lingering for the
-life of a token.
+See [entitlements](/sdks/entitlements) for local authorization. The SDK does not treat an arbitrary role string as permission to read confidential content.
 
 ## Failure modes
 
@@ -198,7 +179,4 @@ After a decision Citrate keeps the verification result, and any retained evidenc
 | Identity to address registry | `citrate-identity/src/identity-registry.ts` | Implemented (pre-audit) |
 | `https://citrate.ai/entitlement` claim | `citrate-identity/src/entitlements.ts`, `src/config.ts` | Implemented (pre-audit) |
 
-Verified against `citrate-identity` at `9664fa8`, package version 0.1.0. The service has shipped and runs;
-it has not had an external audit, so the implemented surfaces are pre-audit. The entitlement claim is now
-minted by the authority under `openid` and is KYC-gated. Re-verify against the SHA before relying on this
-page.
+The [Identity server](https://github.com/CitrateNetwork/citrate-identity/blob/fe8f7b6/src/server.ts) selects the account mode and registers the member routes. Check deployment configuration before assuming a sign-in method or service is enabled.
