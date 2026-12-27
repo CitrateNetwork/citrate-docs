@@ -6,23 +6,24 @@ org_scope: ~
 source_kind: authored
 source: citrate-sdk-python/citrate_sdk/client.py
 surfaces: [SDK-PY-client]
-audited_against_sha: 237b164
+audited_against_sha: d050356
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
-branch: codex/ecosystem-almanac
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-27T05:50:00Z
 ---
 
 Read a public address's testnet balance and pending nonce with Python. This script works without a signing key or funded account.
 
 ## 1. Install the client
 
-Use Python 3.10 or later. In a new project directory on macOS or Linux, create and activate a virtual environment.
+Use Python 3.10 or later. Build the [unreleased TOK1B candidate](/sdks/python) first and replace the wheel path below. In a new project directory on macOS or Linux, create and activate a virtual environment.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install citrate-labs-sdk
+python -m pip install /path/to/citrate_labs_sdk-0.10.0rc1-py3-none-any.whl
 ```
 
 The distribution is `citrate-labs-sdk`. Import it as `citrate_sdk`.
@@ -47,6 +48,8 @@ client = CitrateClient(rpc_url=os.getenv("CITRATE_RPC_URL") or "https://rpc.citr
 chain_id = client.get_chain_id()
 if chain_id != 40204:
     raise SystemExit("Expected Citrate testnet")
+
+client.verify_network()
 
 print(json.dumps({
     "chainId": chain_id,
@@ -75,4 +78,4 @@ Compare the output with the [JavaScript example](/sdks/tutorials/first-app-with-
 
 ## Source and verification
 
-[Python client](https://github.com/CitrateNetwork/citrate-sdk-python/blob/237b164/citrate_sdk/client.py) and [package metadata](https://github.com/CitrateNetwork/citrate-sdk-python/blob/237b164/pyproject.toml) at `237b164`.
+See `citrate_sdk/client.py` in `citrate-labs-sdk 0.10.0rc1`. The [Python SDK guide](/sdks/python) explains how to cross-check the node identity.

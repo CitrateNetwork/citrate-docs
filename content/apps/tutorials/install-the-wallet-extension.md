@@ -10,6 +10,8 @@ audited_against_sha: 930594c
 status: Implemented
 created: 2026-06-17T00:00:00Z
 author: Citrate team
+branch: feat/tok1b-sdk-20261226
+updated: 2026-12-26T00:00:00Z
 ---
 
 This walks you through loading the Citrate Keyring extension into Chrome, Edge, or Brave as an unpacked
@@ -92,7 +94,7 @@ approval window. Nothing is signed without your approval.
 | Network | Fixed to Citrate Network, chain id 40204 | `manifest.json`, `js/provider.js` |
 | Account storage | AES-256-GCM under Argon2id, in `chrome.storage.local` | `js/crypto.js`, `js/background.js` |
 
-The full account model, the provider methods, and the linked smart-account path are documented on
+For current provider methods and account limits, see
 [the Citrate Keyring extension](/apps/wallet-extension).
 
 ## Design rationale
@@ -112,7 +114,7 @@ before the browser ever reads it.
 
 For deeper troubleshooting, signing-path behaviour, and recovery, see
 [the Citrate Keyring extension](/apps/wallet-extension), [passkeys](/aa/passkeys), and
-[guardians](/aa/guardians). To drive the same account from code, see the [JavaScript SDK](/sdks/js).
+[guardians](/aa/guardians). The [JavaScript SDK](/sdks/js) needs a separate signing integration for member accounts.
 
 ## Access and canon
 

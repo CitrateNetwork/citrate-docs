@@ -1,60 +1,55 @@
 import Link from "next/link";
-import {Icon} from "./icons";
+import { contour, height, landscape, projectX, route, rows, topics, width } from "@/lib/terrain";
+import { Icon } from "./icons";
+import { TerrainFrame } from "./terrain-frame";
 
-// A cross-section drawing, with the waypoints pinned to the same height
-// function as the contour lines. The drawing is a navigation aid, not telemetry.
-function point(u:number,v:number) {
-  const hill=(x:number,y:number,w:number,h:number,z:number)=>
-    z*Math.exp(-(((u-x)/w)**2+((v-y)/h)**2));
-  const lift=hill(.52,.34,.16,.23,190)+hill(.28,.57,.17,.2,107)+
-    hill(.80,.42,.12,.23,98)+hill(.62,.76,.18,.13,70)+hill(.07,.29,.12,.18,38);
-  const ripple=1+.035*Math.sin(22*u+11*v)+.025*Math.cos(37*u-17*v);
-  return [Math.round(152+484*u-135*v),Math.round(172+85*u+173*v-lift*ripple)];
-}
-const pins=[
-  {label:"Compute",path:"Compute & AI",u:.51,v:.33,dx:10,dy:-36},
-  {label:"Agents",path:"Agents",u:.26,v:.54,dx:-107,dy:-34},
-  {label:"Network",path:"Network",u:.81,v:.41,dx:16,dy:-38},
-  {label:"Apps",path:"Applications",u:.60,v:.75,dx:28,dy:37},
-];
+// Keep the first relief and ordinary topic links usable before the motion
+// controller loads and when visitors have disabled JavaScript.
+const first = landscape();
+const pins = topics.map((p, i) => ({
+  ...p, x: Math.round(projectX(p.u,p.v)), y: Math.round(first.pins[i]),
+  href: "/ecosystem?group=" + encodeURIComponent(p.path),
+}));
+
 export function Terrain() {
-  return <figure className="terrain" aria-label="Explore the network by topic">
-    <svg viewBox="0 0 660 460" aria-hidden="true">
+  return <TerrainFrame>
+    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
       <defs>
         <linearGradient id="hills" x1="0" x2="0.85" y1="0.25" y2="1">
           <stop stopColor="var(--peak)"/><stop offset=".46" stopColor="var(--slope)"/><stop offset="1" stopColor="var(--bg-1)"/>
+        </linearGradient>
+        <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="40" x2="610" y1="120" y2="370">
+          <stop stopColor="var(--terrain-ink)"/><stop offset="1" stopColor="var(--far-ink,var(--terrain-ink))"/>
         </linearGradient>
         <pattern id="survey" patternUnits="userSpaceOnUse" width="22" height="22">
           <circle cx="1" cy="1" r="1" fill="var(--fg-3)" opacity=".44"/>
         </pattern>
       </defs>
       <rect x="4" y="20" width="650" height="418" fill="url(#survey)"/>
-      {[0,1,2,3].map(i=><path key={i} transform={'translate('+(i%2?640:15)+' '+(i<2?30:430)+')'} stroke="var(--fg-3)" d="M-6 0H6 M0 -6V6"/>)}
+      {[0,1,2,3].map(i=><path key={i} transform={`translate(${i%2?640:15} ${i<2?30:430})`} stroke="var(--fg-3)" d="M-6 0H6 M0 -6V6"/>)}
       <g fill="none" stroke="var(--terrain-ink)" strokeWidth=".9">
-        {Array.from({length:5},(_,i)=><path key={i} d={'M17 '+(346+i*4)+'l484 85 135 -173'} opacity={.58-i*.095}/>)}
+        {Array.from({length:5},(_,i)=><path key={i} d={`M17 ${346+i*4}l484 85 135 -173`} opacity={.58-i*.095}/>)}
       </g>
-      <g stroke="var(--terrain-ink)" strokeWidth="1.05" strokeLinejoin="round">
-        {Array.from({length:68},(_,i)=>{
-          const v=i/67;
-          const row=Array.from({length:94},(_,j)=>point(j/93,v).join(","));
-          return <path key={i} fill="url(#hills)" d={"M"+row.join(" ")+" l0 9 -484 -85Z"}/>;
-        })}
-      </g>
-      <path d={'M'+pins.slice(1,2).concat(pins[0],pins[2],pins[3],pins[1]).map(p=>point(p.u,p.v).join(",")).join(" L")}
+      <a href="/ecosystem" tabIndex={-1} data-surface="" style={{stroke:"url(#contours)", strokeWidth:1.05, strokeLinejoin:"round"}}>
+        {Array.from({length:rows},(_,i)=><path key={i} fill="url(#hills)" d={contour(i,first.grid)}/>)}
+      </a>
+      <path data-route="" d={route(pins.map(p=>p.x+","+p.y))} pointerEvents="none"
         stroke="var(--route)" strokeDasharray="4 5" strokeWidth="1.7" fill="none"/>
-      {pins.map(p=>{
-        const [x,y]=point(p.u,p.v);
-        return <g key={p.label} transform={'translate('+x+' '+y+')'}>
-          <path d={'M0 0V'+p.dy+'h'+p.dx} stroke="var(--route)" fill="none" strokeWidth="1.4"/>
-          <circle r="10" fill="var(--bg-2)" stroke="var(--route)" strokeWidth="1.5"/><circle r="5" fill="var(--route)"/>
-        </g>;
-      })}
+      {pins.map(({ label, href, x, y, dx, dy }, i)=>
+        <a key={label} href={href} tabIndex={-1} data-pin={i}>
+          <g transform={`translate(${x} ${y})`}>
+            <path d={`M0 0V${dy}h${dx}`} stroke="var(--route)" fill="none" strokeWidth="1.4"/>
+            <circle r="10" fill="var(--bg-2)" stroke="var(--route)" strokeWidth="1.5"/>
+            <circle r="5" fill="var(--route)"/>
+            <path d="M0 0v1" stroke="transparent" strokeWidth="39" strokeLinecap="round"/>
+          </g>
+        </a>
+      )}
     </svg>
-    {pins.map(p=>{
-      const [x,y]=point(p.u,p.v);
-      return <Link key={p.label} href={"/ecosystem?group="+encodeURIComponent(p.path)} style={{left:(x+p.dx)*100/660+"%",top:(y+p.dy)*100/460+"%"}}>
-        {p.label}<Icon name="arrowUpRight" size={12}/>
-      </Link>;
-    })}
-  </figure>;
+    {pins.map(({ label, href, x, y, dx, dy }, i)=>
+      <Link key={label} href={href} data-pin={i} style={{ left:(x+dx)*100/width+"%", top:(y+dy)*100/height+"%" }}>
+        {label}<Icon name="arrowUpRight" size={12}/>
+      </Link>
+    )}
+  </TerrainFrame>;
 }
